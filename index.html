@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.52</title>
+<title>HHX v1.53</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -318,6 +318,10 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 #data .heat-legend i{display:block;width:62px;height:5px;border-radius:4px;background:linear-gradient(90deg,#7bc8b6 0%,#67beb2 28%,#f8c26b 55%,#ef7e51 78%,#c3423b 100%)}
 #data .heat-excluded{margin:7px 2px 0;color:#9aa198;font-size:10px;line-height:1.4}
 #data .heat-excluded:empty{display:none}
+#data .heat-mall-label{display:flex;align-items:center;gap:4px;height:23px;padding:0 6px;border:1px solid #dce4e0;border-radius:7px;background:#fffffff2;color:#53635c;box-shadow:0 2px 8px #1e39321c;font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;pointer-events:none}
+#data .heat-mall-label i{position:relative;display:block;width:7px;height:7px;flex:none;border:1.5px solid #d77e4c;border-radius:50%}
+#data .heat-mall-label span{overflow:hidden;min-width:0;text-overflow:ellipsis}
+#data .heat-mall-label em{flex:none;color:#9ba59f;font-size:9px;font-style:normal}
 
 </style>
 </head>
@@ -411,7 +415,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 <div class="section manage-panel" data-manage-panel="archive"><div class="row between"><div class="manage-title-group"><h2 class="section-title">用餐记录</h2><span class="manage-meta" id="archiveCount"></span></div></div><div class="archive-filter"><label class="archive-date" for="archiveFrom"><span class="archive-date-hint">开始日期</span><input id="archiveFrom" type="date" placeholder="开始日期" aria-label="开始日期"></label><label class="archive-date" for="archiveTo"><span class="archive-date-hint">结束日期</span><input id="archiveTo" type="date" placeholder="结束日期" aria-label="结束日期"></label><input id="archiveSearch" type="search" placeholder="搜索商圈、店名、菜系" aria-label="搜索商圈、店名、菜系"><button class="mini-icon" id="archiveClear" aria-label="清空查询">×</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>日期</th><th>店铺</th><th>菜系</th><th>金额</th><th>编辑</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div class="manager-pager" id="archivePager"></div></div>
 <div class="section manage-panel" id="backupSection" data-manage-panel="backups" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">备份管理</h2><small class="manage-meta" id="backupCount"></small></div><div class="backup-toolbar"><button class="mini-icon" id="refreshBackups" aria-label="刷新备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button><button class="mini-icon" id="createBackup" aria-label="创建备份">＋</button><button class="mini-icon" id="backupSelectMode" aria-label="选择备份" title="批量选择"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="9" height="9" rx="2"/><path d="m6 8.5 1.5 1.5L10 7M15.5 6h5M15.5 10h5M4 17h16M4 20h12"/></svg></button></div><div class="backup-selection" id="backupSelectionTools" hidden><label><input type="checkbox" id="selectAllBackups"> 全选</label><button class="mini-icon" id="backupCancel" aria-label="取消选择">×</button><button class="backup-delete" id="delete" aria-label="删除所选备份" title="删除所选"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 12a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7m4 4v6m4-6v6"/></svg></button></div></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>备份日期</th><th>类型</th><th>操作</th></tr></thead><tbody id="backupList"></tbody></table></div><div class="manager-pager" id="backupPager"></div></div>
 <div class="section manage-panel" data-manage-panel="logs" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">操作日志</h2><small class="manage-meta" id="logCount"></small></div><button class="mini-icon" id="refreshLogs" aria-label="刷新日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button></div><div class="log-filters"><label>月份<input id="logMonth" type="month"></label><label>模块<select id="logModule"><option value="">全部</option><option>记录</option><option>店铺</option><option>商圈</option><option>备份</option><option>用户</option></select></label><label>结果<select id="logResult"><option value="">全部</option><option>完成</option><option>失败</option><option>待处理</option></select></label></div><input class="manage-search" id="logSearch" type="search" placeholder="关键词" aria-label="搜索日志"><details class="log-range"><summary>按日期进一步筛选</summary><div class="archive-filter"><label>开始<input id="logFrom" type="date"></label><label>结束<input id="logTo" type="date"></label></div></details><div id="logList"></div><div class="manager-pager" id="logPager"></div></div>
-<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.52</footer>
+<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.53</footer>
 <dialog id="backupPreview" class="receipt-dialog"><div class="receipt-dialog-head"><strong>备份内容</strong><button class="mini-icon" id="closeBackupPreview" aria-label="关闭">×</button></div><div id="backupIdentity" class="backup-identity"></div><div id="backupOverview" class="backup-overview"></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>日期</th><th>店铺</th><th>金额</th></tr></thead><tbody id="backupContents"></tbody></table></div><div class="manager-pager" id="backupContentsPager"></div><div class="preview-actions"><button class="detail-save" id="restoreBackup">恢复备份</button></div></dialog></section>
   </div>
   <nav class="bottom-nav" aria-label="主导航">
@@ -427,7 +431,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 </main>
 <script>
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>item.classList.toggle("active",item===button));document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.52";
+const APP_VERSION="v1.53";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -943,6 +947,7 @@ const originalRenderDay=renderDay;renderDay=function(){originalRenderDay();updat
 
 /* Heatmap: each matching record is counted once, including shared meals. */
 let heatMap=null, heatLayer=null, heatCanvas=null, heatBuffer=null, heatDrawPending=false, heatRequest=0, heatFitPoints=[], heatPoints=[], heatMax=1, heatMetric="count";
+let heatMallRecorded=[],heatMallNearby=[],heatMallMarkers=new Map(),heatMallCache=new Map(),heatMallTimer=0,heatMallGeneration=0;
 const heatPeopleSelected=new Set(), HEAT_UNRECORDED="__unrecorded__", HEAT_UNKNOWN_CITY="__unknown_city__";
 function heatAttendees(record){return Array.isArray(record.attendees)?record.attendees.filter(x=>typeof x==="string"&&x.trim()):[];}
 function heatCityOf(record){
@@ -1019,11 +1024,110 @@ function scheduleHeatDraw(){
  const draw=()=>{heatDrawPending=false;try{renderHeatLayer();}catch(error){const message=document.getElementById("heatMessage");message.hidden=false;message.textContent=mapError(error);}};
  if(typeof window.requestAnimationFrame==="function")window.requestAnimationFrame(draw);else setTimeout(draw,0);
 }
+
+function heatMallWidth(name){return Math.max(45,Math.min(134,24+[...name].reduce((n,c)=>n+(c.charCodeAt(0)<128?6:10),0)));}
+function layoutHeatMalls(candidates,zoom,size,project){
+ if(zoom<8||!size||size.width<1||size.height<1)return [];
+ const limitByZoom=zoom<11?2:zoom<12?3:zoom<14?6:zoom<16?10:14;
+ const limit=Math.max(2,Math.min(limitByZoom,Math.floor(size.width*size.height/15000)));
+ const reserved=[{left:size.width-52,top:0,right:size.width,bottom:49},{left:0,top:size.height-40,right:100,bottom:size.height}];
+ const ranked=[...candidates].sort((a,b)=>(b.visits||0)-(a.visits||0)||(a.approximate?1:0)-(b.approximate?1:0)||(a.rank||0)-(b.rank||0)||a.name.localeCompare(b.name,"zh-CN"));
+ const result=[],occupied=reserved.slice();
+ for(const item of ranked){
+  const pixel=project([item.longitude,item.latitude]);if(!pixel)continue;
+  const x=Number(pixel.x??pixel.getX?.()),y=Number(pixel.y??pixel.getY?.()),width=heatMallWidth(item.name);
+  if(!Number.isFinite(x)||!Number.isFinite(y))continue;
+  const left=x-width/2,top=y-27,box={left:left-4,top:top-4,right:left+width+4,bottom:top+27};
+  if(box.left<0||box.top<0||box.right>size.width||box.bottom>size.height)continue;
+  if(occupied.some(other=>box.left<other.right&&box.right>other.left&&box.top<other.bottom&&box.bottom>other.top))continue;
+  occupied.push(box);result.push({...item,width});if(result.length>=limit)break;
+ }
+ return result;
+}
+function mergeHeatMalls(recorded,nearby){
+ const result=recorded.map(item=>({...item})),normalize=name=>String(name||"").replace(/\s+/g,"").toLowerCase();
+ for(const poi of nearby){
+  const match=result.find(item=>normalize(item.name)===normalize(poi.name)&&Math.abs(item.longitude-poi.longitude)<0.015&&Math.abs(item.latitude-poi.latitude)<0.015);
+  if(match){if(match.approximate){match.longitude=poi.longitude;match.latitude=poi.latitude;match.approximate=false;}continue;}
+  if(!result.some(item=>item.id===poi.id))result.push(poi);
+ }
+ return result;
+}
+function renderHeatMalls(){
+ if(!heatMap||!document.getElementById("data").classList.contains("active"))return;
+ const zoom=heatMap.getZoom(),selected=layoutHeatMalls(mergeHeatMalls(heatMallRecorded,zoom>=11?heatMallNearby:[]),zoom,heatMap.getSize(),p=>heatMap.lngLatToContainer(p));
+ const desired=new Set(selected.map(item=>item.id));
+ for(const [id,entry] of heatMallMarkers){if(!desired.has(id)){heatMap.remove(entry.marker);heatMallMarkers.delete(id);}}
+ for(const item of selected){
+  const old=heatMallMarkers.get(item.id),signature=[item.longitude,item.latitude,item.width,item.approximate,item.name].join("|");
+  if(old&&old.signature===signature)continue;if(old)heatMap.remove(old.marker);
+  const node=document.createElement("div"),icon=document.createElement("i"),text=document.createElement("span");
+  node.className="heat-mall-label";node.style.width=item.width+"px";node.title=item.name+(item.approximate?"（位置按店铺估算）":"");
+  text.textContent=item.name;node.append(icon,text);if(item.approximate){const approx=document.createElement("em");approx.textContent="≈";node.append(approx);}
+  const marker=new AMap.Marker({position:[item.longitude,item.latitude],content:node,offset:new AMap.Pixel(-item.width/2,-27),clickable:false,zIndex:150});
+  heatMap.add(marker);heatMallMarkers.set(item.id,{marker,signature});
+ }
+}
+async function updateRecordedHeatMalls(records,mapped,request){
+ const pointByRecord=new Map(mapped.map(item=>[item.record,item.point]));
+ const resolved=await Promise.all(records.filter(record=>String(record.mall||"").trim()).map(async record=>{
+  const saved=record.mallLocation;let point=null,approximate=false;
+  if(heatPointEligible(saved)){point=pointSystem(saved)==="GCJ-02"?saved:await demoAmapPoint(saved);}
+  if(!point){point=pointByRecord.get(record);approximate=Boolean(point)&&point.accuracy!=="商圈";}
+  return point?{name:String(record.mall).trim(),city:String(saved?.city||heatCityOf(record)),point,approximate}:null;
+ }));
+ if(request!==heatRequest||!document.getElementById("data").classList.contains("active"))return;
+ const groups=[];for(const item of resolved.filter(Boolean)){
+  const key=item.city+"|"+item.name,lng=Number(item.point.longitude),lat=Number(item.point.latitude);
+  const old=groups.find(group=>group.key===key&&Math.abs(group.longitude-lng)<0.012&&Math.abs(group.latitude-lat)<0.012);
+  if(old){old.visits++;if(old.approximate&&!item.approximate){old.longitude=lng;old.latitude=lat;old.approximate=false;}}
+  else groups.push({id:"record:"+key+":"+lng.toFixed(5)+","+lat.toFixed(5),key,name:item.name,longitude:lng,latitude:lat,visits:1,rank:0,approximate:item.approximate});
+ }
+ heatMallRecorded=groups;renderHeatMalls();
+}
+function heatMallBoundsKey(bounds,zoom){
+ const sw=bounds.getSouthWest(),ne=bounds.getNorthEast(),digits=zoom<13?2:zoom<16?3:4;
+ return Math.floor(zoom)+":"+[sw.getLng(),sw.getLat(),ne.getLng(),ne.getLat()].map(x=>Number(x).toFixed(digits)).join(",");
+}
+function searchHeatMalls(keyword,bounds){
+ return new Promise(resolve=>{
+  let done=false;const finish=(ok,items)=>{if(done)return;done=true;clearTimeout(timer);resolve({ok,items});};
+  const timer=setTimeout(()=>finish(false,[]),6000);
+  try{const service=new AMap.PlaceSearch({type:"060100|061000",pageSize:25,pageIndex:1,extensions:"base"});
+   service.searchInBounds(keyword,bounds,(status,result)=>finish(status==="complete"||status==="no_data",status==="complete"?result?.poiList?.pois||[]:[]));
+  }catch{finish(false,[]);}
+ });
+}
+function heatMallPoi(p,rank){
+ const point=pointFromAmap(p),type=String(p.type||""),code=String(p.typecode||""),name=point.name.trim();
+ if(!name||!validPoint(point)||!(code.startsWith("0601")||code.startsWith("0610")||/商场|购物中心|商业街|步行街/.test(type)||(!type&&!code&&/商场|购物中心|商业街|步行街|广场/.test(name))))return null;
+ return {id:"poi:"+(point.poiId||name+"|"+point.longitude+"|"+point.latitude),name,longitude:point.longitude,latitude:point.latitude,visits:0,rank,approximate:false};
+}
+function scheduleHeatMallRefresh(){
+ clearTimeout(heatMallTimer);const generation=++heatMallGeneration;
+ if(!heatMap||!document.getElementById("data").classList.contains("active"))return;
+ renderHeatMalls();const zoom=heatMap.getZoom();if(zoom<11)return;
+ heatMallTimer=setTimeout(async()=>{
+  if(generation!==heatMallGeneration||!document.getElementById("data").classList.contains("active"))return;
+  try{
+   const bounds=heatMap.getBounds();if(!bounds||typeof AMap.PlaceSearch!=="function")return;
+   const key=heatMallBoundsKey(bounds,zoom),cached=heatMallCache.get(key);
+   if(cached&&Date.now()-cached.time<300000){heatMallNearby=cached.items;renderHeatMalls();return;}
+   const keywords=zoom>=15?["购物中心","商场","商业街"]:["购物中心","商业街"];
+   const results=await Promise.all(keywords.map(keyword=>searchHeatMalls(keyword,bounds)));
+   if(generation!==heatMallGeneration||!document.getElementById("data").classList.contains("active"))return;
+   if(!results.some(result=>result.ok))return;
+   const unique=new Map();let rank=0;for(const result of results)for(const poi of result.items){const item=heatMallPoi(poi,rank++);if(item&&!unique.has(item.id))unique.set(item.id,item);}
+   heatMallNearby=[...unique.values()];heatMallCache.set(key,{time:Date.now(),items:heatMallNearby});if(heatMallCache.size>40)heatMallCache.delete(heatMallCache.keys().next().value);renderHeatMalls();
+  }catch(error){console.warn("商圈标签更新失败",error);}
+ },550);
+}
+
 function ensureHeatLayer(){
  if(heatLayer)return;if(typeof AMap.CustomLayer!=="function")throw new Error("热力图图层不可用");
  heatCanvas=document.createElement("canvas");heatCanvas.style.pointerEvents="none";heatBuffer=document.createElement("canvas");
  heatLayer=new AMap.CustomLayer(heatCanvas,{zIndex:120,zooms:[2,20]});heatLayer.render=renderHeatLayer;heatMap.add(heatLayer);
- for(const event of ["complete","moveend","zoomend","resize"])heatMap.on(event,scheduleHeatDraw);
+ for(const event of ["complete","moveend","zoomend","resize"])heatMap.on(event,()=>{scheduleHeatDraw();scheduleHeatMallRefresh();});
 }
 async function updateHeatmap(){
  const request=++heatRequest;if(!document.getElementById("data").classList.contains("active"))return;
@@ -1042,7 +1146,7 @@ async function updateHeatmap(){
   const mapped=converted.filter(Boolean),groups=new Map();for(const {record,point} of mapped){const lng=Number(point.longitude),lat=Number(point.latitude),key=lng+","+lat,amount=Number(record.total);if(!groups.has(key))groups.set(key,{lng,lat,count:0});groups.get(key).count+=heatMetric==="count"?1:(Number.isFinite(amount)&&amount>0?amount:0);}
   const points=[...groups.values()].filter(p=>p.count>0);heatPoints=points;heatMax=Math.max(1,...points.map(p=>p.count));heatFitPoints=[...groups.values()].map(p=>[p.lng,p.lat]);
   document.getElementById("heatMappedCount").textContent=mapped.length;const missing=records.length-mapped.length,notes=[];if(missing)notes.push(missing+" 条记录未定位或坐标无法转换");if(mapped.some(x=>x.point.source==="模拟"))notes.push("含模拟数据");excluded.textContent=notes.join(" · ");
-  if(heatFitPoints.length)fitHeatView();scheduleHeatDraw();message.hidden=Boolean(points.length);if(!points.length)message.textContent=records.length?(mapped.length?"当前记录没有可显示的支出":"暂无可显示的位置"):"当前条件下暂无记录";
+  if(heatFitPoints.length)fitHeatView();scheduleHeatDraw();heatMallRecorded=[];renderHeatMalls();updateRecordedHeatMalls(records,mapped,request).catch(error=>console.warn("商圈位置更新失败",error));scheduleHeatMallRefresh();message.hidden=Boolean(points.length);if(!points.length)message.textContent=records.length?(mapped.length?"当前记录没有可显示的支出":"暂无可显示的位置"):"当前条件下暂无记录";
  }catch(error){if(request===heatRequest){message.hidden=false;message.textContent=mapError(error);}}
 }
 document.getElementById("heatPeopleButton").addEventListener("click",()=>{const menu=document.getElementById("heatPeopleMenu");menu.hidden=!menu.hidden;document.getElementById("heatPeopleButton").setAttribute("aria-expanded",String(!menu.hidden));});
