@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.50</title>
+<title>HHX v1.51</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -278,32 +278,46 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 #record .attendee-editor{display:flex;gap:6px;margin:9px 0 0 24px}
 #record .attendee-editor[hidden],#data [hidden]{display:none!important}
 #record .attendee-editor input{min-width:0;flex:1}
-#data .heat-card{overflow:visible}
-#data .heat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-#data .heat-header .section-title{margin:0}
-#data .heat-reset{width:30px;height:30px;display:grid;place-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--brand);cursor:pointer}
-#data .heat-reset svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#data .heat-card{overflow:visible;padding:12px;border-color:#ece5dd;box-shadow:0 3px 12px #623b1b09}
+#data .heat-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+#data .heat-heading{display:flex;align-items:center;gap:8px;min-width:0}
+#data .heat-heading-icon{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px;background:#fff1e5;color:#dc793f}
+#data .heat-heading-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#data .heat-header .section-title{margin:0;color:#303730;font-size:13px;letter-spacing:.1px}
+#data .heat-tool{display:grid;place-items:center;width:32px;height:32px;flex:none;padding:7px;border:1px solid #ece6de;border-radius:9px;background:#fff;color:#8a918a;cursor:pointer;touch-action:manipulation}
+#data .heat-tool:active{background:#fff3e8;color:var(--brand)}
+#data .heat-tool:focus-visible{outline:2px solid #e7ac87;outline-offset:2px}
+#data .heat-tool svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #data .heat-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
-#data .heat-select,#data .heat-people-button,#data .heat-dates input{box-sizing:border-box;width:100%;min-width:0;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:inherit;font-size:11px}
-#data .heat-people{position:relative;min-width:0}
-#data .heat-people-button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:4px;cursor:pointer}
-#data .heat-people-button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#data .heat-people-button svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
-#data .heat-people-menu{position:absolute;z-index:30;top:39px;left:0;right:0;max-height:180px;overflow:auto;padding:5px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 8px 22px #42230d20}
-#data .heat-people-menu label{display:flex;align-items:center;gap:7px;min-height:30px;padding:0 4px;color:var(--text);font-size:11px;cursor:pointer}
+#data .heat-field,#data .heat-people{position:relative;display:block;min-width:0}
+#data .heat-field-icon{position:absolute;z-index:1;left:10px;top:50%;width:14px;height:14px;transform:translateY(-50%);fill:none;stroke:#9ca49d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#data .heat-chevron{position:absolute;right:10px;top:50%;width:12px;height:12px;transform:translateY(-50%);fill:none;stroke:#9ca49d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#data .heat-select,#data .heat-people-button,#data .heat-dates input{box-sizing:border-box;width:100%;min-width:0;height:36px;border:1px solid #eee9e2;border-radius:9px;background:#fbfaf8;color:#465049;font:inherit;font-size:11px;outline:none}
+#data .heat-select{appearance:none;-webkit-appearance:none;padding:0 26px 0 31px}
+#data .heat-select:focus-visible,#data .heat-people-button:focus-visible,#data .heat-dates input:focus-visible{border-color:#e7b18f;box-shadow:0 0 0 2px #f6e2d4}
+#data .heat-people-button{display:flex;align-items:center;text-align:left;padding:0 26px 0 31px;cursor:pointer}
+#data .heat-people-button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#data .heat-people-menu{position:absolute;z-index:30;top:41px;left:0;right:0;max-height:180px;overflow:auto;padding:5px;border:1px solid #eee5dc;border-radius:10px;background:#fff;box-shadow:0 8px 24px #42230d20}
+#data .heat-people-menu label{display:flex;align-items:center;gap:7px;min-height:32px;padding:0 6px;border-radius:6px;color:var(--text);font-size:11px;cursor:pointer}
+#data .heat-people-menu label:active{background:#fff5ed}
 #data .heat-people-menu input{accent-color:var(--brand)}
-#data .heat-dates{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#data .heat-metric{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#faf7f3}
-#data .heat-metric button{flex:1;height:26px;padding:0 4px;border:0;border-radius:6px;background:transparent;color:var(--secondary);font:inherit;font-size:11px;cursor:pointer}
-#data .heat-metric button.active{background:#fff;color:var(--brand);font-weight:700;box-shadow:0 1px 4px #5f3b1b14}
-#data .heat-summary{display:flex;align-items:center;gap:12px;min-height:29px;color:var(--secondary);font-size:11px}
-#data .heat-summary b{margin:0 3px;color:var(--text);font-size:13px;font-variant-numeric:tabular-nums}
-#data .heat-map-shell{position:relative;overflow:hidden;height:270px;border:1px solid var(--line);border-radius:10px;background:#f4f3ef}
-#data .heat-map{width:100%;height:100%}
-#data .heat-message{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:20px;background:#f9f7f2d9;color:var(--secondary);font-size:12px;text-align:center;pointer-events:none}
-#data .heat-legend{position:absolute;z-index:4;left:10px;bottom:10px;display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;background:#ffffffed;color:#6a6d68;font-size:10px;box-shadow:0 1px 5px #0002}
-#data .heat-legend i{display:block;width:65px;height:5px;border-radius:4px;background:linear-gradient(90deg,#ffe8ad,#ffb64b,#f06b2e,#c83d21)}
-#data .heat-excluded{min-height:16px;margin-top:5px;color:var(--secondary);font-size:10px}
+#data .heat-dates{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#data .heat-dates input{padding:0 8px;color-scheme:light}
+#data .heat-metric{display:flex;align-items:center;gap:3px;min-width:0;padding:3px;border:1px solid #eee9e2;border-radius:9px;background:#f8f6f2}
+#data .heat-metric button{flex:1;min-width:0;height:28px;padding:0 4px;border:0;border-radius:6px;background:transparent;color:#8e958e;font:inherit;font-size:11px;cursor:pointer}
+#data .heat-metric button.active{background:#fff;color:#d86c2c;font-weight:700;box-shadow:0 1px 4px #5f3b1b14}
+#data .heat-summary{display:flex;align-items:center;gap:0;min-height:46px;margin-top:4px;color:#929a92;font-size:10px}
+#data .heat-summary span{display:flex;align-items:baseline;gap:3px;padding-right:15px}
+#data .heat-summary span+span{padding-left:15px;border-left:1px solid #efeae4}
+#data .heat-summary b{color:#424a43;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#data .heat-map-shell{position:relative;overflow:hidden;height:280px;border:1px solid #e8e7e3;border-radius:11px;background:#f1f2f0;isolation:isolate}
+#data .heat-map{position:absolute;z-index:0;inset:0;width:100%;height:100%}
+#data .heat-message{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:20px;background:#f7f7f5dd;color:#858d85;font-size:11px;text-align:center;pointer-events:none}
+#data .heat-map-reset{position:absolute;z-index:8;top:10px;right:10px;border-color:#e8e9e6;background:#ffffffed;color:#68766f;box-shadow:0 2px 8px #273a2f1c}
+#data .heat-legend{position:absolute;z-index:6;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #ffffffb3;border-radius:8px;background:#fffffff0;color:#89928b;font-size:10px;box-shadow:0 2px 8px #273a2f12}
+#data .heat-legend i{display:block;width:62px;height:5px;border-radius:4px;background:linear-gradient(90deg,#ffe8ad,#ffb64b,#f06b2e,#c83d21)}
+#data .heat-excluded{margin:7px 2px 0;color:#9aa198;font-size:10px;line-height:1.4}
+#data .heat-excluded:empty{display:none}
 
 </style>
 </head>
@@ -378,18 +392,18 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
       <div class="section"><h2 class="section-title">商圈</h2><div id="mallList"></div><div class="data-pager" id="mallPager"></div><div class="data-detail" id="mallDetail"><span>选择商圈查看详情</span></div><div class="history-section" id="mallStores" hidden><div class="history-heading"><span>到访店铺</span><small id="mallStoresName"></small></div><div class="history-summary" id="mallStoresSummary"></div><div class="data-table-wrap"><table class="data-table history-table mall-store-table" id="mallStoreTable"><thead><tr><th>序号</th><th>店铺</th><th>次数</th><th>金额</th></tr></thead><tbody id="mallStoreRows"></tbody></table></div><div class="data-pager" id="mallStorePager"></div></div></div>
 
       <div class="section heat-card" id="heatCard">
-        <div class="heat-header"><h2 class="section-title">就餐热力图</h2><button class="heat-reset" id="heatReset" type="button" aria-label="重置地图视图" title="重置地图视图"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button></div>
+        <div class="heat-header"><div class="heat-heading"><span class="heat-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-4 4.5-6 7-6 10a6 6 0 0 0 12 0c0-3-2-5.5-6-10Z"/><path d="M9.5 15a2.5 2.5 0 0 0 5 0"/></svg></span><h2 class="section-title">就餐热力图</h2></div><button class="heat-tool" id="heatFilterReset" type="button" aria-label="重置筛选参数" title="重置筛选参数"><svg viewBox="0 0 24 24"><path d="M3 5h12l-4.5 5v6l-3 2v-8L3 5Z"/><path d="m17 13 4 4m0-4-4 4"/></svg></button></div>
         <div class="heat-filters">
-          <select class="heat-select" id="heatTime" aria-label="时间范围"><option value="all">全部时间</option><option value="week">本周</option><option value="month">本月</option><option value="year">本年</option><option value="custom">自定义时间</option></select>
-          <div class="heat-people" id="heatPeople"><button class="heat-people-button" id="heatPeopleButton" type="button" aria-expanded="false"><span>全部人员</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="heat-people-menu" id="heatPeopleMenu" hidden></div></div>
+          <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><select class="heat-select" id="heatTime" aria-label="时间范围"><option value="all">全部时间</option><option value="week">本周</option><option value="month">本月</option><option value="year">本年</option><option value="custom">自定义时间</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+          <div class="heat-people" id="heatPeople"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1M16 5a3 3 0 0 1 0 6M17 13a5 5 0 0 1 3.5 5v1"/></svg><button class="heat-people-button" id="heatPeopleButton" type="button" aria-expanded="false" aria-label="选择人员"><span>全部人员</span></button><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="heat-people-menu" id="heatPeopleMenu" hidden></div></div>
           <div class="heat-dates" id="heatDates" hidden><input id="heatFrom" type="date" aria-label="开始日期"><input id="heatTo" type="date" aria-label="结束日期"></div>
-          <select class="heat-select" id="heatMeal" aria-label="餐次"><option value="">全部餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>零食</option></select>
-          <select class="heat-select" id="heatCuisine" aria-label="菜系"><option value="">全部菜系</option></select>
-          <select class="heat-select" id="heatCity" aria-label="城市"><option value="">全部城市</option></select>
+          <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 3v18M17 3c-2 2-3 5-3 8h5"/></svg><select class="heat-select" id="heatMeal" aria-label="餐次"><option value="">全部餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>零食</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+          <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16a8 8 0 0 1-16 0ZM3 20h18M12 3v3M8 5v1m8-1v1"/></svg><select class="heat-select" id="heatCuisine" aria-label="菜系"><option value="">全部菜系</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+          <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="heat-select" id="heatCity" aria-label="城市"><option value="">全部城市</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
           <div class="heat-metric" role="group" aria-label="热力指标"><button class="active" type="button" data-heat-metric="count" aria-pressed="true">次数</button><button type="button" data-heat-metric="amount" aria-pressed="false">金额</button></div>
         </div>
         <div class="heat-summary"><span>就餐 <b id="heatRecordCount">0</b>次</span><span>可上图 <b id="heatMappedCount">—</b>次</span></div>
-        <div class="heat-map-shell"><div class="heat-map" id="heatMap" aria-label="就餐热力地图"></div><div class="heat-message" id="heatMessage">正在加载地图…</div><div class="heat-legend"><span>低</span><i></i><span>高</span></div></div>
+        <div class="heat-map-shell"><div class="heat-map" id="heatMap" aria-label="就餐热力地图"></div><div class="heat-message" id="heatMessage">正在加载地图…</div><button class="heat-tool heat-map-reset" id="heatReset" type="button" aria-label="重置地图视图" title="重置地图视图"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 8H8v3m7-3h1v3m-7 5H8v-3m7 3h1v-3"/></svg></button><div class="heat-legend"><span>低</span><i></i><span>高</span></div></div>
         <div class="heat-excluded" id="heatExcluded" aria-live="polite"></div>
       </div>
     </section>
@@ -397,7 +411,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 <div class="section manage-panel" data-manage-panel="archive"><div class="row between"><div class="manage-title-group"><h2 class="section-title">用餐记录</h2><span class="manage-meta" id="archiveCount"></span></div></div><div class="archive-filter"><label class="archive-date" for="archiveFrom"><span class="archive-date-hint">开始日期</span><input id="archiveFrom" type="date" placeholder="开始日期" aria-label="开始日期"></label><label class="archive-date" for="archiveTo"><span class="archive-date-hint">结束日期</span><input id="archiveTo" type="date" placeholder="结束日期" aria-label="结束日期"></label><input id="archiveSearch" type="search" placeholder="搜索商圈、店名、菜系" aria-label="搜索商圈、店名、菜系"><button class="mini-icon" id="archiveClear" aria-label="清空查询">×</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>日期</th><th>店铺</th><th>菜系</th><th>金额</th><th>编辑</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div class="manager-pager" id="archivePager"></div></div>
 <div class="section manage-panel" id="backupSection" data-manage-panel="backups" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">备份管理</h2><small class="manage-meta" id="backupCount"></small></div><div class="backup-toolbar"><button class="mini-icon" id="refreshBackups" aria-label="刷新备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button><button class="mini-icon" id="createBackup" aria-label="创建备份">＋</button><button class="mini-icon" id="backupSelectMode" aria-label="选择备份" title="批量选择"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="9" height="9" rx="2"/><path d="m6 8.5 1.5 1.5L10 7M15.5 6h5M15.5 10h5M4 17h16M4 20h12"/></svg></button></div><div class="backup-selection" id="backupSelectionTools" hidden><label><input type="checkbox" id="selectAllBackups"> 全选</label><button class="mini-icon" id="backupCancel" aria-label="取消选择">×</button><button class="backup-delete" id="delete" aria-label="删除所选备份" title="删除所选"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 12a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7m4 4v6m4-6v6"/></svg></button></div></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>备份日期</th><th>类型</th><th>操作</th></tr></thead><tbody id="backupList"></tbody></table></div><div class="manager-pager" id="backupPager"></div></div>
 <div class="section manage-panel" data-manage-panel="logs" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">操作日志</h2><small class="manage-meta" id="logCount"></small></div><button class="mini-icon" id="refreshLogs" aria-label="刷新日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button></div><div class="log-filters"><label>月份<input id="logMonth" type="month"></label><label>模块<select id="logModule"><option value="">全部</option><option>记录</option><option>店铺</option><option>商圈</option><option>备份</option><option>用户</option></select></label><label>结果<select id="logResult"><option value="">全部</option><option>完成</option><option>失败</option><option>待处理</option></select></label></div><input class="manage-search" id="logSearch" type="search" placeholder="关键词" aria-label="搜索日志"><details class="log-range"><summary>按日期进一步筛选</summary><div class="archive-filter"><label>开始<input id="logFrom" type="date"></label><label>结束<input id="logTo" type="date"></label></div></details><div id="logList"></div><div class="manager-pager" id="logPager"></div></div>
-<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.50</footer>
+<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.51</footer>
 <dialog id="backupPreview" class="receipt-dialog"><div class="receipt-dialog-head"><strong>备份内容</strong><button class="mini-icon" id="closeBackupPreview" aria-label="关闭">×</button></div><div id="backupIdentity" class="backup-identity"></div><div id="backupOverview" class="backup-overview"></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>日期</th><th>店铺</th><th>金额</th></tr></thead><tbody id="backupContents"></tbody></table></div><div class="manager-pager" id="backupContentsPager"></div><div class="preview-actions"><button class="detail-save" id="restoreBackup">恢复备份</button></div></dialog></section>
   </div>
   <nav class="bottom-nav" aria-label="主导航">
@@ -413,7 +427,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 </main>
 <script>
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>item.classList.toggle("active",item===button));document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.50";
+const APP_VERSION="v1.51";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -1036,7 +1050,16 @@ document.getElementById("heatPeopleMenu").addEventListener("change",event=>{cons
 document.addEventListener("click",event=>{if(!event.target.closest("#heatPeople")){document.getElementById("heatPeopleMenu").hidden=true;document.getElementById("heatPeopleButton").setAttribute("aria-expanded","false");}});
 for(const id of ["heatTime","heatFrom","heatTo","heatMeal","heatCuisine","heatCity"])document.getElementById(id).addEventListener("change",()=>{document.getElementById("heatDates").hidden=document.getElementById("heatTime").value!=="custom";updateHeatmap();});
 document.querySelectorAll("[data-heat-metric]").forEach(button=>button.addEventListener("click",()=>{heatMetric=button.dataset.heatMetric;document.querySelectorAll("[data-heat-metric]").forEach(x=>{const active=x===button;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});updateHeatmap();}));
-document.getElementById("heatReset").addEventListener("click",()=>{if(heatMap&&heatFitPoints.length)fitHeatView();else updateHeatmap();});
+function resetHeatFilters(){
+ document.getElementById("heatTime").value="all";
+ for(const id of ["heatFrom","heatTo","heatMeal","heatCuisine","heatCity"])document.getElementById(id).value="";
+ document.getElementById("heatDates").hidden=true;heatPeopleSelected.clear();
+ document.getElementById("heatPeopleMenu").hidden=true;document.getElementById("heatPeopleButton").setAttribute("aria-expanded","false");
+ heatMetric="count";document.querySelectorAll("[data-heat-metric]").forEach(button=>{const active=button.dataset.heatMetric==="count";button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+ updateHeatmap();
+}
+document.getElementById("heatFilterReset").addEventListener("click",resetHeatFilters);
+document.getElementById("heatReset").addEventListener("click",()=>{if(heatMap&&heatFitPoints.length){fitHeatView();scheduleHeatDraw();}else updateHeatmap();});
 document.querySelector('[data-page="data"]').addEventListener("click",()=>{setTimeout(updateHeatmap,0);});
 
 </script>
