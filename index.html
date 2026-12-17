@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.53</title>
+<title>HHX v1.54</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -323,6 +323,108 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 #data .heat-mall-label span{overflow:hidden;min-width:0;text-overflow:ellipsis}
 #data .heat-mall-label em{flex:none;color:#9ba59f;font-size:9px;font-style:normal}
 
+/* 美食地图 */
+#data #heatCard{isolation:isolate;--jade:#187a69;--rust:#ae4a17;--sand:#fff0e4;--soft:#f7f6f2;--fine:#65716b;--stroke:#eae7df;font-variant-numeric:tabular-nums;overflow:visible}
+#heatCard .atlas-tools,#heatCard .atlas-line,.atlas-dialog .atlas-line,.atlas-bar,#atlasNotes,#atlasTimeline,.atlas-acts{display:flex;align-items:center;gap:7px;min-width:0}
+#heatCard .atlas-tools{gap:5px}
+#heatCard button,.atlas-dialog button,#atlasReturn{touch-action:manipulation}
+#heatCard .heat-tool,.atlas-dialog .heat-tool{height:34px;width:34px;display:grid;place-items:center;flex:none;cursor:pointer;padding:0;border-radius:10px;border:1px solid var(--line);background:#fff;color:#566760}
+.atlas-i{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px;pointer-events:none;flex:none}
+#heatCard [data-symbol],.atlas-dialog [data-symbol]{font-style:normal;flex:none}
+#heatCard button:active,.atlas-dialog button:active,.atlas-btn:active{filter:brightness(.96)}
+#heatCard button:disabled,.atlas-dialog button:disabled{opacity:.55}
+#heatCard .heat-header{margin:0 0 10px}
+#heatCard .section-title{position:static;background:none;font-size:14px;padding:0;line-height:20px}
+#heatCard .atlas-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3px;border-radius:12px;background:#f5f4f0;gap:2px}
+#heatCard .atlas-tabs button,.atlas-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 9px;min-height:35px;min-width:0;border-radius:9px;white-space:nowrap;color:#505c57;font-weight:550;font-size:12px;line-height:1.3;appearance:none;text-decoration:none}
+#heatCard .atlas-tabs button{border:0;background:transparent;padding:4px 0}
+#heatCard .atlas-tabs button[aria-pressed=true]{background:white;color:var(--rust);font-weight:700;box-shadow:0 1px 5px #30331a13}
+#heatCard #driveMode[aria-pressed=true]{color:#116958;background:#e0f3ed}
+.atlas-btn{border:1px solid var(--line);background:#fff}
+.atlas-btn.major{background:#c9521a;color:white;border-color:transparent}
+.atlas-acts{margin:9px 0 2px}
+.atlas-acts>*{flex:1}
+#atlasFields,#startQuery{margin-top:9px}
+#heatCard #finder>.atlas-line+.atlas-line{margin-top:6px}
+#heatCard #finder .atlas-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#heatCard #startPlace{flex:1;justify-content:flex-start;color:var(--jade);min-width:0}
+#startName{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;text-align:left}
+#heatCard .atlas-line select,#startQuery{width:100%;min-width:0;flex:1;height:36px;font:inherit;font-size:12px;padding:0 8px;background:#fbfaf8;color:#424c47;border:1px solid var(--line);border-radius:9px}
+#heatCard .heat-summary{margin:0;gap:4px 0;flex-wrap:wrap;min-height:40px;color:var(--fine);font-size:11px}
+#heatCard .heat-summary span{padding-right:9px;white-space:nowrap}
+#heatCard .heat-summary span:last-child{padding-right:0}
+#heatCard .heat-summary span+span{padding-left:9px}
+#heatCard .heat-summary b{font-size:14px}
+#heatCard .heat-people-menu label{overflow-wrap:anywhere}
+#heatCard .heat-legend{left:auto;right:8px;bottom:24px;pointer-events:none}
+#heatCard .heat-map-shell{height:clamp(265px,38dvh,350px);border-radius:13px}
+#heatCard #areaSearch{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:9;background:#fff;border-radius:18px;box-shadow:0 2px 12px #30352a24;color:var(--jade);max-width:calc(100% - 105px)}
+#heatCard .heat-message{background:#f5f7f4e8;color:#5e6860;padding:15px 40px}
+#heatCard #atlasNotes{justify-content:space-between;margin:0}
+#heatCard .heat-excluded,.atlas-fine{color:#6b766f;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+#heatCard .atlas-link{border:0;color:var(--jade);font-size:12px;padding:6px 2px;background:transparent;flex:none}
+#heatCard #atlasTimeline{margin-top:9px;gap:6px}
+#atlasTimeline input{width:0;min-width:34px;flex:1;accent-color:#d86629;touch-action:pan-y}
+#atlasTimeline output{font-weight:650;font-size:12px;color:var(--rust);white-space:nowrap}
+#atlasPlay{width:36px;flex:none}
+#heatCard .atlas-detail{border-radius:12px;padding:10px 11px;background:linear-gradient(115deg,#fff5eb,#fffbf6);border:1px solid #f3e2d1;margin-top:9px;line-height:1.55}
+.atlas-bar{justify-content:space-between}
+.atlas-bar strong{font-size:14px;overflow-wrap:anywhere}
+#atlasSheet{min-width:0}
+#atlasSheet .atlas-desc{margin-top:5px;font-size:12px;color:#555f58;overflow-wrap:anywhere}
+#atlasSheet .atlas-tag{display:inline-flex;font-size:11px;font-weight:650;padding:3px 7px;border-radius:7px;background:#ffe7d3;color:var(--rust);white-space:nowrap;flex:none}
+#atlasSheet .atlas-tag.fresh{background:#dcf2eb;color:#126653}
+#atlasSheet .atlas-score{color:#985806;font-weight:650}
+.atlas-list{max-height:234px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);margin-top:9px}
+.atlas-list button{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:44px;padding:8px 6px;width:100%;border:0;border-bottom:1px solid #eeeae4;background:#fff;text-align:left;font-size:12px;line-height:1.5;color:#3d4943}
+.atlas-list button>span:first-child{min-width:0;overflow-wrap:anywhere;flex:1}
+.atlas-list button>span:last-child{white-space:nowrap;text-align:right}
+.atlas-list button[aria-pressed=true]{background:#fff5eb;color:#ad4616}
+.atlas-list small{display:block;color:#657169;font-size:11px}
+.atlas-list b{font-weight:600}
+.atlas-fine{text-align:center;margin:8px 0 1px}
+.atlas-point{font:600 11px/1.2 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#374a44;display:flex;justify-content:center;align-items:center;gap:4px;background:white;border-radius:10px;padding:4px 5px;height:28px;white-space:nowrap;box-shadow:0 1px 6px #142c272b;border:1px solid #dde1d9}
+.atlas-point span{overflow:hidden;min-width:0;text-overflow:ellipsis}
+.atlas-point b{flex:none;font-size:10px;color:#aa481d;background:#ffecdb;padding:3px 4px;border-radius:6px}
+.atlas-point.current,.atlas-point.cluster{background:#1b7666;color:white;border-color:#fff}
+.atlas-point.current b,.atlas-point.cluster b{color:#fff;background:#ffffff27}
+.atlas-point.cluster{border-radius:18px;background:#475e58}
+.atlas-point.current{box-shadow:0 3px 10px #24554b45}
+#heatCard .atlas-point.debut,#heatCard .atlas-dot.debut{box-shadow:0 0 0 2px #ff975e,0 2px 9px #e46d313d}
+@media(prefers-reduced-motion:no-preference){#heatCard .debut{animation:atlas-light .4s ease-out both}}
+@keyframes atlas-light{from{opacity:.45;box-shadow:0 0 0 7px #ff975e26}}
+.atlas-point.current:after{content:"";position:absolute;bottom:-4px;left:calc(50% - 4px);height:8px;width:8px;background:#1b7666;transform:rotate(45deg)}
+.atlas-origin{width:15px;height:15px;border:3px solid #fff;background:#377ec6;border-radius:50%;box-shadow:0 0 0 6px #377ec638}
+.atlas-dialog{border:1px solid #e9e4dc;border-radius:18px;background:#fff;color:#303832;width:min(92vw,385px);max-height:92dvh;padding:14px;margin:auto;overflow:auto}
+.atlas-dialog::backdrop{background:#202d2890}
+.atlas-dialog .atlas-line{margin:10px auto 0}
+.atlas-dialog .atlas-line button{flex:1}
+.atlas-dialog label{display:flex;gap:5px;align-items:center;font-size:12px;accent-color:var(--brand)}
+#annualImage{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;margin:10px 0;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+#atlasReturn{display:flex;align-items:center;gap:6px;margin:0 0 13px}
+body.atlas-open{overflow:hidden}
+body.atlas-open .shell{min-height:0}
+body.atlas-open .bottom-nav,body.atlas-open .top{display:none}
+body.atlas-open .content{overflow:hidden}
+body.atlas-open #data #heatCard{position:fixed;z-index:220;inset:0;display:flex;flex-direction:column;background:white;margin:0;border:0;padding:max(9px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left));border-radius:0;max-width:none;width:auto;overflow:auto;height:100dvh;overscroll-behavior:none}
+body.atlas-open #heatCard>*{flex-shrink:0}
+body.atlas-open #heatCard .heat-map-shell{flex:1 0 170px;height:auto}
+body.atlas-open #atlasBelow{max-height:33dvh;overflow:auto;overscroll-behavior:contain}
+body.atlas-open #heatCard .heat-people-menu{max-height:32dvh}
+body.atlas-open .toast{position:fixed;z-index:400}
+@media(min-width:720px) and (min-height:500px){body.atlas-open #heatCard .heat-filters{grid-template-columns:repeat(3,minmax(0,1fr))}body.atlas-open #atlasBelow{width:min(100%,740px);margin:auto}}
+@media(orientation:landscape) and (max-height:520px){body.atlas-open #data #heatCard{display:grid;grid-template-columns:minmax(250px,37%) 1fr;grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:10px}body.atlas-open #heatCard .heat-map-shell{grid-area:1/2/6/3;height:100%}body.atlas-open #atlasBelow{max-height:none;grid-column:1;min-height:0}body.atlas-open #heatCard .heat-header{margin-bottom:4px}body.atlas-open #heatCard>.atlas-tabs,body.atlas-open #atlasFields,body.atlas-open #atlasSummary{grid-column:1}}
+@media(max-width:360px){#heatCard .atlas-tabs button{font-size:11px;gap:3px}#heatCard .heat-summary span+span{padding-left:6px}#heatCard .atlas-tabs .atlas-i{width:14px}#heatCard .atlas-acts>*{padding-inline:4px}}
+@supports not (height:100dvh){body.atlas-open #data #heatCard{height:100vh}body.atlas-open #atlasBelow{max-height:32vh}}
+#heatCard .atlas-dot{height:14px;width:14px;border-radius:50%;box-shadow:0 1px 4px #102f2630;border:2px solid #fff;background:#e87532}
+#heatCard .atlas-dot.current{background:#197c68}
+#heatCard .atlas-point.flat:after{display:none}
+#heatCard .atlas-detail strong{min-width:0}
+#heatCard #atlasFields[hidden]{display:none!important}
+#heatCard[data-scene="foot"] .heat-filters label:has(#heatCity){grid-column:1/-1}
+#heatCard #heatFilterReset,#heatCard #atlasOptions,#heatCard #atlasFull{position:static}
+body.atlas-open #heatCard .heat-header{flex:none}
+#heatCard .atlas-link{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -373,6 +475,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
     <dialog class="dish-rating-dialog" id="dishRatingDialog" aria-labelledby="dishRatingTitle"><div class="rating-content"><div class="rating-header"><span class="rating-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span><div class="rating-header-copy"><h2 class="rating-title" id="dishRatingTitle">菜品评分</h2><div class="rating-name" id="dishRatingName"></div></div></div><div class="rating-field"><span class="rating-score-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span><input id="dishRatingInput" type="number" inputmode="decimal" min="0" max="5" step="any" aria-label="菜品评分" placeholder="输入 0–5 分"><span>/ 5</span></div><div class="rating-error" id="dishRatingError" role="alert"></div><div class="rating-actions"><button id="dishRatingCancel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>取消</span></button><button class="rating-confirm" id="dishRatingConfirm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>确定</span></button></div></div></dialog>
     <dialog class="receipt-dialog" id="receiptDialog" aria-label="账单预览"><div class="receipt-dialog-head"><strong>账单</strong><button class="mini-icon" id="closeReceipt" aria-label="关闭账单">×</button></div><div class="receipt-paper"><img id="receiptImage" alt="商家小票账单"></div><div class="receipt-hint">长按图片保存至本地</div></dialog>
     <section class="page" id="calendar">
+      <button type="button" class="atlas-btn" id="atlasReturn" hidden>返回美食地图</button>
       <div class="section">
         <div class="monthbar"><button id="prev" aria-label="上个月">‹</button><strong id="monthLabel">2026年12月</strong><button id="next" aria-label="下个月">›</button><button class="mini-icon calendar-today" id="todayCalendar" aria-label="回到今天"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v4m-2-2h4"/></svg></button></div>
         <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
@@ -395,9 +498,23 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
       <div class="section"><h2 class="section-title">店铺</h2><div class="data-toolbar"><input id="dataSearch" type="search" placeholder="搜索商圈、店铺" aria-label="搜索商圈和店铺"><select id="dataSort" aria-label="排序"><option value="score">总评分</option><option value="taste">口味评分</option><option value="visits">到访次数</option><option value="name">名称</option></select></div><div id="restaurantList"></div><div class="data-pager" id="restaurantPager"></div><div class="data-detail" id="restaurantDetail"><span>选择店铺查看详情</span></div><div class="history-section" id="restaurantDishes" hidden><div class="history-heading"><span>菜品记录</span><small id="dishHistoryStore"></small></div><div class="history-summary" id="dishHistorySummary"></div><div class="data-table-wrap"><table class="data-table history-table" id="dishHistoryTable"><thead id="dishHistoryHead"></thead><tbody id="dishHistoryRows"></tbody></table></div><div class="data-pager" id="dishHistoryPager"></div></div></div>
       <div class="section"><h2 class="section-title">商圈</h2><div id="mallList"></div><div class="data-pager" id="mallPager"></div><div class="data-detail" id="mallDetail"><span>选择商圈查看详情</span></div><div class="history-section" id="mallStores" hidden><div class="history-heading"><span>到访店铺</span><small id="mallStoresName"></small></div><div class="history-summary" id="mallStoresSummary"></div><div class="data-table-wrap"><table class="data-table history-table mall-store-table" id="mallStoreTable"><thead><tr><th>序号</th><th>店铺</th><th>次数</th><th>金额</th></tr></thead><tbody id="mallStoreRows"></tbody></table></div><div class="data-pager" id="mallStorePager"></div></div></div>
 
-      <div class="section heat-card" id="heatCard">
-        <div class="heat-header"><div class="heat-heading"><span class="heat-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-4 4.5-6 7-6 10a6 6 0 0 0 12 0c0-3-2-5.5-6-10Z"/><path d="M9.5 15a2.5 2.5 0 0 0 5 0"/></svg></span><h2 class="section-title">就餐热力图</h2></div><button class="heat-tool" id="heatFilterReset" type="button" aria-label="重置筛选参数" title="重置筛选参数"><svg viewBox="0 0 24 24"><path d="M3 5h12l-4.5 5v6l-3 2v-8L3 5Z"/><path d="m17 13 4 4m0-4-4 4"/></svg></button></div>
-        <div class="heat-filters">
+      <section class="section heat-card" id="heatCard" aria-label="美食地图">
+        <div class="heat-header">
+          <div class="heat-heading"><span class="heat-heading-icon" data-symbol="map"></span><h2 class="section-title">美食地图</h2></div>
+          <div class="atlas-tools">
+            <button class="heat-tool" id="atlasOptions" aria-label="展开或收起条件" data-symbol="tune" aria-expanded="true"></button>
+            <button class="heat-tool" id="heatFilterReset" aria-label="重置筛选参数" title="重置筛选参数" data-symbol="undo"></button>
+            <button class="heat-tool" id="atlasFull" aria-label="地图全屏" title="地图全屏" data-symbol="full" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="atlas-tabs" role="group" aria-label="地图视图">
+          <button data-mode="heat" aria-pressed="true"><i data-symbol="heat"></i>热力</button>
+          <button data-mode="foot" aria-pressed="false"><i data-symbol="pin"></i>足迹</button>
+          <button data-mode="find" aria-pressed="false"><i data-symbol="find"></i>找店</button>
+          <button data-mode="time" aria-pressed="false"><i data-symbol="time"></i>时光</button>
+        </div>
+        <div id="atlasFields">
+          <div class="heat-filters">
           <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><select class="heat-select" id="heatTime" aria-label="时间范围"><option value="all">全部时间</option><option value="week">本周</option><option value="month">本月</option><option value="year">本年</option><option value="custom">自定义时间</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
           <div class="heat-people" id="heatPeople"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1M16 5a3 3 0 0 1 0 6M17 13a5 5 0 0 1 3.5 5v1"/></svg><button class="heat-people-button" id="heatPeopleButton" type="button" aria-expanded="false" aria-label="选择人员"><span>全部人员</span></button><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="heat-people-menu" id="heatPeopleMenu" hidden></div></div>
           <div class="heat-dates" id="heatDates" hidden><input id="heatFrom" type="date" aria-label="开始日期"><input id="heatTo" type="date" aria-label="结束日期"></div>
@@ -406,16 +523,64 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
           <label class="heat-field"><svg class="heat-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="heat-select" id="heatCity" aria-label="城市"><option value="">全部城市</option></select><svg class="heat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
           <div class="heat-metric" role="group" aria-label="热力指标"><button class="active" type="button" data-heat-metric="count" aria-pressed="true">次数</button><button type="button" data-heat-metric="amount" aria-pressed="false">金额</button></div>
         </div>
-        <div class="heat-summary"><span>就餐 <b id="heatRecordCount">0</b>次</span><span>可上图 <b id="heatMappedCount">—</b>次</span></div>
-        <div class="heat-map-shell"><div class="heat-map" id="heatMap" aria-label="就餐热力地图"></div><div class="heat-message" id="heatMessage">正在加载地图…</div><button class="heat-tool heat-map-reset" id="heatReset" type="button" aria-label="重置地图视图" title="重置地图视图"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 8H8v3m7-3h1v3m-7 5H8v-3m7 3h1v-3"/></svg></button><div class="heat-legend"><span>低</span><i></i><span>高</span></div></div>
-        <div class="heat-excluded" id="heatExcluded" aria-live="polite"></div>
-      </div>
+          <div id="finder" hidden>
+            <div class="atlas-line">
+              <button id="startPlace" class="atlas-btn"><i data-symbol="pin"></i><span id="startName">选择出发地</span><i data-symbol="down"></i></button>
+              <button class="heat-tool" data-atlas="locate" aria-label="定位当前位置" title="定位当前位置" data-symbol="locate"></button>
+            </div>
+            <div class="atlas-tabs atlas-line" role="group" aria-label="找店条件">
+              <button id="nearMode" aria-pressed="true">附近推荐</button>
+              <button id="awayMode" aria-pressed="false">好久没吃</button>
+              <button id="driveMode" aria-pressed="false"><i data-symbol="car"></i>等时圈</button>
+            </div>
+            <div class="atlas-line">
+              <select id="arrivals" aria-label="到访状态"><option value="all">全部店铺</option><option value="seen">吃过的</option><option value="new">未打卡</option></select>
+              <select id="awayDays" aria-label="未到访天数" hidden><option value="30">至少 30 天</option><option value="60" selected>至少 60 天</option><option value="90">至少 90 天</option></select>
+              <select id="nearKm" aria-label="直线距离"><option value="1">直线 1 km 内</option><option value="3" selected>直线 3 km 内</option><option value="5">直线 5 km 内</option></select>
+              <select id="driveMins" aria-label="驾车时间" hidden><option value="10">驾车 10 分钟内</option><option value="20" selected>驾车 20 分钟内</option><option value="30">驾车 30 分钟内</option></select>
+            </div>
+          </div>
+          <div id="yearFields" class="atlas-line" hidden>
+            <select id="atlasYear" aria-label="回放年份"></select><select id="atlasPeople" aria-label="回放人员"></select>
+          </div>
+        </div>
+        <div id="atlasSummary" class="heat-summary" aria-live="polite"></div>
+        <div class="heat-map-shell">
+          <div class="heat-map" id="heatMap" aria-label="美食地图"></div>
+          <div class="heat-message" id="heatMessage">正在加载地图…</div>
+          <button class="heat-tool heat-map-reset" id="heatReset" aria-label="重置地图视图" title="重置地图视图" data-symbol="fit"></button>
+          <button class="atlas-btn" id="areaSearch" hidden>搜索此区域</button>
+          <div class="heat-legend"><span>低</span><i></i><span>高</span></div>
+        </div>
+        <div id="atlasBelow">
+          <div id="atlasNotes"><span class="heat-excluded" id="heatExcluded" aria-live="polite"></span><button class="atlas-link" id="mapRetry" hidden>重新连接</button></div>
+          <div id="atlasTimeline" hidden>
+            <button class="atlas-btn" id="atlasPlay" aria-label="播放"></button>
+            <input type="range" id="atlasMonth" min="1" max="12" step="1" aria-label="累计到月份">
+            <output id="atlasMonthLabel" for="atlasMonth"></output>
+            <button class="atlas-btn" id="openPoster"><i data-symbol="image"></i>年度海报</button>
+          </div>
+          <div id="atlasSheet"></div>
+        </div>
+      </section>
+      <dialog class="atlas-dialog" id="atlasOrigin" aria-label="选择出发地">
+        <div class="atlas-bar"><strong>选择出发地</strong><button class="heat-tool" data-close="atlasOrigin" aria-label="关闭" data-symbol="cross"></button></div>
+        <div class="atlas-line"><button class="atlas-btn" data-atlas="locate"><i data-symbol="locate"></i>当前位置</button><button class="atlas-btn" data-atlas="pick"><i data-symbol="pin"></i>地图选点</button></div>
+        <input id="startQuery" type="search" placeholder="搜索商圈、地标或店铺" aria-label="搜索出发地" autocomplete="off">
+        <div id="startResults"></div>
+      </dialog>
+      <dialog class="atlas-dialog" id="atlasPoster" aria-label="年度足迹海报">
+        <div class="atlas-bar"><strong>年度足迹</strong><button class="heat-tool" data-close="atlasPoster" aria-label="关闭" data-symbol="cross"></button></div>
+        <img id="annualImage" alt="年度就餐次数、店铺和足迹分布">
+        <div class="atlas-bar"><label><input type="checkbox" id="posterMoney">显示金额</label><a class="atlas-btn major" id="savePoster" download><i data-symbol="download"></i>保存图片</a></div>
+        <div class="atlas-fine">也可长按图片保存</div>
+      </dialog>
     </section>
     <section class="page" id="manage"><div class="manage-shell"><div class="manager-heading"><strong>数据管理</strong></div><div class="manage-tabs" id="manageTabs"><button class="active" data-manage="archive">记录</button><button data-manage="backups">备份</button><button data-manage="logs">日志</button><button data-manage="account">用户</button></div>
 <div class="section manage-panel" data-manage-panel="archive"><div class="row between"><div class="manage-title-group"><h2 class="section-title">用餐记录</h2><span class="manage-meta" id="archiveCount"></span></div></div><div class="archive-filter"><label class="archive-date" for="archiveFrom"><span class="archive-date-hint">开始日期</span><input id="archiveFrom" type="date" placeholder="开始日期" aria-label="开始日期"></label><label class="archive-date" for="archiveTo"><span class="archive-date-hint">结束日期</span><input id="archiveTo" type="date" placeholder="结束日期" aria-label="结束日期"></label><input id="archiveSearch" type="search" placeholder="搜索商圈、店名、菜系" aria-label="搜索商圈、店名、菜系"><button class="mini-icon" id="archiveClear" aria-label="清空查询">×</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>日期</th><th>店铺</th><th>菜系</th><th>金额</th><th>编辑</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div class="manager-pager" id="archivePager"></div></div>
 <div class="section manage-panel" id="backupSection" data-manage-panel="backups" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">备份管理</h2><small class="manage-meta" id="backupCount"></small></div><div class="backup-toolbar"><button class="mini-icon" id="refreshBackups" aria-label="刷新备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button><button class="mini-icon" id="createBackup" aria-label="创建备份">＋</button><button class="mini-icon" id="backupSelectMode" aria-label="选择备份" title="批量选择"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="9" height="9" rx="2"/><path d="m6 8.5 1.5 1.5L10 7M15.5 6h5M15.5 10h5M4 17h16M4 20h12"/></svg></button></div><div class="backup-selection" id="backupSelectionTools" hidden><label><input type="checkbox" id="selectAllBackups"> 全选</label><button class="mini-icon" id="backupCancel" aria-label="取消选择">×</button><button class="backup-delete" id="delete" aria-label="删除所选备份" title="删除所选"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 12a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7m4 4v6m4-6v6"/></svg></button></div></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>备份日期</th><th>类型</th><th>操作</th></tr></thead><tbody id="backupList"></tbody></table></div><div class="manager-pager" id="backupPager"></div></div>
 <div class="section manage-panel" data-manage-panel="logs" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">操作日志</h2><small class="manage-meta" id="logCount"></small></div><button class="mini-icon" id="refreshLogs" aria-label="刷新日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button></div><div class="log-filters"><label>月份<input id="logMonth" type="month"></label><label>模块<select id="logModule"><option value="">全部</option><option>记录</option><option>店铺</option><option>商圈</option><option>备份</option><option>用户</option></select></label><label>结果<select id="logResult"><option value="">全部</option><option>完成</option><option>失败</option><option>待处理</option></select></label></div><input class="manage-search" id="logSearch" type="search" placeholder="关键词" aria-label="搜索日志"><details class="log-range"><summary>按日期进一步筛选</summary><div class="archive-filter"><label>开始<input id="logFrom" type="date"></label><label>结束<input id="logTo" type="date"></label></div></details><div id="logList"></div><div class="manager-pager" id="logPager"></div></div>
-<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.53</footer>
+<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.54</footer>
 <dialog id="backupPreview" class="receipt-dialog"><div class="receipt-dialog-head"><strong>备份内容</strong><button class="mini-icon" id="closeBackupPreview" aria-label="关闭">×</button></div><div id="backupIdentity" class="backup-identity"></div><div id="backupOverview" class="backup-overview"></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>日期</th><th>店铺</th><th>金额</th></tr></thead><tbody id="backupContents"></tbody></table></div><div class="manager-pager" id="backupContentsPager"></div><div class="preview-actions"><button class="detail-save" id="restoreBackup">恢复备份</button></div></dialog></section>
   </div>
   <nav class="bottom-nav" aria-label="主导航">
@@ -431,7 +596,7 @@ html #manage .manager-table th:last-child,html #manage .manager-table td:last-ch
 </main>
 <script>
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>item.classList.toggle("active",item===button));document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.53";
+const APP_VERSION="v1.54";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -511,7 +676,7 @@ document.getElementById("saveAttendee").addEventListener("click",()=>{const inpu
 document.getElementById("newAttendee").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();document.getElementById("saveAttendee").click();}});
 renderAttendees();
 
-function readFormSnapshot(){return {attendees:[...selectedAttendees],location:selectedPlaces.shop?{...selectedPlaces.shop}:null,mallLocation:selectedPlaces.mall?{...selectedPlaces.mall}:null,dateTime:document.getElementById("dateTime").value,weather:document.getElementById("weather").value,mall:document.getElementById("mall").value.trim(),shop:document.getElementById("shop").value.trim(),dianpingCheckin:document.getElementById("dianpingCheckin").getAttribute("aria-checked")==="true",meal:document.querySelector(".meal.active").dataset.meal,cuisine:document.querySelector(".cuisines .pill.active:not(.cuisine-edit):not(.cuisine-add)")?.textContent||"徽菜",dishes:[...document.querySelectorAll("#dishList .dish-row")].map(row=>({name:row.querySelector("input").value,category:row.querySelector("select").value,amount:row.querySelector(".amount").value})),parkingMode:document.getElementById("parkingHas").classList.contains("active"),parking:document.getElementById("parking").value,discountHours:document.getElementById("discountHours").value,parkingPaid:document.getElementById("parkingPaid").value,manual:manualTotalEnabled,manualTotal:document.getElementById("manualTotal").value};}
+function readFormSnapshot(){return {attendees:[...selectedAttendees],location:selectedPlaces.shop?{...selectedPlaces.shop}:null,mallLocation:selectedPlaces.mall?{...selectedPlaces.mall}:null,dateTime:document.getElementById("dateTime").value,weather:document.getElementById("weather").value,mall:document.getElementById("mall").value.trim(),shop:document.getElementById("shop").value.trim(),voucher:voucherCheckin.getAttribute("aria-checked")==="true",dianpingCheckin:document.getElementById("dianpingCheckin").getAttribute("aria-checked")==="true",meal:document.querySelector(".meal.active").dataset.meal,cuisine:document.querySelector(".cuisines .pill.active:not(.cuisine-edit):not(.cuisine-add)")?.textContent||"其他",dishes:[...document.querySelectorAll("#dishList .dish-row")].map(row=>({name:row.querySelector("input").value,category:row.querySelector("select").value,amount:row.querySelector(".amount").value})),parkingMode:document.getElementById("parkingHas").classList.contains("active"),parking:document.getElementById("parking").value,discountHours:document.getElementById("discountHours").value,parkingPaid:document.getElementById("parkingPaid").value,manual:manualTotalEnabled,manualTotal:document.getElementById("manualTotal").value};}
 function applyFormSnapshot(snapshot){selectedAttendees=new Set(Array.isArray(snapshot.attendees)?snapshot.attendees.filter(x=>typeof x==="string"&&x.trim()):[]);attendeeEditing=false;closeAttendeeEditor();renderAttendees();selectedPlaces.shop=snapshot.location?{...snapshot.location}:null;selectedPlaces.mall=snapshot.mallLocation?{...snapshot.mallLocation}:null;updateLocationStatus();document.getElementById("dateTime").value=snapshot.dateTime;document.getElementById("weather").value=snapshot.weather||"多云";document.getElementById("mall").value=snapshot.mall;document.getElementById("shop").value=snapshot.shop;updateClearButton("mall");updateClearButton("shop");document.getElementById("voucherCheckin").setAttribute("aria-checked",String(Boolean(snapshot.voucher)));document.getElementById("voucherCheckin").classList.toggle("active",Boolean(snapshot.voucher));document.getElementById("dianpingCheckin").setAttribute("aria-checked",String(Boolean(snapshot.dianpingCheckin)));document.getElementById("dianpingCheckin").classList.toggle("active",Boolean(snapshot.dianpingCheckin));document.querySelectorAll(".meal").forEach(meal=>meal.classList.toggle("active",meal.dataset.meal===snapshot.meal));document.querySelectorAll(".cuisines .pill:not(.cuisine-add):not(.cuisine-edit)").forEach(chip=>chip.classList.toggle("active",chip.textContent===snapshot.cuisine));document.getElementById("dishList").innerHTML=snapshot.dishes.map(dish=>'<div class="dish-row"><input class="dish-input" value="'+dish.name+'" placeholder="菜名"><select class="dish-input category">'+categoryOptions()+'</select><label class="dish-price"><input class="dish-input amount" type="number" value="'+dish.amount+'" min="0" placeholder="金额" aria-label="菜品金额"><span>元</span></label><button class="delete" aria-label="删除菜品">×</button></div>').join("");document.querySelectorAll("#dishList .category").forEach((select,index)=>select.value=snapshot.dishes[index].category);document.getElementById("parking").value=snapshot.parking;document.getElementById("discountHours").value=snapshot.discountHours;document.getElementById("parkingPaid").value=snapshot.parkingPaid;manualTotalEnabled=Boolean(snapshot.manual);document.getElementById("manualTotal").value=snapshot.manualTotal;(snapshot.parkingMode?document.getElementById("parkingHas"):document.getElementById("parkingNone")).click();updateTotal();}document.getElementById("save").addEventListener("click",()=>{if(editingRecord){const oldDate=editingRecord.date,index=editingRecord.index,item=meals[oldDate][index],source=item[6],snapshot=readFormSnapshot(),[newDate,newTime]=snapshot.dateTime.split("T"),newMeal=snapshot.meal,total=Number(document.getElementById("total").textContent.replace(/[¥,]/g,""))||0;item[0]=document.querySelector(".meal.active span")?.textContent||mealIcons[newMeal]||"🍽️";item[1]=newMeal;item[2]=newTime;item[3]=snapshot.shop;item[4]=snapshot.cuisine;item[5]=total;if(source){Object.assign(source,{attendees:snapshot.attendees.slice(),mallUpdatedAt:Date.now(),date:newDate,mealType:newMeal,time:newTime,mall:snapshot.mall,restaurant:snapshot.shop,location:snapshot.location,mallLocation:snapshot.mallLocation,cuisine:snapshot.cuisine,weather:snapshot.weather,dianpingCheckin:snapshot.dianpingCheckin,voucher:snapshot.voucher,total,dishes:snapshot.dishes.map(dish=>({name:dish.name,category:dish.category,amount:Number(dish.amount)||0})),parking:{discountHours:snapshot.parkingMode?Number(snapshot.discountHours):0,discountMin:source.parking.discountMin,fee:Number(snapshot.parkingMode?snapshot.parkingPaid:snapshot.parking)||0}});}if(newDate!==oldDate){meals[oldDate].splice(index,1);if(!meals[oldDate].length)delete meals[oldDate];meals[newDate]=meals[newDate]||[];meals[newDate].push(item);meals[newDate].sort((a,b)=>a[2].localeCompare(b[2]));selected=newDate;}rebuildCalendarMarks();renderDay();renderCalendar();renderDataLists();renderArchives();editingRecord=null;editDefaults=null;audit("记录","修改记录",snapshot.shop+" · "+newDate);toast("修改已保存");}else{const snapshot=readFormSnapshot(),[date,time]=snapshot.dateTime.split("T");if(!date||!time||!snapshot.shop.trim()){toast("请填写时间和店名");return;}const record={attendees:snapshot.attendees.slice(),id:"HHX-"+Date.now(),mallUpdatedAt:Date.now(),owner:activeUser,date,time,mealType:snapshot.meal,mall:snapshot.mall,restaurant:snapshot.shop,location:snapshot.location,mallLocation:snapshot.mallLocation,cuisine:snapshot.cuisine,weather:snapshot.weather,dianpingCheckin:snapshot.dianpingCheckin,voucher:snapshot.voucher,total:Number(document.getElementById("total").textContent.replace(/[¥,]/g,""))||0,dishes:snapshot.dishes.map(d=>({name:d.name,category:d.category,amount:Number(d.amount)||0})),parking:{discountHours:snapshot.parkingMode?Number(snapshot.discountHours):0,fee:Number(snapshot.parkingMode?snapshot.parkingPaid:snapshot.parking)||0},rating:{taste:0,environment:0,service:0,location:0}};simulatedRecords.push(record);(meals[date]||(meals[date]=[])).push([mealIcons[record.mealType]||"🍽️",record.mealType,time,record.restaurant,record.cuisine,record.total,record]);meals[date].sort((a,b)=>a[2].localeCompare(b[2]));rebuildCalendarMarks();renderCalendar();renderDay();selectStatsRange();renderDataLists();renderArchives();audit("记录","新增记录",record.restaurant+" · "+record.date);toast("已保存");}document.getElementById("save").innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h12l3 3v13H4V4zM8 4v6h8V4M8 20v-7h8v7"/></svg><span>保存</span>';document.getElementById("save").setAttribute("aria-label","保存记录");updateTotal();});
 document.getElementById("resetForm").addEventListener("click",()=>{
  editingRecord=null;editDefaults=null;const snapshot={...initialForm,location:null,mallLocation:null,mall:"",shop:"",dishes:[],parkingMode:false,parking:"",parkingPaid:"",discountHours:"1",manual:false,manualTotal:"",dianpingCheckin:false,voucher:false};
@@ -900,6 +1065,7 @@ async function updateCalendarMap(){
   if(calendarMarkers.length){if(mapProvider==="amap")calendarMap.add(calendarMarkers);document.getElementById("calendarResetView").disabled=false;fitCalendarView();scheduleCalendarLayout();}
   attribution.hidden=!entries.some(entry=>entry.point.source==="模拟");message.hidden=Boolean(entries.length);if(!entries.length)message.textContent=all.length?"位置暂无法显示":"所选日期暂无可显示的位置";
   if(entries.length>1)drawCalendarRoutes(entries,live);
+  atlas.focusVisit();
  }catch(error){if(request===calendarRenderSequence){message.hidden=false;attribution.hidden=true;message.textContent=mapError(error);}}
 }
 const suggestionTimers={mall:0,shop:0},suggestionGeneration={mall:0,shop:0};
@@ -976,8 +1142,8 @@ function refreshHeatOptions(){
  const cuisines=[...new Set(simulatedRecords.map(r=>String(r.cuisine||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN"));setHeatOptions("heatCuisine",cuisines.map(x=>[x,x]),"全部菜系");
  const cities=[...new Set(simulatedRecords.map(heatCityOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN"));const cityOptions=cities.map(x=>[x,x]);if(simulatedRecords.some(r=>!heatCityOf(r)))cityOptions.push([HEAT_UNKNOWN_CITY,"未知城市"]);setHeatOptions("heatCity",cityOptions,"全部城市");
  const names=[...new Set([...attendeeDefaults,...customAttendees,...simulatedRecords.flatMap(heatAttendees)])];const menu=document.getElementById("heatPeopleMenu");
- menu.innerHTML='<label><input type="checkbox" data-heat-all '+(!heatPeopleSelected.size?'checked':'')+'>全部人员</label>'+names.map(name=>'<label><input type="checkbox" data-heat-person="'+escapeText(name)+'" '+(heatPeopleSelected.has(name)?'checked':'')+'>'+escapeText(name)+'</label>').join("")+'<label><input type="checkbox" data-heat-person="'+HEAT_UNRECORDED+'" '+(heatPeopleSelected.has(HEAT_UNRECORDED)?'checked':'')+'>未记录</label>';
- document.querySelector("#heatPeopleButton span").textContent=heatPeopleSelected.size?[...heatPeopleSelected].map(x=>x===HEAT_UNRECORDED?"未记录":x).join("、"):"全部人员";
+ menu.innerHTML='<label><input type="checkbox" data-heat-all '+(!heatPeopleSelected.size?'checked':'')+'>全部人员</label><label><input type="checkbox" data-heat-person="both" '+(heatPeopleSelected.has('both')?'checked':'')+'>两人同行</label>'+names.map(name=>'<label><input type="checkbox" data-heat-person="'+escapeText(name)+'" '+(heatPeopleSelected.has(name)?'checked':'')+'>'+escapeText(name)+'</label>').join("")+'<label><input type="checkbox" data-heat-person="'+HEAT_UNRECORDED+'" '+(heatPeopleSelected.has(HEAT_UNRECORDED)?'checked':'')+'>未记录</label>';
+ document.querySelector("#heatPeopleButton span").textContent=heatPeopleSelected.size?[...heatPeopleSelected].map(x=>x==="both"?"两人同行":x===HEAT_UNRECORDED?"未记录":x).join("、"):"全部人员";
 }
 function currentHeatFilter(){return {time:document.getElementById("heatTime").value,from:document.getElementById("heatFrom").value,to:document.getElementById("heatTo").value,meal:document.getElementById("heatMeal").value,cuisine:document.getElementById("heatCuisine").value,city:document.getElementById("heatCity").value,people:heatPeopleSelected};}
 function heatPointEligible(p){return validPoint(p)&&!(Number(p.longitude)===0&&Number(p.latitude)===0)&&["GCJ-02","WGS84"].includes(pointSystem(p));}
@@ -1030,7 +1196,7 @@ function layoutHeatMalls(candidates,zoom,size,project){
  if(zoom<8||!size||size.width<1||size.height<1)return [];
  const limitByZoom=zoom<11?2:zoom<12?3:zoom<14?6:zoom<16?10:14;
  const limit=Math.max(2,Math.min(limitByZoom,Math.floor(size.width*size.height/15000)));
- const reserved=[{left:size.width-52,top:0,right:size.width,bottom:49},{left:0,top:size.height-40,right:100,bottom:size.height}];
+ const reserved=[{left:size.width-52,top:0,right:size.width,bottom:49},{left:0,top:size.height-27,right:size.width,bottom:size.height},{left:size.width-126,top:size.height-59,right:size.width,bottom:size.height}];
  const ranked=[...candidates].sort((a,b)=>(b.visits||0)-(a.visits||0)||(a.approximate?1:0)-(b.approximate?1:0)||(a.rank||0)-(b.rank||0)||a.name.localeCompare(b.name,"zh-CN"));
  const result=[],occupied=reserved.slice();
  for(const item of ranked){
@@ -1054,6 +1220,7 @@ function mergeHeatMalls(recorded,nearby){
  return result;
 }
 function renderHeatMalls(){
+ if(!atlas.heatVisible())return;
  if(!heatMap||!document.getElementById("data").classList.contains("active"))return;
  const zoom=heatMap.getZoom(),selected=layoutHeatMalls(mergeHeatMalls(heatMallRecorded,zoom>=11?heatMallNearby:[]),zoom,heatMap.getSize(),p=>heatMap.lngLatToContainer(p));
  const desired=new Set(selected.map(item=>item.id));
@@ -1127,45 +1294,967 @@ function ensureHeatLayer(){
  if(heatLayer)return;if(typeof AMap.CustomLayer!=="function")throw new Error("热力图图层不可用");
  heatCanvas=document.createElement("canvas");heatCanvas.style.pointerEvents="none";heatBuffer=document.createElement("canvas");
  heatLayer=new AMap.CustomLayer(heatCanvas,{zIndex:120,zooms:[2,20]});heatLayer.render=renderHeatLayer;heatMap.add(heatLayer);
- for(const event of ["complete","moveend","zoomend","resize"])heatMap.on(event,()=>{scheduleHeatDraw();scheduleHeatMallRefresh();});
 }
-async function updateHeatmap(){
- const request=++heatRequest;if(!document.getElementById("data").classList.contains("active"))return;
- refreshHeatOptions();const filter=currentHeatFilter(),records=filterHeatRecords(simulatedRecords,filter),message=document.getElementById("heatMessage"),excluded=document.getElementById("heatExcluded");
- document.getElementById("heatRecordCount").textContent=records.length;document.getElementById("heatMappedCount").textContent="—";excluded.textContent="";
- if(filter.time==="custom"&&filter.from&&filter.to&&filter.from>filter.to){heatPoints=[];scheduleHeatDraw();message.hidden=false;message.textContent="开始日期不能晚于结束日期";return;}
- message.hidden=false;message.textContent="正在加载地图…";
- try{
-  if(mapProvider!=="amap")throw new Error("热力图需要高德地图");
-  if(!amapReady&&!await ensureAutoAmap())throw new Error("地图连接失败，请检查网络或域名设置");
-  if(request!==heatRequest||!document.getElementById("data").classList.contains("active"))return;
-  if(!heatMap)heatMap=new AMap.Map("heatMap",{viewMode:"2D",resizeEnable:true,zoom:12,mapStyle:"amap://styles/light",features:["bg","road"]});
+// 美食地图共用一张高德底图，热力和足迹共用筛选，找店与时光各自保留条件。
+const atlas=(()=>{
+ const $=id=>document.getElementById(id),card=$('heatCard'),content=document.querySelector('.shell .content'),esc=escapeText;
+ const symbols={
+  map:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16',
+  foot:'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  heat:'M13 3c1 5-4 5-3 10-2-1-3-3-3-4-5 6-1 12 5 12 7 0 10-9 1-18ZM12 21c-3-2-2-5 0-7 2 2 3 5 0 7Z',
+  find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',time:'M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6m2-3v5l3 2',
+  full:'M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5',exit:'M4 8h4V4m8 0v4h4M4 16h4v4m8 0v-4h4',
+  die:'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 8h.2M12 12h.2M16 16h.2M8 16h.2M16 8h.2',
+  play:'M7 4v16l12-8Z',pause:'M8 5v14M16 5v14',image:'M5 3h14v18H5zM5 17l5-6 3 3 2-2 4 4M15 8h.01',
+  back:'M20 12H4m7-7-7 7 7 7',ok:'m4 12 5 5L20 6',cross:'m6 6 12 12M18 6 6 18',down:'m6 9 6 6 6-6',
+  car:'M3 16V10l3-5h12l3 5v6H3ZM3 10h18M6 13h1m10 0h1M6 16v3m12-3v3',
+  undo:'M4 10a8 8 0 1 1 1 7M4 4v6h6',tune:'M4 7h5m4 0h7M4 17h9m4 0h3M9 5h4v4H9zm4 10h4v4h-4z',
+  fit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  locate:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v5m0 12v5M1 12h5m12 0h5',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',nav:'M3 10 21 3l-7 18-3-8Z',pen:'m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z',
+  list:'M8 6h12M8 12h12M8 18h12M3 6h.3M3 12h.3M3 18h.3'
+ };
+ symbols.pin=symbols.foot;
+ const icon=k=>'<svg aria-hidden="true" class="atlas-i" viewBox="0 0 24 24"><path d="'+symbols[k]+'"/></svg>';
+ const button=(key,label,symbol,primary=false)=>'<button type="button" data-atlas="'+key+'" class="atlas-btn'+(primary?' major':'')+'">'+(symbol?icon(symbol):'')+label+'</button>';
+ const actionRow=html=>'<div class="atlas-acts">'+html+'</div>';
+ const options=(items,chosen)=>items.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(key)===String(chosen)?'selected':'')+'>'+esc(label)+'</option>').join('');
+ const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value));
+ const active=()=>$('data').classList.contains('active');
+ const live=seq=>seq===heatRequest&&active();
+ const latest=()=>dateKey(new Date());
+ const eligible=r=>r.date<=latest()&&String(r.restaurant||'').trim();
+ const sortRecent=(a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time);
+ const amount=rows=>rows.reduce((n,r)=>n+Math.round((Number(r.total)||0)*100),0)/100;
+ const coord=p=>[Number(p.longitude),Number(p.latitude)];
+ const asGCJ=p=>({...p,coordSystem:'GCJ-02',source:p.source||'手动'});
+ const personMatch=(r,key)=>key==='both'?['han','xiao'].every(n=>heatAttendees(r).includes(n)):key===HEAT_UNRECORDED?!heatAttendees(r).length:!key||heatAttendees(r).includes(key);
+ const clean=name=>String(name||'').normalize('NFKC').toLowerCase().replace(/[\s·•()（）]/g,'');
+ function meters(a,b){
+  const rad=Math.PI/180,y=rad*(a.latitude-b.latitude),x=rad*(a.longitude-b.longitude);
+  const k=Math.sin(y/2)**2+Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin(x/2)**2;
+  return 12742000*Math.asin(Math.min(1,Math.sqrt(k)));
+ }
+ const kmText=n=>n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km';
+ const age=(date,now=latest())=>Math.round((Date.parse(now)-Date.parse(date))/86400000);
+ const modes=['heat','foot','find','time'];
+ let mode='heat',full=false,folded=false,scrollBefore=0,calendarTrip=null,playTimer=0,clockYear=0;
+ let list=[],current='',expanded=false,shown=5,detailsOpen=false,markerFrame=0,positionSeq=0;
+ let selectedPin='',pins=[],origin=null,choosing=false,geoBusy=false,originChoices=[],originQuery=0,originTimer=0;
+ let drawState='',drawBag=new Set(),autoDraw=false,routeBusy=false,routeUnknown=[],mapPendingHere=false;
+ let away=false,drive=false,sessionViewport=null,yearVisits=[],reportYear=0,nearNotice='',mapFault=false;
+ const converted=new Map(),nearCache=new Map(),routeCache=new Map();
+ const activeStore=()=>list.find(p=>p.key===current);
+ const isHistory=()=>mode==='foot'||mode==='heat';
+ const gcj=p=>heatPointEligible(p)?pointSystem(p)==='GCJ-02'?p:converted.get(coord(p).join(','))||null:null;
+ function coordinateKey(p){return pointSystem(p)+':'+coord(p).join(',')}
+ async function convertRows(rows,seq){
+  const pending=new Map();
+  for(const r of rows)for(const p of [r.location,r.mallLocation]){
+   if(heatPointEligible(p)&&!gcj(p))pending.set(coord(p).join(','),p);
+  }
+  // 多次就餐可复用同一坐标。每批最多发起四个转换请求。
+  const entries=[...pending];
+  for(let i=0;i<entries.length&&live(seq);i+=4){
+   await Promise.all(entries.slice(i,i+4).map(async ([key,p])=>{
+    const q=await demoAmapPoint(p).catch(()=>null);
+    if(q)converted.set(key,{latitude:q.latitude,longitude:q.longitude,coordSystem:'GCJ-02',source:p.source});
+   }));
+  }
+ }
+ function makeStore(r){
+  const raw=heatPointEligible(r.location)?r.location:null,point=gcj(raw);
+  const name=String(r.restaurant||'').trim(),mall=String(r.mall||'').trim(),poi=String(raw?.poiId||'');
+  const key=poi?'id:'+poi:'store:'+JSON.stringify([clean(name),clean(mall),heatCityOf(r),raw?coordinateKey(raw):'']);
+  return {key,name,mall,city:heatCityOf(r),kind:r.cuisine||'',poi,point,raw,rows:[],last:null};
+ }
+ function sameStore(a,b){
+  if(a.poi&&b.poi)return a.poi===b.poi;
+  if(a.city&&b.city&&a.city.replace(/市$/,'')!==b.city.replace(/市$/,''))return false;
+  const exact=clean(a.name)===clean(b.name);
+  if(!a.raw||!b.raw)return exact&&clean(a.mall)===clean(b.mall);
+  const pair=a.point&&b.point?[a.point,b.point]:pointSystem(a.raw)===pointSystem(b.raw)?[a.raw,b.raw]:null;
+  if(!pair)return false;
+  const d=meters(...pair);
+  if(exact)return d<=120;
+  if(d>65)return false;
+  const short=p=>clean(shortCalendarRestaurant({restaurant:p.name,mall:p.mall}));
+  return short(a)===short(b)&&(!a.mall||!b.mall||clean(a.mall)===clean(b.mall));
+ }
+ function aggregate(rows){
+  const out=[],ids=new Map(),coords=new Map();
+  const sorted=rows.slice().sort(sortRecent);
+  const entries=sorted.map(r=>[r,makeStore(r)]).sort((a,b)=>Number(Boolean(b[1].poi))-Number(Boolean(a[1].poi))||Number(Boolean(b[1].raw))-Number(Boolean(a[1].raw)));
+  for(const [r,p] of entries){
+   let group=(p.poi?ids:coords).get(p.key);
+   if(!group){
+    const matches=out.filter(g=>sameStore(g,p));
+    group=matches.length===1?matches[0]:p;
+    if(group===p)out.push(group);
+    (p.poi?ids:coords).set(p.key,group);
+   }
+   group.rows.push(r);
+   if(!group.point&&p.point)group.point=p.point;
+  }
+  for(const g of out){
+   g.rows.sort(sortRecent);g.last=g.rows[0];g.count=g.rows.length;g.days=age(g.last.date);
+   g.name=g.last.restaurant;g.mall=g.last.mall||'';g.kind=g.last.cuisine||'';
+   const rate=g.last.rating||places.find(p=>p.name===g.name)?.rating;
+   const rating=['taste','environment','service','location'].reduce((v,k)=>v+(Number(rate?.[k])||0),0)/4;
+   g.score=rating>0?rating.toFixed(2).replace(/0$/,''):'';
+  }
+  return out.sort((a,b)=>b.count-a.count||sortRecent(a.last,b.last));
+ }
+ function timeRows(year,who,month=12){
+  const cutoff=year+'-'+String(month).padStart(2,'0');
+  return simulatedRecords.filter(r=>eligible(r)&&r.date.startsWith(year+'-')&&r.date.slice(0,7)<=cutoff&&personMatch(r,who));
+ }
+ function setYears(reset=false){
+  const now=new Date(),thisYear=now.getFullYear();
+  const years=[...new Set([thisYear,...simulatedRecords.filter(eligible).map(r=>Number(r.date.slice(0,4))).filter(Number.isInteger)])].sort((a,b)=>b-a);
+  const year=reset?thisYear:Number($('atlasYear').value)||thisYear;
+  $('atlasYear').innerHTML=options(years.map(y=>[y,y+' 年']),year);
+  const names=new Set([...attendeeDefaults,...customAttendees,...simulatedRecords.flatMap(heatAttendees)]);
+  $('atlasPeople').innerHTML=options([['','全部人员'],['both','两人同行'],...[...names].map(x=>['person:'+x,x]),[HEAT_UNRECORDED,'未记录']],reset?'':$('atlasPeople').value);
+  const cur=Number($('atlasYear').value),end=cur===thisYear?now.getMonth()+1:12;
+  $('atlasMonth').max=end;$('atlasPlay').disabled=end<=1;
+  if(reset||clockYear!==cur)$('atlasMonth').value=end;
+  clockYear=cur;
+  $('atlasMonthLabel').textContent='至 '+$('atlasMonth').value+' 月';
+ }
+ function toggleClock(){
+  if(playTimer){stopClock();return}
+  const bar=$('atlasMonth');
+  if(+bar.value>=+bar.max)bar.value=1;
+  $('atlasPlay').innerHTML=icon('pause');$('atlasPlay').setAttribute('aria-label','暂停回放');
+  const tick=async()=>{
+   if(!playTimer||mode!=='time'||!active())return;
+   const n=playTimer;
+   await update(false);
+   if(!playTimer||n!==playTimer)return;
+   if(+bar.value>=+bar.max){stopClock();return}
+   playTimer=setTimeout(()=>{bar.value=+bar.value+1;tick()},950);
+  };
+  playTimer=setTimeout(tick,0);
+ }
+ function stopClock(){
+  clearTimeout(playTimer);playTimer=0;
+  $('atlasPlay').innerHTML=icon('play');$('atlasPlay').setAttribute('aria-label','播放足迹');
+ }
+ function timePeople(){
+  const v=$('atlasPeople').value;
+  return v.startsWith('person:')?v.slice(7):v;
+ }
+ function note(t){$('heatExcluded').textContent=t}
+ function status(t){$('heatMessage').hidden=!t;$('heatMessage').textContent=t||''}
+ function summary(items){
+  $('atlasSummary').innerHTML=items.map(([v,t])=>'<span><b>'+esc(v)+'</b>'+esc(t)+'</span>').join('');
+ }
+ function clearChoices(){
+  drawState='';drawBag.clear();current='';expanded=false;detailsOpen=false;shown=5;selectedPin='';
+ }
+ function refreshUI(){
+  card.dataset.scene=mode;
+  card.querySelectorAll('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode));
+  card.querySelector('.heat-filters').hidden=!isHistory();
+  card.querySelector('.heat-legend').hidden=mode!=='heat';
+  card.querySelector('.heat-metric').hidden=mode!=='heat';
+  $('finder').hidden=mode!=='find';$('yearFields').hidden=mode!=='time';$('atlasTimeline').hidden=mode!=='time';
+  $('nearKm').hidden=drive;$('driveMins').hidden=!drive;
+  $('awayDays').hidden=!away;$('arrivals').hidden=away;
+  pressed($('nearMode'),!away);pressed($('awayMode'),away);pressed($('driveMode'),drive);
+  $('startName').textContent=geoBusy?'正在定位…':origin?.name||'选择出发地';
+  $('atlasFields').hidden=folded;pressed($('atlasOptions'),!folded);$('atlasOptions').setAttribute('aria-expanded',String(!folded));
+  $('atlasFull').innerHTML=icon(full?'exit':'full');pressed($('atlasFull'),full);
+  $('atlasFull').title=full?'退出全屏':'地图全屏';$('atlasFull').setAttribute('aria-label',$('atlasFull').title);
+  $('areaSearch').hidden=mode!=='find'||(!choosing&&!mapPendingHere);
+  $('areaSearch').textContent=choosing?'用地图中心出发':'搜索此区域';
+ }
+ function viewport(){
+  if(!heatMap)return null;
+  const p=validPickerPoint(heatMap.getCenter());
+  return p?{center:coord(p),zoom:heatMap.getZoom()}:null;
+ }
+ function maintainView(change){
+  const v=viewport();change();refreshUI();
+  requestAnimationFrame(()=>{
+   if(!active()||!heatMap)return;
+   heatMap.resize?.();
+   if(v)heatMap.setZoomAndCenter(v.zoom,v.center,true);
+   redraw();
+  });
+ }
+ function setFull(value){
+  if(value===full)return;
+  if(value)scrollBefore=content.scrollTop;
+  maintainView(()=>{
+   full=value;folded=full;
+   document.body.classList.toggle('atlas-open',full);
+   $('atlasBelow').scrollTop=0;
+   if(!full)content.scrollTop=scrollBefore;
+  });
+ }
+ function toggleFull(){
+  if(!full){
+   setFull(true);
+   try{history.pushState({hhxMap:true},'',location.href)}catch{}
+  }else if(history.state?.hhxMap)history.back();
+  else setFull(false);
+ }
+ function back(){
+  if(expanded||detailsOpen||choosing){
+   expanded=false;detailsOpen=false;choosing=false;refreshUI();renderSheet();redraw();return true;
+  }
+  return false;
+ }
+ window.addEventListener('popstate',()=>{
+  if(!full)return;
+  if(back()){try{history.pushState({hhxMap:true},'',location.href)}catch{}}
+  else setFull(false);
+ });
+ function releaseFull(){
+  if(!full)return;
+  if(history.state?.hhxMap)history.replaceState(null,'',location.href);
+  setFull(false);
+ }
+ function clearMarkers(){
+  if(pins.length&&heatMap)heatMap.remove(pins);
+  pins=[];
+ }
+ function clearMallLabels(){
+  clearTimeout(heatMallTimer);heatMallGeneration++;heatMallRecorded=[];
+  if(heatMap)for(const {marker} of heatMallMarkers.values())heatMap.remove(marker);
+  heatMallMarkers.clear();
+ }
+ function fit(points){
+  if(!points.length||!heatMap)return;
+  const previous=heatFitPoints;heatFitPoints=points;fitHeatView();heatFitPoints=previous;
+ }
+ function choosePin(key,pan){
+  const item=list.find(p=>p.key===key);
+  if(!item||choosing||drawState==='locked')return;
+  stopClock();drawState='';current=key;expanded=false;detailsOpen=true;
+  if(pan&&item.point&&heatMap)heatMap.setZoomAndCenter(Math.max(15,heatMap.getZoom()),coord(item.point),true);
+  renderSheet();redraw();
+  if(full)$('atlasBelow').scrollTop=0;
+  else card.querySelector('.heat-map-shell').scrollIntoView({block:'nearest'});
+ }
+ function focusCluster(group){
+  if(drawState==='locked')return;
+  stopClock();
+  const points=group.map(item=>coord(item.point)),z=heatMap.getZoom();
+  if(z>=18||points.every(p=>String(p)===String(points[0]))){
+   selectedPin=group.map(x=>x.key);current=group[0].key;drawState='';detailsOpen=true;expanded=false;
+   shown=group.length;renderSheet();redraw();return;
+  }
+  const middle=points.reduce((xy,p)=>[xy[0]+p[0]/points.length,xy[1]+p[1]/points.length],[0,0]);
+  heatMap.setZoomAndCenter(Math.min(19,z+2),middle,true);
+ }
+ function addPin(p,node,x,y,z,click){
+  const marker=new AMap.Marker({content:node,position:coord(p),offset:new AMap.Pixel(x,y),zIndex:z,clickable:!!click,bubble:false});
+  if(click)marker.on('click',click);
+  heatMap.add(marker);pins.push(marker);
+ }
+ function pinText(p){return mode==='find'?(drive?Math.ceil(p.seconds/60)+'分':p.count?'去过':'新'):p.count+'次'}
+ function renderPins(){
+  if(!heatMap||!active())return;
+  clearMarkers();if(mode==='heat')return;
+  const size=heatMap.getSize(),z=heatMap.getZoom(),clusters=[],used=[];
+  if(!size?.width||!size?.height)return;
+  const project=p=>{
+   const px=heatMap.lngLatToContainer(coord(p));
+   return {x:Number(px?.x??px?.getX?.()),y:Number(px?.y??px?.getY?.())};
+  };
+  if(mode==='find'&&origin){
+   const node=document.createElement('div');node.className='atlas-origin';node.title='出发地';
+   addPin(origin,node,-7,-7,190);
+   const o=project(origin);used.push([o.x-11,o.y-11,o.x+11,o.y+11]);
+  }
+  if(choosing)return;
+  const visible=list.filter(p=>p.point).sort((a,b)=>Number(b.key===current)-Number(a.key===current));
+  for(const p of visible){
+   const {x,y}=project(p.point);
+   if(!(x>=0&&y>=0&&x<size.width&&y<size.height))continue;
+   const g=clusters.find(c=>Math.hypot(c.x-x,c.y-y)<(z<13?59:z<16?41:25));
+   if(g)g.items.push(p);else clusters.push({items:[p],x,y});
+  }
+  used.push([size.width-53,0,size.width,53],[0,size.height-22,size.width,size.height]);
+  if(!$('areaSearch').hidden)used.push([size.width/2-56,0,size.width/2+56,48]);
+  for(const {items,x,y} of clusters){
+   const p=items[0],isGroup=items.length>1,highlight=p.key===current;
+   const debut=items.some(item=>item.debut)?' debut':'';
+   const node=document.createElement('div'),label=shortCalendarRestaurant({restaurant:p.name,mall:p.mall});
+   const width=isGroup?54:Math.min(133,Math.max(70,Array.from(label).length*12+43));
+   const dx=Math.max(-x+2,Math.min(-width/2,size.width-x-width-2));
+   let dy=-34,ok=false;
+   for(const offset of [-34,7,-14]){
+    const rect=[x+dx-2,y+offset-2,x+dx+width+2,y+offset+30];
+    if(rect[1]<0||rect[3]>size.height||used.some(b=>rect[0]<b[2]&&rect[2]>b[0]&&rect[1]<b[3]&&rect[3]>b[1]))continue;
+    dy=offset;used.push(rect);ok=true;break;
+   }
+   if(!ok){
+    node.className='atlas-dot'+debut+(highlight?' current':'');node.title=p.name;
+    addPin(p.point,node,-7,-7,170,()=>isGroup?focusCluster(items):choosePin(p.key,false));continue;
+   }
+   node.className='atlas-point'+debut+(isGroup?' cluster':'')+(highlight?' current':'')+(dy!==-34?' flat':'');
+   node.style.width=width+'px';node.title=isGroup?items.length+' 家店':p.name;
+   node.innerHTML=isGroup?'<span>'+items.length+' 家</span>':'<span>'+esc(label)+'</span><b>'+pinText(p)+'</b>';
+   addPin(p.point,node,dx,dy,highlight?185:175,()=>isGroup?focusCluster(items):choosePin(p.key,false));
+  }
+ }
+ function redraw(){
+  if(!heatMap||!active())return;
+  if(mode==='heat'){scheduleHeatDraw();scheduleHeatMallRefresh();return}
+  if(!markerFrame)markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderPins()});
+ }
+ function useOrigin(p,name){
+  if(!validPoint(p))return;
+  ++positionSeq;geoBusy=false;choosing=false;mapPendingHere=false;
+  origin={...(pointSystem(p)==='WGS84'?p:asGCJ(p)),name:name||'地图选点'};clearChoices();redraw();update();
+ }
+ function initMap(){
+  if(heatMap)return;
+  heatMap=new AMap.Map('heatMap',{viewMode:'2D',resizeEnable:true,zoom:12,mapStyle:'amap://styles/light',features:['bg','road'],animateEnable:false});
+  for(const event of ['complete','moveend','zoomend','resize'])heatMap.on(event,redraw);
+  heatMap.on('dragend',()=>{
+   if(mode!=='find'||!active())return;mapPendingHere=true;refreshUI();redraw();
+  });
+  heatMap.on('click',event=>{
+   if(mode==='find'&&choosing)useOrigin(validPickerPoint(event.lnglat),'地图选点');
+  });
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(active()){heatMap.resize?.();redraw()}}).observe($('heatMap'));
+ }
+ async function ready(seq){
+  if(mapProvider!=='amap')return false;
+  if(!amapReady&&!await ensureAutoAmap())return false;
+  if(!live(seq))return false;
+  try{initMap();return true}catch{return false}
+ }
+ function resetView(){
+  mapPendingHere=false;refreshUI();
+  if(!heatMap||mapFault){mapFault=false;update();return}
+  if(heatFitPoints.length)fitHeatView();
+  else if(mode==='find'&&origin)heatMap.setZoomAndCenter(15,coord(origin),true);
+  redraw();
+ }
+ function statusForMap(message){
+  $('mapRetry').hidden=!mapFault;
+  status(mapFault?'底图暂不可用，可重试':message);
+ }
+ function showHeat(rows){
+  const mapped=[],points=new Map();
+  for(const r of rows){
+   const p=gcj(r.location);
+   if(!p)continue;
+   mapped.push({record:r,point:p});
+   const [lng,lat]=coord(p),key=lng+','+lat;
+   if(!points.has(key))points.set(key,{lng,lat,count:0});
+   points.get(key).count+=heatMetric==='count'?1:Math.max(0,Number(r.total)||0);
+  }
+  const missing=rows.length-mapped.length;
+  summary([[rows.length,'次就餐'],[mapped.length,'次可上图'],[money(amount(rows)),'实付']]);
+  note([missing?missing+' 条未定位或待转换':'',rows.some(r=>r.location?.source==='模拟')?'含模拟数据':''].filter(Boolean).join(' · '));
+  if(mapFault){statusForMap('');return}
   ensureHeatLayer();
-  const candidates=records.filter(r=>heatPointEligible(r.location));const converted=await Promise.all(candidates.map(async record=>{const p=record.location;if(pointSystem(p)==="GCJ-02")return {record,point:p};const q=await demoAmapPoint(p);return q?{record,point:q}:null;}));
-  if(request!==heatRequest||!document.getElementById("data").classList.contains("active"))return;
-  const mapped=converted.filter(Boolean),groups=new Map();for(const {record,point} of mapped){const lng=Number(point.longitude),lat=Number(point.latitude),key=lng+","+lat,amount=Number(record.total);if(!groups.has(key))groups.set(key,{lng,lat,count:0});groups.get(key).count+=heatMetric==="count"?1:(Number.isFinite(amount)&&amount>0?amount:0);}
-  const points=[...groups.values()].filter(p=>p.count>0);heatPoints=points;heatMax=Math.max(1,...points.map(p=>p.count));heatFitPoints=[...groups.values()].map(p=>[p.lng,p.lat]);
-  document.getElementById("heatMappedCount").textContent=mapped.length;const missing=records.length-mapped.length,notes=[];if(missing)notes.push(missing+" 条记录未定位或坐标无法转换");if(mapped.some(x=>x.point.source==="模拟"))notes.push("含模拟数据");excluded.textContent=notes.join(" · ");
-  if(heatFitPoints.length)fitHeatView();scheduleHeatDraw();heatMallRecorded=[];renderHeatMalls();updateRecordedHeatMalls(records,mapped,request).catch(error=>console.warn("商圈位置更新失败",error));scheduleHeatMallRefresh();message.hidden=Boolean(points.length);if(!points.length)message.textContent=records.length?(mapped.length?"当前记录没有可显示的支出":"暂无可显示的位置"):"当前条件下暂无记录";
- }catch(error){if(request===heatRequest){message.hidden=false;message.textContent=mapError(error);}}
-}
+  heatPoints=[...points.values()].filter(p=>p.count>0);
+  heatMax=Math.max(1,...heatPoints.map(p=>p.count));
+  heatFitPoints=[...points.values()].map(p=>[p.lng,p.lat]);
+  fitHeatView();redraw();
+  updateRecordedHeatMalls(rows,mapped,heatRequest).catch(()=>{});
+  statusForMap(heatPoints.length?'':!rows.length?'当前条件下暂无记录':mapped.length?'当前记录没有支出':'暂无可显示的位置');
+ }
+ function showHistory(rows,refit){
+  list=aggregate(rows);
+  if(mode==='time'){
+   const month=Number($('atlasMonth').value);
+   for(const p of list)p.debut=Number(p.rows.at(-1).date.slice(5,7))===month;
+  }
+  const missing=rows.filter(r=>!gcj(r.location)).length;
+  summary([[rows.length,'次就餐'],[list.length,'家店'],[money(amount(rows)),'实付']]);
+  note([mode==='time'?'本月新增 '+list.filter(p=>p.debut).length+' 家':'',missing?missing+' 条未定位或待转换':'',rows.some(r=>r.location?.source==='模拟')?'含模拟数据':''].filter(Boolean).join(' · '));
+  if(!activeStore()){current=list[0]?.key||'';expanded=false}
+  heatFitPoints=list.filter(p=>p.point).map(p=>coord(p.point));
+  if(!mapFault&&heatMap){
+   const bounds=mode==='time'?aggregate(yearVisits).filter(p=>p.point).map(p=>coord(p.point)):heatFitPoints;
+   if(refit&&bounds.length)fit(bounds);
+   if(!refit&&!sessionViewport&&mode==='time'&&heatFitPoints.length&&!playTimer)fitHeatView();
+   if(sessionViewport){heatMap.setZoomAndCenter(sessionViewport.zoom,sessionViewport.center,true);sessionViewport=null}
+   redraw();
+  }
+  statusForMap(!rows.length?'当前条件下暂无记录':!heatFitPoints.length?'暂无可显示的位置':'');
+  renderSheet();
+ }
+ // 找店的出发地与录入表单相互独立。地点和路线结果只在本页短期缓存。
+ function callbackResult(start,ms=9000){
+  return new Promise(resolve=>{
+   let finished=false;
+   const done=value=>{if(finished)return;finished=true;clearTimeout(timer);resolve(value)};
+   const timer=setTimeout(()=>done(null),ms);
+   try{start(done)}catch{done(null)}
+  });
+ }
+ const plugin=name=>callbackResult(done=>AMap.plugin([name],()=>done(true)));
+ function memo(cache,key,get,ms){
+  const old=cache.get(key);
+  if(old&&Date.now()-old.time<ms)return old.promise;
+  const task={time:Date.now(),promise:Promise.resolve().then(get).catch(()=>null)};
+  cache.set(key,task);
+  task.promise.then(value=>{if(value==null&&cache.get(key)===task)cache.delete(key)});
+  if(cache.size>180)cache.delete(cache.keys().next().value);
+  return task.promise;
+ }
+ function findPOIs(center,radius){
+  return memo(nearCache,coord(center).join(',')+'|'+radius,()=>callbackResult(done=>{
+   const service=new AMap.PlaceSearch({type:'050000',city:'全国',citylimit:false,pageSize:25,pageIndex:1,extensions:'base'});
+   service.searchNearBy('餐饮',coord(center),radius,(state,res)=>{
+    if(state==='no_data'){done([]);return}
+    done(state==='complete'?res?.poiList?.pois||[]:null);
+   });
+  }),300000);
+ }
+ function driveSeconds(start,end){
+  const key=coord(start).join(',')+'>'+coord(end).join(',');
+  return memo(routeCache,key,()=>callbackResult(done=>{
+   new AMap.Driving({policy:0}).search(coord(start),coord(end),(state,res)=>{
+    const seconds=state==='complete'?res?.routes?.[0]?.time:null;
+    done(seconds!=null&&seconds!==''&&Number.isFinite(+seconds)&&+seconds>=0?+seconds:null);
+   });
+  },12000),180000);
+ }
+ function buildCandidates(rows,pois,base){
+  const groups=aggregate(rows);
+  const pool=[],system=pointSystem(base);
+  for(const g of groups){
+   g.point=[g.point,g.raw].find(p=>p&&pointSystem(p)===system);
+   if(g.point)pool.push(g);
+  }
+  for(const poi of pois){
+   if(!poi?.name)continue;
+   const location=pointFromAmap(poi);
+   if(!heatPointEligible(location))continue;
+   const p=makeStore({restaurant:location.name,location,cuisine:typeof poi.type==='string'?poi.type.split(';').filter(Boolean).at(-1):''});
+   if(pool.some(g=>sameStore(g,p)))continue;
+   pool.push({...p,count:0,score:''});
+  }
+  for(const p of pool)p.distance=meters(base,p.point);
+  return pool;
+ }
+ function distanceText(p){return drive?Math.ceil(p.seconds/60)+' 分钟':kmText(p.distance)}
+ function constrain(pool){
+  return pool.filter(p=>{
+   if(!drive&&p.distance>+$('nearKm').value*1000)return false;
+   if(away)return p.count>0&&p.days>=+$('awayDays').value;
+   const kind=$('arrivals').value;
+   return kind==='all'||(kind==='seen'?p.count>0:!p.count);
+  });
+ }
+ function rankCandidates(a,b){
+  return (away?b.days-a.days:0)||(drive?a.seconds-b.seconds:0)||a.distance-b.distance||a.name.localeCompare(b.name,'zh-CN');
+ }
+ let pendingDrive=[],checked=0,firstLocate=true;
+ function showResults(final=true,refit=true){
+  list.sort(rankCandidates);
+  if(!activeStore())current=list[0]?.key||'';
+  const notes=[nearNotice];
+  if(drive){
+   summary([[list.length,'家可达'],[checked,'家已核验'],[pendingDrive.length+routeUnknown.length,'家待估']]);
+   notes.push('逐店估时');
+   if(routeUnknown.length)notes.push(routeUnknown.length+' 家暂无法估时');
+  }else summary([[list.length,'家符合'],[list.filter(p=>p.count).length,'家去过']]);
+  if(list.some(p=>p.raw?.source==='模拟'))notes.push('含模拟数据');
+  note(notes.filter(Boolean).join(' · '));
+  heatFitPoints=[coord(origin),...list.map(g=>coord(g.point))];
+  if(!mapFault&&heatMap&&refit)fitHeatView();
+  if(choosing)status('');
+  else statusForMap(list.length||!final||origin?'':'请选择出发地');
+  if(final&&autoDraw&&list.length){autoDraw=false;drawOne();return}
+  if(final)autoDraw=false;
+  renderSheet();redraw();
+ }
+ async function estimate(seq){
+  if(routeBusy||!live(seq))return;
+  routeBusy=true;drawState='';drawBag.clear();
+  showResults(false,false);
+  const base=origin,cutoff=Number($('driveMins').value)*60;
+  const loaded=!mapFault&&(!!window.AMap?.Driving||await plugin('AMap.Driving'));
+  if(!live(seq))return;
+  if(!loaded){routeUnknown.push(...pendingDrive);pendingDrive=[];nearNotice='驾车服务不可用，可切回直线距离'}
+  const batch=pendingDrive.splice(0,10);
+  let consecutiveFailures=0;
+  for(let i=0;i<batch.length;i++){
+   const p=batch[i],seconds=await driveSeconds(base,p.point);
+   if(!live(seq))return;
+   if(seconds===null){
+    routeUnknown.push(p);
+    if(++consecutiveFailures>=3){pendingDrive.unshift(...batch.slice(i+1));break}
+   }else{
+    consecutiveFailures=0;checked++;
+    if(seconds<=cutoff){p.seconds=seconds;list.push(p)}
+   }
+   summary([[list.length,'家可达'],[checked,'家已核验'],[batch.length-i-1+pendingDrive.length+routeUnknown.length,'家待估']]);
+   if(i+1<batch.length)await new Promise(r=>setTimeout(r,250));
+   if(!live(seq))return;
+  }
+  routeBusy=false;showResults();
+ }
+ async function searchNearby(seq,rows){
+  routeUnknown=[];pendingDrive=[];routeBusy=false;checked=0;nearNotice='';list=[];
+  if(origin&&pointSystem(origin)!=='GCJ-02'&&!mapFault){
+   const resolved=gcj(origin)||await demoAmapPoint(origin);
+   if(!live(seq))return;
+   origin=resolved?{...resolved,name:origin.name}:null;
+  }
+  if(!origin){
+   const local=aggregate(rows).filter(p=>p.point||p.raw);
+   if(!mapFault){
+    const start=local.find(p=>p.point);
+    if(start)heatMap.setZoomAndCenter(13,coord(start.point),true);
+   }
+   summary([]);note('');statusForMap('');
+   if(!mapFault&&firstLocate){firstLocate=false;locate();return}
+   refreshUI();renderSheet();return;
+  }
+  const base=origin,radius=drive?Math.min(50000,+$('driveMins').value*1800):+$('nearKm').value*1000;
+  const fetchNew=!away&&$('arrivals').value!=='seen';
+  const pois=fetchNew?mapFault?null:await findPOIs(base,radius):[];
+  if(!live(seq))return;
+  if(pois===null)nearNotice='附近搜索暂不可用，仅查询本地记录';
+  else if(fetchNew&&pois.length>=25)nearNotice='附近返回前 25 个地点';
+  const pool=constrain(buildCandidates(rows,pois||[],base)).sort((a,b)=>a.distance-b.distance);
+  if(drive){
+   pendingDrive=pool;
+   if(pendingDrive.length){await estimate(seq);return}
+  }else list=pool;
+  showResults();
+ }
+ async function locate(){
+  if(geoBusy)return;
+  if($('atlasOrigin').open)$('atlasOrigin').close();
+  const geo=++positionSeq;++heatRequest;geoBusy=true;choosing=false;routeBusy=false;
+  clearChoices();list=[];clearMarkers();refreshUI();status('正在定位…');note('');summary([]);renderSheet();
+  const loaded=await ready(heatRequest);
+  if(geo!==positionSeq||mode!=='find'||!active())return;
+  let p=null;
+  if(loaded&&await plugin('AMap.Geolocation')&&geo===positionSeq){
+   p=await callbackResult(done=>{
+    new AMap.Geolocation({enableHighAccuracy:true,timeout:8000,convert:true,noIpLocate:3,showMarker:false,showCircle:false,showButton:false}).getCurrentPosition((state,res)=>done(state==='complete'?validPickerPoint(res?.position):null));
+   },10000);
+  }
+  if(geo!==positionSeq||mode!=='find'||!active())return;
+  geoBusy=false;
+  if(p)useOrigin(p,'当前位置');
+  else{
+   mapFault=!loaded;refreshUI();
+   if(origin){toast('定位失败，保留原出发地');update();return}
+   autoDraw=false;statusForMap('');note('未能定位，请选择商圈或地图选点');renderSheet();
+  }
+ }
+ function savedOrigins(){
+  const seen=new Set(),saved=[];
+  for(const key of ['mallLocation','location'])for(const r of simulatedRecords.filter(eligible).sort(sortRecent)){
+   const p=r[key],name=key==='location'?r.restaurant:r.mall;
+   if(!name||!heatPointEligible(p))continue;
+   const value=gcj(p)||(mapFault?p:null);
+   if(!value)continue;
+   const id=name+':'+coord(value).map(n=>n.toFixed(3)).join(',');
+   if(seen.has(id))continue;
+   seen.add(id);saved.push({...value,name,address:key==='location'?[r.mall,p.address].filter(Boolean).join(' · ')||'到访店铺':'已记录商圈'});
+  }
+  return saved;
+ }
+ function showOrigins(raw,limit=20){
+  originChoices=raw.slice(0,limit);
+  $('startResults').innerHTML=originChoices.length?'<div class="atlas-list">'+originChoices.map((p,i)=>'<button data-start="'+i+'"><span><b>'+esc(p.name)+'</b><small>'+esc(p.address||'')+'</small></span>'+icon('pin')+'</button>').join('')+'</div>':'<div class="atlas-fine">暂无匹配的地点</div>';
+ }
+ function queryOrigin(){
+  const q=$('startQuery').value.trim(),id=++originQuery;
+  clearTimeout(originTimer);
+  const local=savedOrigins().filter(p=>clean(p.name+p.address).includes(clean(q)));
+  showOrigins(local);
+  if(!q||!amapReady||mapFault)return;
+  originTimer=setTimeout(async()=>{
+   const poi=await callbackResult(done=>new AMap.PlaceSearch({city:'全国',pageSize:12,extensions:'base'}).search(q,(state,res)=>done(state==='complete'?res.poiList?.pois:[])));
+   if(id!==originQuery||!$('atlasOrigin').open)return;
+   const remote=(poi||[]).map(pointFromAmap).filter(heatPointEligible);
+   showOrigins([...remote,...local.filter(p=>!remote.some(v=>v.name===p.name&&meters(v,p)<100))]);
+  },370);
+ }
+ function openOrigins(){
+  ++positionSeq;geoBusy=false;firstLocate=false;statusForMap('');refreshUI();
+  renderSheet();$('startQuery').value='';queryOrigin();
+  if(!$('atlasOrigin').open)$('atlasOrigin').showModal();
+ }
+ function drawOne(){
+  if(!list.length||routeBusy)return;
+  let pool=list.filter(p=>!drawBag.has(p.key));
+  if(!pool.length){drawBag.clear();pool=list.filter(p=>p.key!==current)}
+  if(!pool.length)pool=list;
+  const p=pool[Math.floor(Math.random()*pool.length)];
+  drawBag.add(p.key);current=p.key;drawState='draw';selectedPin='';detailsOpen=true;expanded=false;
+  renderSheet();redraw();
+  if(!mapFault&&p.point)heatMap?.setZoomAndCenter(15,coord(p.point),true);
+  if(full)$('atlasBelow').scrollTop=0;
+ }
+ function prefill(p){
+  const form=readFormSnapshot(),changed=editingRecord||uploadedPhotos.length||JSON.stringify(form)!==JSON.stringify(initialForm);
+  if(changed&&!window.confirm('将替换当前录入内容，继续吗？'))return;
+  releaseFull();$('resetForm').click();
+  const stored=p.last,inp=$('shop');
+  inp.value=p.name;$('mall').value=p.mall;
+  selectedPlaces.shop=p.point?{...p.point,name:p.name}:p.raw;
+  selectedPlaces.mall=stored?.mallLocation?{...stored.mallLocation}:null;
+  updateLocationStatus();updateClearButton('shop');updateClearButton('mall');
+  const chips=[...document.querySelectorAll('#cuisineOptions .pill:not(.cuisine-add):not(.cuisine-edit)')];
+  const cuisine=chips.find(x=>x.textContent.trim()===p.kind);
+  for(const x of chips)x.classList.toggle('active',x===cuisine);
+  const hour=new Date().getHours();
+  const meal=hour<5?'零食':hour<10?'早餐':hour<15?'午餐':hour<17?'零食':hour<22?'晚餐':'零食';
+  document.querySelector('#mealOptions [data-meal="'+meal+'"]')?.click();
+  document.querySelector('.tab-buttons [data-page="record"]').click();content.scrollTop=0;
+  if(!cuisine)toast('已填店铺，请选择菜系');
+ }
+ function navURL(p){
+  const url=new URL('https://uri.amap.com/navigation');
+  const destination=x=>coord(x).join(',')+','+String(x.name||'').replaceAll(',','，');
+  url.searchParams.set('to',destination({...p.point,name:p.name}));
+  if(origin&&mode==='find')url.searchParams.set('from',destination(origin));
+  for(const [k,v] of Object.entries({mode:'car',src:'HHX',coordinate:'gaode',callnative:'1'}))url.searchParams.set(k,v);
+  return url.toString();
+ }
+ const storeName=p=>shortCalendarRestaurant({restaurant:p.name,mall:p.mall});
+ function infoCard(p){
+  const finding=mode==='find',tag=finding?distanceText(p):p.count+' 次';
+  const originInfo=p.mall||restaurantDisplayInfo({restaurant:p.name,mall:p.mall}).detail||p.raw?.address||p.city||'';
+  const shopInfo=[originInfo,p.kind].filter(Boolean).join(' · ');
+  const last=p.last,previous=last?esc(last.date.replaceAll('-','/'))+'　'+money(Number(last.total)||0):'未打卡';
+  const dishes=last?.dishes?.map(d=>d.name).filter(Boolean).slice(0,3).join('、');
+  const why=finding&&last?(p.days?'距上次 '+p.days+' 天':'今天去过'):'';
+  let facts=(why?why+'　':'')+previous;
+  if(p.score)facts+='　<span class="atlas-score">★ '+esc(p.score)+'</span>';
+  const name=p.name;
+  const detail=(shopInfo?'<div class="atlas-desc">'+esc(shopInfo)+'</div>':'')+
+   '<div class="atlas-desc">'+facts+'</div>'+(dishes?'<div class="atlas-desc">'+esc(dishes)+'</div>':'');
+  return '<div class="atlas-detail"><div class="atlas-bar"><strong>'+esc(name)+'</strong><span class="atlas-tag '+(p.count?'':'fresh')+'">'+esc(tag)+'</span></div>'+
+    (full&&!detailsOpen&&!drawState&&!expanded?'':detail)+
+    (full&&!drawState?'<button class="atlas-link" data-atlas="moreInfo">'+(detailsOpen?'收起详情':'展开详情')+'</button>':'')+'</div>';
+ }
+ function recordRows(p){
+  return '<div class="atlas-list">'+p.rows.map((r,i)=>'<button data-entry="'+i+'"><span><b>'+esc(r.date)+'　'+esc(r.mealType)+'</b><small>'+esc(r.time)+' · '+esc(heatAttendees(r).join('、')||'未记录')+(!heatPointEligible(r.location)?' · 未定位':'')+'</small></span><span>'+money(+r.total||0)+'</span>'+icon('down')+'</button>').join('')+'</div>';
+ }
+ function shopList(){
+  const finding=mode==='find',subset=selectedPin?list.filter(p=>selectedPin.includes(p.key)):list;
+  let html=selectedPin?'<button class="atlas-link" data-atlas="allPins">返回全部店铺</button>':'';
+  html+='<div class="atlas-list" id="atlasList">'+subset.slice(0,shown).map(p=>{
+   const mark=finding?distanceText(p):p.count+' 次';
+   const sub=[p.mall||restaurantDisplayInfo({restaurant:p.name,mall:p.mall}).detail||p.city,p.kind].filter(Boolean).join(' · ');
+   const secondary=finding?(p.count?(away?p.days+' 天未去':p.count+' 次到访'):'未打卡'):p.point?money(amount(p.rows)):'未定位';
+   return '<button data-shop="'+list.indexOf(p)+'" aria-pressed="'+(p.key===current)+'"><span><b>'+esc(storeName(p))+'</b><small>'+esc(sub||p.name)+'</small></span><span><b>'+esc(mark)+'</b><small>'+secondary+'</small></span></button>';
+  }).join('')+'</div>';
+  if(shown<subset.length)html+='<button class="atlas-link" data-atlas="more">显示更多 · '+(subset.length-shown)+'</button>';
+  return html;
+ }
+ function renderSheet(){
+  const target=$('atlasSheet'),p=activeStore(),finding=mode==='find';
+  if(mode==='heat'){target.replaceChildren();return}
+  const fine=t=>'<div class="atlas-fine">'+t+'</div>';
+  let html='';
+  if(finding){
+   if(choosing){target.innerHTML=fine('轻点地图选择出发地')+actionRow(button('cancelPick','取消选点'));return}
+   if(geoBusy||!origin){
+    target.innerHTML=(geoBusy?fine('正在获取出发地'):fine('选择一个出发地查找附近店铺'))+actionRow(button('origin','选择出发地','pin',true));return;
+   }
+   if(routeBusy){target.innerHTML=fine('正在逐店核算车程…')+actionRow(button('distance','改用直线距离'));return}
+   if(!p){
+    html=fine(nearNotice.includes('不可用')?'暂时没有可用候选':'当前条件下没有符合的店铺')+actionRow(button('relax','放宽条件','tune')+(drive?button('distance','改用直线距离'):button('searchAgain','重新搜索','undo')));
+   }else if(drawState){
+    html=fine(drawState==='locked'?'已选定 · 保存后计入足迹':'今日吃什么 · '+list.length+' 家候选')+infoCard(p);
+    if(drawState==='locked'){
+     const nav=p.point&&pointSystem(p.point)==='GCJ-02'?'<a class="atlas-btn" href="'+esc(navURL(p))+'" rel="noopener noreferrer" target="_blank">'+icon('nav')+'导航</a>':'';
+     html+=actionRow(nav+button('prefill','记一笔','pen',true));
+    }else html+=actionRow((list.length>1?button('roll','换一家','die'):button('relax','放宽条件','tune'))+button('lock','就这家','ok',true));
+    html+='<button class="atlas-link" data-atlas="again">返回候选清单</button>';
+   }else html=actionRow(button('roll','今日吃什么','die',true))+infoCard(p);
+   if(!drawState&&drive&&(pendingDrive.length||routeUnknown.length)){
+    html+=actionRow(button('estimate',pendingDrive.length?'继续核验 · '+pendingDrive.length+' 家':'重试估时 · '+routeUnknown.length+' 家','car'));
+   }
+  }else{
+   if(p)html+=infoCard(p);
+   const records=p?button('visits',expanded?'收起记录':'就餐记录','list'):'';
+   const draw=mode==='foot'?button('ask','今日吃什么','die',true):'';
+   if(records||draw)html+=actionRow(records+draw);
+   if(expanded&&p)html+=recordRows(p);
+  }
+  if(p&&!expanded&&!drawState)html+=shopList();
+  const y=$('atlasList')?.scrollTop||0;
+  target.innerHTML=html;
+  if($('atlasList'))$('atlasList').scrollTop=y;
+ }
+ function openVisit(i){
+  const r=activeStore()?.rows[i];if(!r)return;
+  stopClock();
+  calendarTrip={record:r,full,folded,view:viewport(),top:full?scrollBefore:content.scrollTop};
+  releaseFull();
+  selected=r.date;viewMonth=new Date(r.date+'T00:00:00');renderCalendar();renderDay();
+  $('atlasReturn').hidden=false;
+  document.querySelector('.tab-buttons [data-page="calendar"]').click();
+  const idx=meals[selected]?.findIndex(m=>m[6]===r);
+  const row=$('visits').querySelector('[data-visit="'+idx+'"]');
+  row?.classList.add('map-selected');
+  requestAnimationFrame(()=>row?.scrollIntoView({block:'center'}));
+ }
+ function focusVisit(){
+  if(!calendarTrip||calendarTrip.record.date!==selected)return;
+  const index=meals[selected]?.findIndex(m=>m[6]===calendarTrip.record);
+  if(calendarEntries.some(e=>e.itemIndex===index))selectCalendarVisit(index);
+ }
+ function returnMap(){
+  if(!calendarTrip)return;
+  const saved=calendarTrip;
+  sessionViewport=saved.view;$('atlasReturn').hidden=true;
+  document.querySelector('.tab-buttons [data-page="data"]').click();
+  content.scrollTop=saved.top;
+  if(saved.full)toggleFull();
+  folded=saved.folded;refreshUI();
+  if(!full)requestAnimationFrame(()=>{content.scrollTop=saved.top;card.scrollIntoView({block:'nearest'})});
+ }
+ function heatFilter(){
+  const f=currentHeatFilter();
+  return f.people.has('both')?{...f,people:new Set()}:f;
+ }
+ async function update(refit=true){
+  const seq=++heatRequest;
+  if(!active())return;
+  const scene=mode;
+  let rows=[];
+  try{
+   clearMallLabels();clearMarkers();heatPoints=[];heatFitPoints=[];
+   if(heatLayer){heatLayer.hide?.();scheduleHeatDraw()}
+   $('mapRetry').hidden=true;note('');summary([]);status('正在加载地图…');
+   if(isHistory()){
+    refreshHeatOptions();
+    const f=heatFilter();
+    if(f.time==='custom'&&f.from&&f.to&&f.from>f.to){
+     list=[];status('开始日期不能晚于结束日期');$('atlasSheet').replaceChildren();return;
+    }
+    rows=filterHeatRecords(simulatedRecords.filter(eligible),f).filter(r=>!heatPeopleSelected.has('both')||personMatch(r,'both'));
+   }else if(scene==='time'){
+    setYears();yearVisits=timeRows(clockYear,timePeople());
+    rows=yearVisits.filter(r=>Number(r.date.slice(5,7))<=Number($('atlasMonth').value));
+    $('openPoster').disabled=!yearVisits.length;
+   }else rows=simulatedRecords.filter(eligible);
+   refreshUI();
+   if(mode==='foot'||mode==='time'){
+    list=aggregate(rows);
+    summary([[rows.length,'次就餐'],[list.length,'家店'],[money(amount(rows)),'实付']]);
+    if(!activeStore())current=list[0]?.key||'';
+    renderSheet();
+   }else $('atlasSheet').replaceChildren();
+   if(mode==='heat')summary([[rows.length,'次就餐'],[money(amount(rows)),'实付']]);
+   const connected=mapFault&&!amapReady?false:await ready(seq);
+   if(!live(seq))return;
+   mapFault=!connected;
+   if(connected)await convertRows(scene==='time'?yearVisits:rows,seq);
+   if(!live(seq))return;
+   if(scene==='heat'){showHeat(rows);heatLayer?.show?.()}
+   else if(scene==='find')await searchNearby(seq,rows);
+   else showHistory(rows,refit);
+  }catch(err){
+   if(live(seq)){routeBusy=false;status('地图更新失败，请重试');$('mapRetry').hidden=false;console.warn('地图更新失败',err?.name)}
+  }
+ }
+ function switchMode(next,roll=false){
+  if(!modes.includes(next))return;
+  const old=mode;
+  if(next!==old){++positionSeq;geoBusy=false;choosing=false;mapPendingHere=false;stopClock();clearChoices()}
+  mode=next;autoDraw=roll;folded=full&&mode!=='find';
+  try{localStorage.setItem('hhx_map_mode_v154',mode)}catch{}
+  $('heatPeopleMenu').hidden=true;$('heatPeopleButton').setAttribute('aria-expanded','false');
+  $('atlasBelow').scrollTop=0;
+  if(mode==='find'&&!origin)firstLocate=true;
+  refreshUI();update();
+ }
+ function findChanged(){
+  ++positionSeq;geoBusy=false;choosing=false;clearChoices();mapPendingHere=false;autoDraw=false;
+  refreshUI();update();
+ }
+ function reset(){
+  stopClock();clearChoices();folded=false;mapPendingHere=false;choosing=false;
+  if(isHistory()){resetHeatFilters();return}
+  if(mode==='time')setYears(true);
+  if(mode==='find'){
+   away=drive=false;$('arrivals').value='all';$('nearKm').value='3';$('awayDays').value='60';$('driveMins').value='20';
+   origin=null;firstLocate=true;findChanged();return;
+  }
+  update();
+ }
+ function toggleFields(){
+  maintainView(()=>{folded=!folded});
+ }
+ function bind(){
+  document.querySelectorAll('#heatCard [data-symbol],.atlas-dialog [data-symbol]').forEach(el=>el.innerHTML=icon(el.dataset.symbol));
+  $('atlasReturn').innerHTML=icon('back')+'返回美食地图';$('atlasReturn').onclick=returnMap;
+  $('atlasFull').onclick=toggleFull;$('atlasOptions').onclick=toggleFields;$('heatFilterReset').onclick=reset;
+  $('heatReset').onclick=resetView;$('mapRetry').onclick=()=>{mapFault=false;update()};$('startPlace').onclick=openOrigins;
+  $('startQuery').oninput=queryOrigin;$('atlasOrigin').onclose=()=>{++originQuery;clearTimeout(originTimer)};
+  $('areaSearch').onclick=()=>{const p=heatMap&&validPickerPoint(heatMap.getCenter());if(p)useOrigin(p,'地图中心')};
+  $('nearMode').onclick=()=>{away=false;findChanged()};$('awayMode').onclick=()=>{away=true;findChanged()};
+  $('driveMode').onclick=()=>{drive=!drive;findChanged()};
+  for(const id of ['arrivals','nearKm','driveMins','awayDays'])$(id).onchange=findChanged;
+  for(const id of ['atlasYear','atlasPeople'])$(id).onchange=()=>{stopClock();clearChoices();update()};
+  $('atlasMonth').oninput=()=>{stopClock();clearChoices();update(false)};
+  $('atlasPlay').onclick=toggleClock;
+  $('openPoster').onclick=openPoster;$('posterMoney').onchange=drawPoster;
+  $('data').addEventListener('click',e=>{
+   if(!e.target.closest('#heatCard,#atlasPoster,#atlasOrigin'))return;
+   const b=e.target.closest('button');
+   if(!b)return;
+   const d=b.dataset;
+   if(d.mode){switchMode(d.mode);return}
+   if(d.shop!=null){selectedPin='';const p=list[Number(d.shop)];if(p)choosePin(p.key,true);return}
+   if(d.close){$(d.close).close();return}
+   if(d.start!=null){
+    const p=originChoices[+d.start];if(p){$('atlasOrigin').close();useOrigin(p,p.name)}return;
+   }
+   if(d.entry!=null){openVisit(+d.entry);return}
+   switch(d.atlas){
+    case 'ask':switchMode('find',true);break;
+    case 'roll':drawOne();break;
+    case 'lock':drawState='locked';renderSheet();break;
+    case 'again':drawState='';renderSheet();resetView();break;
+    case 'relax':away=false;$('arrivals').value='all';$('nearKm').value='5';$('driveMins').value='30';findChanged();break;
+    case 'distance':drive=false;findChanged();break;
+    case 'searchAgain':nearCache.clear();findChanged();break;
+    case 'prefill':if(activeStore())prefill(activeStore());break;
+    case 'estimate':if(!pendingDrive.length){pendingDrive=routeUnknown.splice(0);routeCache.clear()}estimate(heatRequest);break;
+    case 'origin':openOrigins();break;
+    case 'locate':locate();break;
+    case 'pick':
+     if(mapFault||!heatMap){toast('地图尚未连接');return}
+     $('atlasOrigin').close();choosing=true;status('');refreshUI();renderSheet();redraw();break;
+    case 'cancelPick':choosing=false;refreshUI();renderSheet();redraw();break;
+    case 'moreInfo':detailsOpen=!detailsOpen;expanded=false;renderSheet();break;
+    case 'visits':stopClock();expanded=!expanded;detailsOpen=expanded;renderSheet();break;
+    case 'allPins':selectedPin='';shown=5;renderSheet();break;
+    case 'more':shown+=8;renderSheet();break;
+   }
+  });
+  for(const tab of document.querySelectorAll('.tab-buttons [data-page]'))tab.addEventListener('click',()=>{
+   if(tab.dataset.page!=='data'){
+    ++heatRequest;++positionSeq;geoBusy=false;routeBusy=false;stopClock();clearMallLabels();
+   }else{
+    if(!calendarTrip){clearChoices();mapFault=false}
+    requestAnimationFrame(()=>{heatMap?.resize?.();update()});
+   }
+   if(tab.dataset.page!=='calendar'){calendarTrip=null;$('atlasReturn').hidden=true}
+  });
+  document.addEventListener('keydown',e=>{
+   if(!full||e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+   if(!back())toggleFull();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClock()});
+  window.addEventListener('online',()=>{if(active()&&mapFault){mapFault=false;update()}});
+  try{const saved=localStorage.getItem('hhx_map_mode_v154');if(modes.includes(saved))mode=saved}catch{}
+  stopClock();refreshUI();
+ }
+ // 海报仅用离屏画布。坐标按区域聚合，既不截图底图，也不写入个人信息。
+ let reportRows=[];
+ function openPoster(){
+  reportYear=Number($('atlasYear').value);
+  reportRows=timeRows(reportYear,timePeople());
+  if(!reportRows.length){toast('所选年份暂无记录');return}
+  stopClock();$('posterMoney').checked=false;drawPoster();
+  if($('annualImage').src)$('atlasPoster').showModal();
+ }
+ function drawPoster(){
+  const rows=reportRows,stores=aggregate(rows),favorite=stores[0],monthly=Array(12).fill(0),kinds=new Map(),areas=new Map();
+  if(!favorite)return;
+  const paper=document.createElement('canvas');paper.width=1080;paper.height=1920;
+  const c=paper.getContext('2d');
+  if(!c){toast('当前设备无法生成海报');return}
+  for(const r of rows){
+   monthly[Number(r.date.slice(5,7))-1]++;
+   if(r.cuisine)kinds.set(r.cuisine,(kinds.get(r.cuisine)||0)+1);
+   const p=gcj(r.location)||(heatPointEligible(r.location)?r.location:null);
+   if(!p)continue;
+   const x=Math.round(p.longitude*32),y=Math.round(p.latitude*32),key=x+','+y;
+   if(!areas.has(key))areas.set(key,{x,y,n:0});
+   areas.get(key).n++;
+  }
+  const best=[...kinds].sort((a,b)=>b[1]-a[1])[0];
+  const deep='#194b43',jade='#187d6b',orange='#d75c28',ink='#263d36',slate='#586f66',white='#fffefb';
+  const block=(x,y,w,h,r,color)=>{
+   c.fillStyle=color;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);
+   c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill();
+  };
+  const label=(t,x,y,size,color=ink,weight=500,align='left',max=920)=>{
+   c.fillStyle=color;c.textAlign=align;c.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';c.fillText(String(t),x,y,max);
+  };
+  function dot(x,y,r,color){
+   c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+  }
+  const bg=c.createLinearGradient(0,0,1080,1920);
+  bg.addColorStop(0,'#fff3df');bg.addColorStop(.6,'#fffaf2');bg.addColorStop(1,'#f4eee1');
+  c.fillStyle=bg;c.fillRect(0,0,1080,1920);
+  dot(1007,52,228,'#ffe1bc');dot(1025,43,148,'#f9bc80');dot(1000,12,70,orange);
+  label('HHX   /   FOOD ATLAS',72,108,32,deep,700);
+  label(reportYear,65,261,134,orange,750);
+  label('我的美食足迹',71,365,74,deep,750);
+  const cells=[[rows.length,'次就餐'],[stores.length,'家店铺'],[kinds.size,'种菜系']];
+  block(66,425,948,205,36,white);
+  cells.forEach(([n,t],i)=>{const x=226+i*314;label(n,x,530,70,deep,700,'center',258);label(t,x,588,33,slate,500,'center')});
+  block(66,670,948,523,38,deep);
+  if(areas.size){
+   label('足迹分布',115,749,38,white,650);label(areas.size+' 个区域',958,748,29,'#c6e6d9',500,'right');
+   const groups=[...areas.values()],xs=groups.map(p=>p.x),ys=groups.map(p=>p.y);
+   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+   const unit=Math.min(688/Math.max(1,x1-x0),274/Math.max(1,y1-y0));
+   const peak=Math.max(...groups.map(p=>p.n));
+   for(let i=0;i<23;i++)for(let j=0;j<9;j++)dot(122+i*38,812+j*39,2.2,'#47756b');
+   groups.sort((a,b)=>b.n-a.n);
+   for(const g of groups){
+    const x=540+(g.x-(x1+x0)/2)*unit,y=966-(g.y-(y1+y0)/2)*unit;
+    const k=g.n/peak,r=7+34*Math.sqrt(k);
+    dot(x,y,r*1.5,'#f9db9644');dot(x,y,r,k>.68?'#ff8953':k>.4?'#ffd17d':'#83d6bf');
+    dot(x,y,4.5,white);
+   }
+  }else{
+   label('这一年最常吃',540,814,38,'#c9e4da',500,'center');
+   label(best?.[0]||'外出用餐',540,979,84,white,700,'center',792);
+   label((best?.[1]||rows.length)+' 次',540,1086,40,'#ffba7e',600,'center');
+  }
+  label('每月就餐',76,1285,38,deep,700);
+  label($('posterMoney').checked?'全年实付  '+money(amount(rows)):'全年到访  '+rows.length+' 次',1003,1285,33,orange,650,'right',590);
+  const max=Math.max(1,...monthly);
+  monthly.forEach((n,i)=>{
+   const x=115+i*77;
+   if(n){const h=Math.max(12,n*147/max);block(x-19,1505-h,38,h,Math.min(h/2,12),n===max?orange:jade);label(n,x,1485-h,24,slate,600,'center',68)}
+   label(i+1,x,1553,27,slate,500,'center');
+  });
+  block(66,1610,948,173,32,white);
+  label('最常去的店',108,1675,31,slate);
+  label(storeName(favorite),108,1744,46,deep,700,'left',660);label(favorite.count+' 次',967,1744,42,orange,700,'right',170);
+  label('HHX   ·   年度足迹',72,1865,29,deep,650);
+  label(rows.some(r=>r.location?.source==='模拟')?'含模拟记录':'美食地图',1005,1865,27,slate,500,'right');
+  const image=paper.toDataURL('image/png');
+  $('annualImage').src=image;$('savePoster').href=image;
+  $('savePoster').download='HHX_年度足迹_'+reportYear+'.png';
+ }
+ bind();
+ return {update,focusVisit,heatVisible:()=>mode==='heat',filterChanged(){clearChoices();update()}};
+})();
 document.getElementById("heatPeopleButton").addEventListener("click",()=>{const menu=document.getElementById("heatPeopleMenu");menu.hidden=!menu.hidden;document.getElementById("heatPeopleButton").setAttribute("aria-expanded",String(!menu.hidden));});
-document.getElementById("heatPeopleMenu").addEventListener("change",event=>{const box=event.target;if(box.hasAttribute("data-heat-all"))heatPeopleSelected.clear();else if(box.dataset.heatPerson!==undefined){if(box.checked)heatPeopleSelected.add(box.dataset.heatPerson);else heatPeopleSelected.delete(box.dataset.heatPerson);}updateHeatmap();});
+document.getElementById("heatPeopleMenu").addEventListener("change",event=>{const box=event.target;if(box.hasAttribute("data-heat-all"))heatPeopleSelected.clear();else if(box.dataset.heatPerson!==undefined){if(box.checked){if(box.dataset.heatPerson==="both")heatPeopleSelected.clear();else heatPeopleSelected.delete("both");heatPeopleSelected.add(box.dataset.heatPerson);}else heatPeopleSelected.delete(box.dataset.heatPerson);}atlas.filterChanged();});
 document.addEventListener("click",event=>{if(!event.target.closest("#heatPeople")){document.getElementById("heatPeopleMenu").hidden=true;document.getElementById("heatPeopleButton").setAttribute("aria-expanded","false");}});
-for(const id of ["heatTime","heatFrom","heatTo","heatMeal","heatCuisine","heatCity"])document.getElementById(id).addEventListener("change",()=>{document.getElementById("heatDates").hidden=document.getElementById("heatTime").value!=="custom";updateHeatmap();});
-document.querySelectorAll("[data-heat-metric]").forEach(button=>button.addEventListener("click",()=>{heatMetric=button.dataset.heatMetric;document.querySelectorAll("[data-heat-metric]").forEach(x=>{const active=x===button;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});updateHeatmap();}));
+for(const id of ["heatTime","heatFrom","heatTo","heatMeal","heatCuisine","heatCity"])document.getElementById(id).addEventListener("change",()=>{document.getElementById("heatDates").hidden=document.getElementById("heatTime").value!=="custom";atlas.filterChanged();});
+document.querySelectorAll("[data-heat-metric]").forEach(button=>button.addEventListener("click",()=>{heatMetric=button.dataset.heatMetric;document.querySelectorAll("[data-heat-metric]").forEach(x=>{const active=x===button;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});atlas.filterChanged();}));
 function resetHeatFilters(){
  document.getElementById("heatTime").value="all";
  for(const id of ["heatFrom","heatTo","heatMeal","heatCuisine","heatCity"])document.getElementById(id).value="";
  document.getElementById("heatDates").hidden=true;heatPeopleSelected.clear();
  document.getElementById("heatPeopleMenu").hidden=true;document.getElementById("heatPeopleButton").setAttribute("aria-expanded","false");
  heatMetric="count";document.querySelectorAll("[data-heat-metric]").forEach(button=>{const active=button.dataset.heatMetric==="count";button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
- updateHeatmap();
+ atlas.filterChanged();
 }
-document.getElementById("heatFilterReset").addEventListener("click",resetHeatFilters);
-document.getElementById("heatReset").addEventListener("click",()=>{if(heatMap&&heatFitPoints.length){fitHeatView();scheduleHeatDraw();}else updateHeatmap();});
-document.querySelector('[data-page="data"]').addEventListener("click",()=>{setTimeout(updateHeatmap,0);});
-
 </script>
 </body>
 </html>
