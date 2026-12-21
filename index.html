@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.60</title>
+<title>HHX v1.61</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1062,7 +1062,13 @@ body.fm-preview.map-stage .toast{bottom:calc(64px + var(--module-h))}
 @media(max-width:360px){#hhxModules button{font-size:11px;gap:3px}#hhxModules .fm-i{height:16px;width:16px}}
 </style>
 <style>body.fm-preview{--module-h:calc(39px + env(safe-area-inset-bottom,0px))}#hhxModules{padding:0 10px env(safe-area-inset-bottom,0px)}#hhxModules>div{height:38px}</style>
-</head>
+<style>
+#hhxModules.demo-navigation{display:flex;gap:4px;align-items:flex-start;padding-inline:5px}
+#hhxModules.demo-navigation>div{flex:1;min-width:0}
+#hhxModules.demo-navigation button{font-size:11px;gap:3px}
+#hhxModules #exitDemo{height:34px;margin-top:2px;padding:0 7px;background:#fff0df;color:#ad461d}
+@media(max-width:410px){#hhxModules.demo-navigation .fm-i{display:none}}
+</style></head>
 <body>
 <main class="shell">
   <header class="top"><button id="deviceStatus" title="数据空间和同步"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span id="deviceState">本机保存</span></button><span class="top-profile"><span class="top-avatar" id="userBadge">H</span><button id="userToggle" aria-label="点击切换用户">hanhan</button></span></header>
@@ -1337,16 +1343,24 @@ body.fm-preview.map-stage .toast{bottom:calc(64px + var(--module-h))}
   <div class="toast" id="toast" aria-live="polite"></div>
 </main>
 <script>
+const fullDemo = new URLSearchParams(location.search || "").get("demo") === "1";
+function demoWindow(section = 'food') {
+  const url = new URL(location.href);
+  url.search = fullDemo ? "" : "?demo=1";
+  url.hash = section === "food" ? "" : section;
+  if (fullDemo) location.replace(url.href);
+  else window.open(url.href, "_blank", "noopener");
+}
 const homes=[];
 let pairingCode='';
-if(/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
+if(!fullDemo&&/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
  pairingCode=location.hash.slice(6);
  history.replaceState(null,'',location.pathname+location.search);
 }
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.60";
+const APP_VERSION="v1.61";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -4006,7 +4020,7 @@ function infoCard(p){
   if(next!==old){++positionSeq;geoBusy=false;routeBusy=false;choosing=false;mapPendingHere=false;stopClock();clearChoices()}
   clearMapLocation();mode=next;autoDraw=roll;folded=true;settle(1);
   if(mode==='find'&&demoActive&&!origin)origin={...atlasDemo.origins[0]};
-  try{localStorage.setItem('hhx_map_mode_v154',mode)}catch{}
+  try{if(!fullDemo)localStorage.setItem('hhx_map_mode_v154',mode)}catch{}
   $('heatPeopleMenu').hidden=true;$('heatPeopleButton').setAttribute('aria-expanded','false');
   $('atlasBelow').scrollTop=0;
   if(mode==='find'&&!origin)firstLocate=true;
@@ -4041,7 +4055,7 @@ function infoCard(p){
   $('atlasMonth').oninput=()=>{stopClock();selectedPin='';update(false)};
   $('atlasPlay').onclick=toggleClock;
   $('scopeSummary').onclick=()=>mode==='find'?openOrigins():toggleFields();
-  $('demoMode').onclick=()=>hhxCloud.preview(true);$('personalMode').onclick=()=>hhxCloud.preview(false);
+  $('demoMode').onclick=()=>fullDemo ? hhxCloud.preview(true) : demoWindow();$('personalMode').onclick=()=>hhxCloud.preview(false);
   $('startSpots').innerHTML=atlasDemo.origins.map((p,i)=>'<button data-spot="'+i+'">'+esc(p.name)+'</button>').join('');
   $('mapQuery').oninput=()=>{
    clearTimeout(queryTimer);
@@ -4084,7 +4098,7 @@ function infoCard(p){
     case 'demoVisit':if(demoActive&&activeStore()?.last)showDay(activeStore().last);break;
     case 'demoMap':settle(0);if(activeStore()?.point)heatMap.setZoomAndCenter(17,coord(activeStore().point),true);break;
     case 'create':releaseFull();document.querySelector('.tab-buttons [data-page="record"]').click();break;
-    case 'explore':hhxCloud.preview(true);break;
+    case 'explore':fullDemo ? hhxCloud.preview(true) : demoWindow();break;
     case 'reset':reset();break;
     case 'roll':drawOne();break;
     case 'lock':
@@ -4136,7 +4150,7 @@ function infoCard(p){
   document.addEventListener('hhx:memo',()=>{if($('atlas').classList.contains('active'))stopClock()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClock()});
   window.addEventListener('online',()=>{if(active()&&mapFault){mapFault=false;update()}});
-  try{const saved=localStorage.getItem('hhx_map_mode_v154');if(modes.includes(saved))mode=saved}catch{}
+  try{const saved=!fullDemo&&localStorage.getItem('hhx_map_mode_v154');if(modes.includes(saved))mode=saved}catch{}
   startDefaults();folded=true;
   if(mode==='find'&&demoActive)origin={...atlasDemo.origins[0]};
   stopClock();refreshUI();
@@ -4256,7 +4270,7 @@ const hhxCloud=(()=>{
   $('deviceStatus').dataset.state=mode;$('deviceState').textContent=state;
   $('syncSub').textContent=demoActive?'已隔离':state;
   $('cloudOpen').disabled=demoActive;$('previewSwitch').classList.toggle('active',demoActive);
-  $('previewCaption').textContent=demoActive?'退出演示':'演示数据';
+  $('previewCaption').textContent=demoActive?'退出演示':'全应用演示';
   $('connectionState').textContent=state;
   $('connectionText').textContent='正式数据 · '+simulatedRecords.length+' 条记录 · '+homes.length+' 个家'+(savedTime?' · 上次同步 '+time(savedTime):'');
   $('cloudNote').textContent=msg||cloudError||(localError?'本机空间不足，请导出留存':'');
@@ -4432,16 +4446,26 @@ const hhxCloud=(()=>{
   return data;
  }
  async function preview(on){
+  if(fullDemo && !on){demoWindow('food');return}
   if(!ready||demoActive===on)return;
   if(cloudBusy){toast('正在同步，完成后可切换');return}
-  if(hasDraft()&&!window.confirm('切换将清空未保存的录入内容，继续吗？'))return;
+  if(!fullDemo&&hasDraft()&&!window.confirm('切换将清空未保存的录入内容，继续吗？'))return;
   if(on){
    parked=copy({state:snapshot(),backups:backupEntries,activeUser});
    const d=examples||offlineExamples();
    const data=materialize(copy(d));
+   if(fullDemo){
+    data.records.forEach((record,index)=>{
+     if(record.mealPlace==='home')return;
+     record.queue=['免排队','约10分钟','约20分钟'][index%3];
+     record.voucher=index%3===0;
+     record.dianpingCheckin=index%2===0;
+    });
+   }
    for(let i=0;i<16;i++)(data.logs??=[]).push({time:new Date(Date.now()-i*86400000),module:'记录',action:'演示用餐',detail:data.records[i]?.restaurant||'在家',result:'完成',user:data.users[i%2]});
    const backups=[1,2,3].map(n=>({id:'preview-'+n,time:new Date(Date.now()-n*86400000),type:'模拟',state:JSON.stringify({...data,records:data.records.slice(n*3)})}));
    demoActive=true;applyState(data,{backups});
+   if(fullDemo){ensureRecordCatalog();renderDataLists()}
   }else{
    demoActive=false;applyState(parked.state,parked);parked=null;
    if(credential)synchronize();
@@ -4474,7 +4498,7 @@ const hhxCloud=(()=>{
  }
  async function start(){
   $('deviceStatus').onclick=showDialog;$('cloudOpen').onclick=showDialog;$('closeSync').onclick=()=>$('cloudCenter').close();
-  $('previewSwitch').onclick=()=>preview(!demoActive);$('homesOpen').onclick=()=>homeMeals.open();
+  $('previewSwitch').onclick=()=>demoActive?preview(false):demoWindow('food');$('homesOpen').onclick=()=>homeMeals.open();
   $('bindDevice').onclick=()=>{
    const token=$('deviceKey').value.trim();
    if(!/^[\w-]{24}$/.test(token)){show('请输入完整连接码');return}
@@ -4498,6 +4522,11 @@ const hhxCloud=(()=>{
   $('downloadState').onclick=()=>download(JSON.stringify(snapshot()),'HHX_正式数据');
   $('legacyExport').hidden=!read('hhx_map_v1_records');$('legacyExport').onclick=()=>download(read('hhx_map_v1_records'),'HHX_旧版留存');
   try{
+   if(fullDemo){
+    ready=true;restoring=false;
+    await preview(true);
+    return;
+   }
    db=await openDb();
    const cache=await transact();
    if(cache?.state?.space==='live'){
@@ -5842,6 +5871,17 @@ function seedState(examples = false) {
     example(shiftDay(today, -19), "晚餐", ["home-bass", "home-celery"], "cancelled", "H");
     example(shiftDay(today, -26), "晚餐", ["home-mapo", "home-potato"], "done", "H");
     example(shiftDay(today, 1), "晚餐", ["radish", "greens"], "planned", "H");
+    const dinner = meals[mealKey(today,"晚餐")];
+    dinner.note = "七点开饭，少油";
+    dinner.items[0].note = "少糖";
+    dinner.items[1].portions = 2;
+    dinner.submitted = true;
+    example(today,"早餐",["home-pancake","home-soy-milk"],"done","X");
+    example(shiftDay(today,1),"早餐",["home-sandwich","home-oat"],"draft","X");
+    example(shiftDay(today,2),"午餐",["home-bass","home-cabbage"],"planned","X");
+    example(shiftDay(today,-3),"晚餐",["home-gongbao","home-mapo"],"cancelled","H");
+    exampleBuys.push({id:"shop-demo",date:today,type:"粮油调味",items:"紫菜、芝麻油",amount:18.6,by:"H",
+      mealKey:mealKey(today,"晚餐"),bought:["紫菜","芝麻油"]});
     const tasting = ["home-pasta","home-cumin","home-pepper-pork","home-bass","home-mango","home-mapo","home-wings",
       "home-potato","home-gongbao","home-ribs","home-beef-rice","home-sesame","home-chive","home-lambkebab","home-salmon"];
     for (let i = 0; i < tasting.length; i++) {
@@ -5859,7 +5899,7 @@ function seedState(examples = false) {
     }
   }
   return {
-    version: 4, favorites: {}, people: {H: "hanhan", X: "xiaoxiao"}, inactiveMembers: [], recipes, meals,
+    version: 4, favorites: examples ? {H:["tomato","chicken","home-ribs","home-pork"], X:["greens","home-mango","home-pasta"]} : {}, people: {H: "hanhan", X: "xiaoxiao"}, inactiveMembers: [], recipes, meals,
     library: {
       categories: unique([...MENU_CATEGORIES, ...recipes.map(entry => entry.category)]),
       ingredients: unique(recipes.flatMap(entry => entry.ingredients.map(item => item.name))),
@@ -5874,7 +5914,9 @@ function seedState(examples = false) {
       {id: "buy-3", date: shiftDay(today, -5), type: "粮油调味", items: "小米、面条、生抽", amount: 32.8, by: "H"},
       {id: "buy-4", date: shiftDay(today, -8), type: "混合采购", items: "五花肉、排骨、包菜、莲藕", amount: 73.1, by: "X"}
     ] : [],
-    logs: []
+    logs: examples ? ["提交晚餐点单","已记采购 · 紫菜、芝麻油","完成午餐","完成早餐","确认明日晚餐","收藏糖醋排骨","添加常备食材"].map((text,i)=>({
+      text,by:i%2?"X":"H",at:new Date(Date.now()-i*7200000).toLocaleString("zh-CN",{hour12:false})
+    })) : []
   };
 }
 
@@ -5956,7 +5998,7 @@ function loadData() {
   return seedState();
 }
 
-let data = loadData();
+let data = fullDemo ? seedState(true) : loadData();
 let personalSession = null;
 let storageWarning = false;
 const ui = {
@@ -5971,11 +6013,16 @@ let toastTimer = 0;
 let photoTarget = "";
 let pendingBackup = null;
 let orderUndo = null;
-let backups = loadBackups();
+let backups = fullDemo ? [1, 2, 3].map(n => {
+  const snapshot = copy(data);
+  snapshot.expenses = snapshot.expenses.slice(n);
+  for (const key of Object.keys(snapshot.meals)) if (snapshot.meals[key].date > shiftDay(todayKey(), -n)) delete snapshot.meals[key];
+  return {id: "demo-" + n, at: new Date(Date.now() - n * 86400000).toISOString(), name: "厨房示例快照 " + n, data: snapshot};
+}) : loadBackups();
 const selectedBackups = new Set();
 
 function save() {
-  if (personalSession) return true;
+  if (fullDemo || personalSession) return true;
   try { localStorage.setItem(STORE, JSON.stringify(data)); storageWarning = false; }
   catch { storageWarning = true; }
   $("saveWarning").hidden = !storageWarning;
@@ -6153,7 +6200,7 @@ function renderPlan() {
   const footer = `<div class="row wrap end-tools">${button("copy-meal", "复制到另一餐", key, "small ghost")}
     ${editable ? button("skip", "这顿不做", key, "small ghost") : ""}
     ${done ? button("shop", "本餐采购", key, "small ghost") : ""}
-    ${done && !personalSession ? textButton("handoff", "map", "填入美食地图", "", "small ghost") : ""}</div>`;
+    ${done && !personalSession && !fullDemo ? textButton("handoff", "map", "填入美食地图", "", "small ghost") : ""}</div>`;
   return page + `<section class="card meal-hero"><div class="between"><div class="plan-title"><h2>${ui.slot}</h2>${statusBadge(meal.status)}</div>
     <div class="row wrap plan-diners"><span class="muted">就餐</span>${editable ? diners : peopleTags(meal.diners)}</div></div>${chef}${tools}
     <div class="plan-subtitle">${escapeText(subline)}${planned ? button("mark-all", progress === chosen.length ? "取消全选" : "全选", "", "small ghost") : ""}</div>
@@ -7443,7 +7490,7 @@ function showSpice(name) {
 
 
 function modeButton() {
-  return button("examples", personalSession ? "退出示例" : "看示例", "", "small");
+  return button("examples", fullDemo ? "退出演示" : "全应用演示", "", "small");
 }
 
 function toggleExamples() {
@@ -7642,7 +7689,7 @@ function backupSelection() {
 }
 
 function saveBackups(entries) {
-  try { localStorage.setItem(BACKUP_STORE, JSON.stringify(entries)); }
+  try { if (!fullDemo) localStorage.setItem(BACKUP_STORE, JSON.stringify(entries)); }
   catch { return false; }
   backups = entries;
   return true;
@@ -7872,7 +7919,7 @@ category(value) {
     for (const item of meal.items) item.cooked = item.wanted && mark;
     commit();
   },
-  examples() { toggleExamples(); },
+  examples() { demoWindow("kitchen"); },
   report(value) { ui.report = value; resetReport(value === "period"); render(); },
   "report-page"(value) { ui.reportPage = Number(value); render(); },
   "report-sort"(value) {
@@ -8242,6 +8289,7 @@ backupInput.addEventListener("change", async () => {
 
 // 同源页面共享本机厨房记录。示例会话始终与个人数据隔离。
 window.addEventListener("storage", event => {
+  if (fullDemo) return;
   if (event.key === BACKUP_STORE) {
     backups = loadBackups();
     selectedBackups.clear();
@@ -8407,10 +8455,12 @@ function initial(example){
 }
 const dataKey=()=>keyBase+mode;
 function read(k){
+ if(fullDemo)return null;
  try{return localStorage.getItem(k)}catch{return null}
 }
 function warnStorage(msg){storeAlert.textContent=msg;storeAlert.hidden=!msg}
 function remember(k,v){
+ if(fullDemo)return true;
  try{localStorage.setItem(k,v);return true}catch{warnStorage('浏览器存储不可用，本次更改仅在此页保留。');return false}
 }
 function save(){
@@ -8467,6 +8517,7 @@ function setActor(id){
  render(true);flash('已切换为 '+nameOf(actor));
 }
 function setMode(next,reset=false){
+ if(fullDemo&&next==='home'){demoWindow('memo');return}
  clearFlash();closePanel();mode=next;remember(modeKey,next);
  if(reset){db=initial(true);actor='h';remember(dataKey()+'_actor',actor);save()}
  else load();
@@ -9095,7 +9146,7 @@ function moduleView(key) {
   fm.hidden = !memo;
   kitchen.hidden = !cooking;
   modules.hidden = false;
-  modules.querySelectorAll("button").forEach(button => {
+  modules.querySelectorAll("[role=tab]").forEach(button => {
     const selected = button.dataset.id === key;
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
@@ -9125,7 +9176,7 @@ function moduleView(key) {
 
 function enter() {
   const hash = location.hash || "";
-  const memoPreview = ["#memo", "#memo-food", "#memo-kitchen"].includes(hash);
+  const memoPreview = fullDemo || ["#memo", "#memo-food", "#memo-kitchen"].includes(hash);
   const key = hash === "#memo" ? "memo" : ["#kitchen", "#memo-kitchen"].includes(hash) ? "kitchen" : "food";
   if (!modules.querySelector("button") || preview !== memoPreview) {
     preview = memoPreview;
@@ -9135,6 +9186,13 @@ function enter() {
     const tabs = options.map(([id, symbol, label, target]) => btn("module", ico(symbol) + "<span>" + label + "</span>", "", label, id,
       'role="tab" aria-controls="' + target + '"')).join("");
     modules.innerHTML = '<div role="tablist" aria-label="切换模块" style="grid-template-columns:repeat(' + options.length + ', minmax(0, 1fr))">' + tabs + "</div>";
+  }
+  if(fullDemo && !byId("exitDemo")){
+    const exit=document.createElement("button");
+    exit.id="exitDemo";exit.textContent="退出演示";
+    exit.onclick=()=>demoWindow(currentModule);
+    modules.append(exit);
+    modules.classList.add("demo-navigation");
   }
   moduleView(key);
 }
@@ -9151,7 +9209,7 @@ modules.addEventListener("click", event => {
 });
 modules.addEventListener("keydown", event => {
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-  const tabs = [...modules.querySelectorAll("button")];
+  const tabs = [...modules.querySelectorAll("[role=tab]")];
   const current = tabs.findIndex(tab => tab.dataset.id === currentModule);
   const adjacent = (current + (event.key === "ArrowLeft" ? -1 : 1) + tabs.length) % tabs.length;
   const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : adjacent;
@@ -9162,7 +9220,7 @@ modules.addEventListener("keydown", event => {
 window.addEventListener('hashchange',enter);
 document.addEventListener('visibilitychange',refreshDate);
 window.addEventListener('storage',e=>{
- if(!db)return;
+ if(fullDemo||!db)return;
  if(e.key===keyBase+'demo'||e.key===keyBase+'home')cache.delete(e.key.slice(keyBase.length));
  if(e.key!==dataKey()||!e.newValue)return;
  const id=actor;load();
