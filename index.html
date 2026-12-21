@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.59</title>
+<title>HHX v1.60</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1346,7 +1346,7 @@ if(/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.59";
+const APP_VERSION="v1.60";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -5169,6 +5169,35 @@ dialog.sheet {max-height:94dvh}
 .recipe-steps .notice {line-height:1.75;margin-bottom:8px}
 .recipe-group .badge {padding:4px 8px;font-size:12px}
 @media(max-height:600px){.top{min-height:30px}.menu-modes .button{min-height:26px}.cart-copy small{display:none}}
+
+.subnav {grid-template-columns:repeat(6,minmax(0,1fr))}
+.menu-card {gap:7px;min-height:67px;padding:4px 0}
+.menu-picture {width:clamp(42px,13.3vw,59px);border-radius:8px}
+.menu-card .card-dish-name {font-size:13px;line-height:17px}
+.menu-card .card-dish-note {display:none}
+.menu-card .dish-list-facts {margin:0;font-size:10px;line-height:13px;gap:4px}
+.menu-card .dish-time {font-size:10px}
+.menu-card .favorite {height:28px;width:30px;margin:-5px -3px -6px 0}
+.menu-card .favorite .icon {width:15px;height:15px}
+.menu-card .dish-order-line {min-height:28px}
+.menu-card .dish-order-line .price {font-size:13px}
+.menu-card :is(.dish-add,.order-step .icon-button) {min-width:28px;min-height:28px;width:28px;height:28px}
+.menu-card .join-order {min-height:28px;font-size:11px}
+.menu-card .order-step b {min-width:21px;font-size:12px}
+.menu-categories .button {min-height:35px}
+.spice-card {padding:10px}
+.spice-filters {display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:5px;margin-top:7px}
+.spice-filters select {padding:4px;font-size:12px;min-height:34px}
+.spice-meta {margin:12px 0;color:var(--muted);font-size:11px}
+.spice-meta strong {font-size:12px;color:var(--brand)}
+.spice-row {display:grid;width:100%;grid-template-columns:minmax(85px,1.45fr) minmax(25px,1fr) 49px 49px 14px;gap:4px;align-items:center;text-align:center;padding:8px 3px;background:white;color:var(--text);border:0;border-bottom:1px solid var(--line);font-size:12px}
+.spice-row>span:first-child {text-align:left;overflow-wrap:anywhere;font-size:13px}
+.spice-row small {display:block;color:var(--muted);font-size:10px}
+.spice-row .icon {width:14px;color:var(--muted)}
+.spice-row strong {color:var(--brand)}
+.spice-row.heading {background:#faf5ee;color:var(--muted);border-radius:7px}
+.spice-row:active {background:var(--soft)}
+.spice-detail .button {white-space:normal;overflow-wrap:anywhere}
 </style>
 <div class="shell">
   <header class="top"><button type="button" class="button small quick-pick" data-action="recommend">今天吃什么</button><div id="kitchenHeading"></div><div class="members" id="members" aria-label="切换家庭成员"></div></header>
@@ -5205,7 +5234,7 @@ const MENU_CATEGORIES = ["热菜", "小炒", "素菜", "凉菜", "水产", "蒸�
 const SLOTS = ["早餐", "午餐", "晚餐"];
 const MARKS = ["早", "午", "晚"];
 const MEAL_STATUS = {draft: "待确认", planned: "待做", done: "已做", cancelled: "不做"};
-const KITCHEN_TABS = [["menu", "点菜"], ["plan", "餐计划"], ["calendar", "日历"], ["stats", "统计"], ["manage", "管理"]];
+const KITCHEN_TABS = [["menu", "点菜"], ["plan", "餐计划"], ["calendar", "日历"], ["stats", "统计"], ["spices", "调料"], ["manage", "管理"]];
 
 
 const LIBRARY_TYPES = {categories: "分类", ingredients: "食材", seasonings: "调料", methods: "做法"};
@@ -5344,6 +5373,7 @@ const PHOTO_KEYS = [
 ];
 const PHOTO_INDEX = new Map(PHOTO_KEYS.flatMap((names, sheet) => names.map((name, slot) => ["home-" + name, [sheet, slot]])));
 const ICONS = {
+  spices: '<path d="M8 3h8v4H8zM7 7h10l2 4v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8zM5 12h14M5 17h14M10 3v4m4-4v4"/>',
   heart: '<path d="M12 20 4 12C-1 6 6 1 12 7c6-6 13-1 8 5Z"/>',
   filter: '<path d="M4 6h16m-16 6h16m-16 6h16"/><g fill="white"><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></g>',
   undo: '<path d="M4 10h10a6 6 0 0 1 0 12h-3M9 4l-5 6 5 5"/>',
@@ -5812,6 +5842,12 @@ function seedState(examples = false) {
     example(shiftDay(today, -19), "晚餐", ["home-bass", "home-celery"], "cancelled", "H");
     example(shiftDay(today, -26), "晚餐", ["home-mapo", "home-potato"], "done", "H");
     example(shiftDay(today, 1), "晚餐", ["radish", "greens"], "planned", "H");
+    const tasting = ["home-pasta","home-cumin","home-pepper-pork","home-bass","home-mango","home-mapo","home-wings",
+      "home-potato","home-gongbao","home-ribs","home-beef-rice","home-sesame","home-chive","home-lambkebab","home-salmon"];
+    for (let i = 0; i < tasting.length; i++) {
+      const day = shiftDay(today, -1-i);
+      example(day, "午餐", [tasting[i], i % 2 ? "salad" : "broccoli"], "done", i % 3 ? "X" : "H");
+    }
     const rotation = ["home-waterfish", "home-lionhead", "home-roast-leg", "home-whitechicken", "home-potsticker", "home-prawn", "home-hotpot"];
     for (let n = 0; n < 44; n++) {
       const day = shiftDay(today, -9 - n * 10);
@@ -5924,6 +5960,7 @@ let data = loadData();
 let personalSession = null;
 let storageWarning = false;
 const ui = {
+  spiceQuery: "", spiceGroup: "", spiceDays: 0, spiceSort: "high",
   tab: "menu", member: "H", date: todayKey(), slot: "晚餐", mode: "all", sort: "default", method: "", minutes: 0,
   report: "period", reportSort: "", descending: true, reportPage: 0, reportSearch: "", reportRange: null,
   day: todayKey(), month: todayKey().slice(0, 7), period: "month", statsAnchor: todayKey(), category: "", query: "", recommend: "set",
@@ -7323,6 +7360,88 @@ function renderLogs() {
     <div class="actions" id="logRows">${logRows() || empty("没有符合条件的日志")}</div></section>`;
 }
 
+const spiceGroups = [
+  ["盐与鲜味","盐 海盐 粗盐 低钠盐 鸡精 味精 鸡粉 蘑菇粉 虾粉 鱼露 干贝素 浓汤宝","起锅前调味，搭配酱油或豆瓣酱时先尝咸淡。"],
+  ["酱油与豉汁","生抽 老抽 酱油 蒸鱼豉油 蚝油 味极鲜 豉油 鲜酱油 日式酱油 白灼汁 豆豉","生抽提鲜，老抽上色，蒸鱼豉油适合蒸菜出锅后淋入。"],
+  ["醋与果酸","醋 香醋 陈醋 白醋 米醋 黑醋 苹果醋 寿司醋 柠檬汁 青柠汁 酸梅汁","凉拌时与糖、盐拌匀，热菜出锅前沿锅边淋入可保留酸香。"],
+  ["糖与甜味","白糖 冰糖 红糖 蜂蜜 糖桂花 黄冰糖 麦芽糖 糖粉 细砂糖 黑糖 椰糖 枫糖浆","少量平衡酸辣，做糖醋汁时先用液体调开，避免局部焦化。"],
+  ["油脂","食用油 芝麻油 橄榄油 黄油 猪油 菜籽油 花生油 玉米油 大豆油 葵花籽油 茶油 椰子油 葱油 蒜油","炒菜按锅底面积薄铺，香味油可在出锅前少量淋入。"],
+  ["酒与去腥","料酒 黄酒 米酒 花雕酒 啤酒 白酒 味醂","腌制或烹炒肉类时少量加入，热锅沿边淋入后让酒气散去。"],
+  ["辛香料","姜 生姜 小葱 大葱 葱 大蒜 蒜 蒜末 香菜 洋葱 小洋葱 韭菜 蒜苗 薄荷叶 香茅 紫苏 九层塔","葱白、姜蒜先爆香，嫩叶和葱绿在出锅前加入。"],
+  ["辣味与麻味","干辣椒 花椒 花椒粉 辣椒粉 泡椒 辣椒油 小米椒 线椒 剁椒 辣椒酱 油泼辣子 藤椒 青花椒 花椒油 藤椒油 辣椒面 芥末","干料小火炒香，香味油最后加入，少量分次调整麻辣度。"],
+  ["香料与香草","八角 香叶 桂皮 肉桂粉 孜然 孜然粉 黑胡椒 白胡椒 五香粉 椒盐 迷迭香 草果 丁香 小茴香 陈皮 豆蔻 白芷 香砂 十三香 咖喱粉 姜黄粉 百里香 罗勒 欧芹","整粒香料随汤汁炖煮，粉状香料少量拌匀，避免长时间干炒。"],
+  ["酱料与蘸料","番茄酱 豆瓣酱 甜面酱 黄豆酱 芝麻酱 沙拉酱 酸奶酱 黄灯笼辣椒酱 郫县豆瓣酱 蒜蓉酱 海鲜酱 柱侯酱 沙茶酱 花生酱 腐乳 腐乳汁 韩式辣酱 味噌 黑椒酱 叉烧酱 甜辣酱 酸梅酱 千岛酱 油醋汁","浓酱先用少量水调开，发酵酱料可小火煸香后再放主料。"],
+  ["复合调味","奥尔良腌料 咖喱块 火锅底料 麻辣香锅料 酸菜鱼料 水煮鱼料 卤料包 烧烤料 照烧汁 蒸肉米粉 糟卤 盐焗鸡粉","按包装标明的食材重量换算，先少放盐，收汁后再尝味。"],
+  ["增稠与烘焙","淀粉 玉米淀粉 土豆淀粉 红薯淀粉 生粉 泡打粉 酵母 小苏打 吉利丁 可可粉 香草精 白芝麻 黑芝麻","勾芡先用冷水调匀，烘焙用料按配方称量，芝麻可炒香后撒入。"],
+  ["其他辅料","清水 冰块","按菜谱步骤控制加水量，冰块用于冷饮或快速降温。"]
+];
+const spiceIndex = new Map();
+for (const [group, names, hint] of spiceGroups) {
+  for (const name of names.split(" ")) spiceIndex.set(name, {group, hint});
+}
+
+function spiceRows() {
+  const entries = new Map();
+  function ensure(name) {
+    if (!entries.has(name)) entries.set(name, {name, group: spiceIndex.get(name)?.group || "自定义", recipes: [], uses: []});
+    return entries.get(name);
+  }
+  for (const name of [...spiceIndex.keys(), ...data.library.seasonings]) ensure(name);
+  function namesOf(dish) {
+    const extras = dish.ingredients.map(item => item.name).filter(name => spiceIndex.has(name));
+    return unique([...dish.seasonings, ...extras]);
+  }
+  for (const recipe of data.recipes) for (const name of namesOf(recipe)) ensure(name).recipes.push(recipe);
+  const today = todayKey(), start = ui.spiceDays ? shiftDay(today, 1 - ui.spiceDays) : "";
+  for (const meal of finishedMeals()) {
+    if (meal.date < start || meal.date > today) continue;
+    for (const dish of cookedDishes(meal)) {
+      for (const name of namesOf(dish)) ensure(name).uses.push({date: meal.date, slot: meal.slot, dish: dish.name});
+    }
+  }
+  const rows = [...entries.values()].filter(row => (!ui.spiceGroup || row.group === ui.spiceGroup)
+    && searchText(row.name + " " + row.group).includes(searchText(ui.spiceQuery)));
+  const key = ui.spiceSort === "recipes" ? "recipes" : "uses";
+  return rows.sort((a,b) => (ui.spiceSort === "name" ? 0 : (ui.spiceSort === "low" ? 1 : -1) * (a[key].length - b[key].length))
+    || a.name.localeCompare(b.name,"zh-CN"));
+}
+
+function spiceList() {
+  const rows = spiceRows(), peak = Math.max(1, ...rows.map(row => row.uses.length));
+  const used = rows.filter(row => row.uses.length).length;
+  const head = `<div class="between spice-meta"><strong>${rows.length} 种 · 已用 ${used} 种</strong><span>每道实做菜计一次</span></div>`;
+  const list = rows.map(row => `<button type="button" data-action="spice-open" data-value="${escapeText(row.name)}" class="spice-row">
+    <span><b>${escapeText(row.name)}</b><small>${row.group}</small></span>
+    <span class="bar-track"><i class="bar-fill" style="width:${100*row.uses.length/peak}%"></i></span>
+    <strong>${row.uses.length} 次</strong><span>${row.recipes.length} 道</span>${icon("chevronRight")}</button>`).join("");
+  return head + (list ? `<div class="spice-row heading"><span>调料</span><span></span><span>使用</span><span>菜谱</span></div>` + list : empty("没有匹配的调料"));
+}
+
+function renderSpices() {
+  const choices = (values,current) => values.map(([id,label]) => `<option value="${id}"${String(current)===String(id)?" selected":""}>${label}</option>`).join("");
+  return title("调料库", `<div class="row">${modeButton()}${textButton("spice-add","plus","新增","","small primary")}</div>`) +
+    `<section class="card spice-card"><label class="search-box">${icon("search")}<input id="spiceSearch" type="search" class="field" placeholder="搜索调料或分类" value="${escapeText(ui.spiceQuery)}"></label>
+    <div class="spice-filters"><select id="spiceGroup" aria-label="调料分类"><option value="">全部分类</option>${optionList([...spiceGroups.map(group=>group[0]),"自定义"],ui.spiceGroup)}</select>
+    <select id="spiceDays" aria-label="统计时段">${choices([[0,"全部时间"],[7,"近 7 天"],[30,"近 30 天"],[90,"近 90 天"]],ui.spiceDays)}</select>
+    <select id="spiceSort" aria-label="排序">${choices([["high","使用最多"],["low","使用最少"],["recipes","菜谱最多"],["name","名称顺序"]],ui.spiceSort)}</select></div>
+    <div id="spiceList">${spiceList()}</div></section>`;
+}
+
+function showSpice(name) {
+  const row = spiceRows().find(entry => entry.name === name);
+  if (!row) return;
+  const usage = row.uses.sort((a,b)=>b.date.localeCompare(a.date)).map(item =>
+    `<div class="item"><span class="item-copy">${escapeText(item.dish)}</span>${button("report-meal",formatDate(item.date)+" "+item.slot,mealKey(item.date,item.slot),"small")}</div>`).join("");
+  const recipes = row.recipes.map(entry => button("recipe",entry.name,entry.id,"small")).join("");
+  const tip = spiceIndex.get(name)?.hint;
+  openDialog(name, `<div class="tagline">${badge(row.group,"plan")}${badge(row.uses.length+" 次使用","done")}${badge(row.recipes.length+" 道菜谱")}</div>
+    ${tip ? `<p class="notice actions">${tip}</p>` : ""}
+    <h3 class="actions">使用记录</h3>${usage || empty("所选时段暂无记录")}
+    <h3 class="actions">关联菜谱</h3><div class="row wrap actions">${recipes || empty("暂无关联菜谱")}</div>`,"spice-detail");
+}
+
+
+
 function modeButton() {
   return button("examples", personalSession ? "退出示例" : "看示例", "", "small");
 }
@@ -7336,7 +7455,7 @@ function toggleExamples() {
     personalSession = {data, ui: copy(ui)};
     data = seedState(true);
     Object.assign(ui, {member: "H", date: todayKey(), slot: "晚餐", day: todayKey(), month: todayKey().slice(0, 7),
-      statsAnchor: todayKey(), period: "month", report: "period", tab: ui.tab === "stats" ? "stats" : "menu"});
+      statsAnchor: todayKey(), period: "month", report: "period", spiceQuery: "", spiceGroup: "", spiceDays: 0, spiceSort: "high", tab: ["stats","spices"].includes(ui.tab) ? ui.tab : "menu"});
     resetMenuFilters();
     resetReport();
   }
@@ -7360,7 +7479,7 @@ function render() {
   $("kitchenHeading").innerHTML = personalSession ? `<span class="sample-indicator">示例体验</span>${button("examples", "退出", "", "small")}` :
     `<span class="signed-in">${icon("person")}${escapeText(data.people[ui.member])}</span>`;
   $("subnav").innerHTML = KITCHEN_TABS.map(([key, name]) => navButton("nav", key, name, key, ui.tab === key)).join("");
-  const pages = {menu: renderMenu, plan: renderPlan, calendar: renderCalendar, stats: renderStats, manage: renderManager};
+  const pages = {menu: renderMenu, plan: renderPlan, calendar: renderCalendar, stats: renderStats, spices: renderSpices, manage: renderManager};
   const rail = $("categoryRail"), scroll = rail?.scrollTop || 0, menuScroll = $("menuRows")?.scrollTop || 0;
   const tableScroll = $("reportScroll")?.scrollLeft || 0;
   const filterScroll = $("menuModes")?.scrollLeft || 0;
@@ -7629,7 +7748,8 @@ function saveLibrary(form, fields) {
   const list = data.library[type], old = list[index];
   if (!name) { notify("请输入名称"); return; }
   if (old === name) { dialog.close(); return; }
-  if (list.includes(name)) { notify("该名称已存在"); return; }
+  if (list.includes(name) || (type === "seasonings" && spiceIndex.has(name))) { notify("该名称已存在"); return; }
+  if (ui.tab === "spices") { ui.spiceGroup = "自定义"; ui.spiceQuery = ""; }
   if (index < 0) list.push(name);
   else {
     list[index] = name;
@@ -7691,6 +7811,8 @@ async function toLocalPhoto(file) {
 }
 
 const actions = {
+  "spice-open"(value) { showSpice(value); },
+  "spice-add"() { ui.library = "seasonings"; showLibraryEditor(""); },
   nav(value) { openView(value); },
   member(value) { if (activeMembers().includes(value)) { ui.member = value; render(); notify("当前成员 · " + data.people[value]); } },
   today() { ui.date = todayKey(); render(); },
@@ -7963,7 +8085,10 @@ root.addEventListener("click", event => {
 });
 
 root.addEventListener("input", event => {
-  if (event.target.id === "menuQuery") {
+  if (event.target.id === "spiceSearch") {
+    ui.spiceQuery = event.target.value;
+    $("spiceList").innerHTML = spiceList();
+  } else if (event.target.id === "menuQuery") {
     ui.query = event.target.value;
     refreshMenuResults();
   } else if (event.target.id === "reportSearch") {
@@ -7987,6 +8112,10 @@ root.addEventListener("input", event => {
 
 root.addEventListener("change", event => {
   const input = event.target, meal = selectedMeal();
+  if (["spiceDays", "spiceGroup", "spiceSort"].includes(input.id)) {
+    ui[input.id] = input.id === "spiceDays" ? Number(input.value) : input.value;
+    $("spiceList").innerHTML = spiceList();
+  }
   if (input.id === "mealDate" && validDate(input.value)) { ui.date = input.value; render(); }
   if (input.id === "statsDate" && validDate(input.value)) { ui.statsAnchor = input.value; resetReport(); render(); }
   if (input.id === "archiveStatus") { ui.archiveStatus = input.value; $("archiveRows").innerHTML = archiveRows(); }
