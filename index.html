@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff9f2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./hhx-192.png">
-<title>HHX v1.63</title>
+<title>HHX v1.64</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1096,7 +1096,7 @@ body.fm-preview.map-stage .toast{bottom:calc(64px + var(--module-h))}
 @media(max-width:345px){#hhxModules button .fm-i{display:none}}
 
 </style>
-</head>
+<style>#hhxModules [data-id=travel][aria-selected=true]{color:#076875;background:#e1f3f5}</style></head>
 <body>
 <main class="shell">
   <header class="top"><button id="deviceStatus" title="数据空间和同步"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span id="deviceState">本机保存</span></button><span class="top-profile"><span class="top-avatar" id="userBadge">H</span><button id="userToggle" aria-label="点击切换用户">hanhan</button></span></header>
@@ -1388,7 +1388,7 @@ if(!fullDemo&&/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.63";
+const APP_VERSION="v1.64";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -8346,10 +8346,13 @@ render();
 const travelApp=(()=>{
 const host=document.getElementById('journeys'),root=host.attachShadow({mode:'open'});
 root.innerHTML='<style>'+
-':host{display:block;width:min(440px,100%);margin:auto;background:var(--bg);font:12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);height:100vh;height:100dvh;padding-bottom:var(--module-h);box-shadow:var(--shadow);font-variant-numeric:tabular-nums}:host([hidden]),[hidden]{display:none!important}*,:host{box-sizing:border-box}section{height:100%;display:flex;flex-direction:column}header,nav,.row,.pair,.wrap,button,.pill{display:flex;align-items:center;gap:6px}.wrap{flex-wrap:wrap}.pair,header{justify-content:space-between}header,nav{background:white;padding:4px 12px;color:var(--secondary);font-size:11px;border-bottom:1px solid var(--line)}nav{border-top:1px solid var(--line);padding:4px 10px;flex:none}nav button{flex:1;border:0;height:40px;padding:0;color:#737e76}nav .on{background:var(--brand-soft);color:#d95b17}nav svg{width:20px;height:20px}main{flex:1;overflow:auto;scrollbar-width:thin;padding:10px 12px 18px;min-height:0}button,input,select{font:inherit;color:inherit;min-width:0;background:white;border:1px solid var(--line);border-radius:9px;padding:0 9px;min-height:34px}input,select{width:100%;max-width:100%}input[type=checkbox]{width:16px;min-height:16px;accent-color:var(--brand)}button{justify-content:center;cursor:pointer;touch-action:manipulation;white-space:nowrap}button:active{background:var(--brand-soft)}button:disabled{opacity:.45}button:focus-visible,input:focus,select:focus{outline:2px solid #eda67a}svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.plain{border:0;color:#ba511c;background:transparent;padding:0 5px;min-height:29px}.dot,.badge{display:grid;place-items:center;color:#ba511c;background:#fff0e3;border-radius:50%;width:23px;height:23px}.badge{width:32px;height:32px;flex:none;border-radius:10px}.pill,small{font-size:11px;color:#6e786f}.pill{padding:3px 7px;background:#f6f4ef;border-radius:7px}.tab{font-size:11px;min-height:30px;padding:0 8px;gap:4px}.tab svg{width:14px}.on,.primary{background:var(--brand);border-color:var(--brand);color:white;font-weight:600}.primary:active,.on:active{background:#ce6021}article,fieldset{min-width:0;margin:0 0 9px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff}fieldset{padding-top:5px}legend{padding:0 6px;color:var(--brand)}legend svg{width:19px;height:19px}.gap{height:7px}.grow,.eq>*{flex:1;min-width:0}.grid,.days,.three{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.days button{flex-direction:column;gap:1px;min-height:40px;padding:2px;border:0}.days span{display:flex;gap:1px;height:14px}.days svg{width:13px;height:13px}.days .has:not(.on){background:#fff2e7;color:#b84f1c}h3,p{margin:0}h3{font-size:14px}.cut{overflow-wrap:anywhere;white-space:normal;text-align:left}.line{padding:9px 0;border-bottom:1px solid #f0ede7}.line:last-child{border:0}.line small{display:block}.num{font-size:18px;color:#bd521d}.wide{width:100%}.soft{background:#fff3e8;border-color:#f5dcc8}.soft small{color:#835f48}.mode{background:#f5f3ef;border-radius:10px;padding:3px;gap:2px}.mode button{background:none;border:0;padding:3px;min-height:29px;font-size:11px}.mode .on{color:#c4541a;background:white;box-shadow:0 1px 5px #42230112}.photo{width:54px;height:54px;object-fit:cover;border-radius:8px}.chart{background:#f6f3ec;height:6px;border-radius:8px;margin-top:5px}.chart i{display:block;height:100%;background:#eb894f;border-radius:8px}dialog{width:min(94vw,402px);border:0;background:#fffaf4;color:inherit;max-height:90dvh;padding:12px;border-radius:18px}dialog::backdrop{background:#23272080}dialog img{width:100%;border-radius:9px;display:block}output{position:fixed;left:50%;bottom:115px;transform:translateX(-50%);background:#303830;color:white;border-radius:10px;padding:9px 15px;z-index:100;max-width:85%;width:max-content}output:empty{display:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:center;font-size:11px}td,th{padding:6px 4px;border-bottom:1px solid #eeeae5}th{color:#747b72;background:#fbf8f4}.mini{font-size:11px;padding:2px 6px;min-height:28px}label{min-width:0;display:block;color:#686f67;font-size:11px}label input{margin-top:3px;color:#303830;font-size:12px}.stage{background:#eee;border-radius:11px;overflow:hidden}.stage:fullscreen{background:white}details summary{cursor:pointer;padding:6px 0;color:#92512a}.stage button{background:white}.row>small{white-space:nowrap}input[type=datetime-local]{flex:1}dialog .line button{white-space:normal}nav button.on:active{color:white}@media(max-width:365px){main{padding:9px 7px}fieldset,article{padding-inline:8px}.row,.wrap{gap:4px}.tab{padding:0 6px}.tab svg{width:13px}.eq button{padding-inline:4px}}'+
-'</style><section><header></header><main></main><nav></nav></section><dialog></dialog><output></output><input hidden type="file" id="file" accept="application/json"><input hidden type="file" id="photos" accept="image/*" multiple>';
+':host{display:block;width:min(440px,100%);margin:auto;background:var(--bg);font:12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);height:100vh;height:100dvh;padding-bottom:var(--module-h);box-shadow:var(--shadow);font-variant-numeric:tabular-nums}:host([hidden]),[hidden]{display:none!important}*,:host{box-sizing:border-box}section{height:100%;display:flex;flex-direction:column}header,nav,.row,.pair,.wrap,button,.pill{display:flex;align-items:center;gap:6px}.wrap{flex-wrap:wrap}.pair,header{justify-content:space-between}header,nav{background:white;padding:4px 12px;color:var(--secondary);font-size:11px;border-bottom:1px solid var(--line)}nav{border-top:1px solid var(--line);padding:4px 10px;flex:none}nav button{flex:1;border:0;height:40px;padding:0;color:#677c8d}nav .on{background:var(--brand-soft);color:#0b7280}nav svg{width:20px;height:20px}main{flex:1;overflow:auto;scrollbar-width:thin;padding:10px 12px 18px;min-height:0}button,input,select{font:inherit;color:inherit;min-width:0;background:white;border:1px solid var(--line);border-radius:9px;padding:0 9px;min-height:34px}input,select{width:100%;max-width:100%}input[type=checkbox]{width:16px;min-height:16px;accent-color:var(--brand)}button{justify-content:center;cursor:pointer;touch-action:manipulation;white-space:nowrap}button:active{background:var(--brand-soft)}button:disabled{opacity:.45}button:focus-visible,input:focus,select:focus{outline:2px solid #53b2ba}svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.plain{border:0;color:#086b79;background:transparent;padding:0 5px;min-height:29px}.dot,.badge{display:grid;place-items:center;color:#086b79;background:#e6f4f6;border-radius:50%;width:23px;height:23px}.badge{width:32px;height:32px;flex:none;border-radius:10px}.pill,small{font-size:11px;color:#617887}.pill{padding:3px 7px;background:#edf3f7;border-radius:7px}.tab{font-size:11px;min-height:30px;padding:0 8px;gap:4px}.tab svg{width:14px}.on,.primary{background:var(--brand);border-color:var(--brand);color:white;font-weight:600}.primary:active,.on:active{background:#0b6272}article,fieldset{min-width:0;margin:0 0 9px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff}fieldset{padding-top:5px}legend{padding:0 6px;color:var(--brand)}legend svg{width:19px;height:19px}.gap{height:7px}.grow,.eq>*{flex:1;min-width:0}.grid,.days,.three{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.days button{flex-direction:column;gap:1px;min-height:40px;padding:2px;border:0}.days span{display:flex;gap:1px;height:14px}.days svg{width:13px;height:13px}.days .has:not(.on){background:#e0f3f5;color:#126478}h3,p{margin:0}h3{font-size:14px}.cut{overflow-wrap:anywhere;white-space:normal;text-align:left}.line{padding:9px 0;border-bottom:1px solid #e6eef3}.line:last-child{border:0}.line small{display:block}.num{font-size:18px;color:#086b79}.wide{width:100%}.soft{background:#e9f5f7;border-color:#cde6ea}.soft small{color:#42717b}.mode{background:#eaf0f4;border-radius:10px;padding:3px;gap:2px}.mode button{background:none;border:0;padding:3px;min-height:29px;font-size:11px}.mode .on{color:#076470;background:white;box-shadow:0 1px 5px #42230112}.photo{width:54px;height:54px;object-fit:cover;border-radius:8px}.chart{background:#f6f3ec;height:6px;border-radius:8px;margin-top:5px}.chart i{display:block;height:100%;background:#2996a1;border-radius:8px}dialog{width:min(94vw,402px);border:0;background:#f3f7fa;color:inherit;max-height:90dvh;padding:12px;border-radius:18px}dialog::backdrop{background:#23272080}dialog img{width:100%;border-radius:9px;display:block}output{position:fixed;left:50%;bottom:115px;transform:translateX(-50%);background:#303830;color:white;border-radius:10px;padding:9px 15px;z-index:100;max-width:85%;width:max-content}output:empty{display:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:center;font-size:11px}td,th{padding:6px 4px;border-bottom:1px solid #eeeae5}th{color:#747b72;background:#edf4f7}.mini{font-size:11px;padding:2px 6px;min-height:28px}label{min-width:0;display:block;color:#686f67;font-size:11px}label input{margin-top:3px;color:#303830;font-size:12px}.stage{background:#eee;border-radius:11px;overflow:hidden}.stage:fullscreen{background:white}details summary{cursor:pointer;padding:6px 0;color:#216779}.stage button{background:white}.row>small{white-space:nowrap}input[type=datetime-local]{flex:1}dialog .line button{white-space:normal}nav button.on:active{color:white}@media(max-width:365px){main{padding:9px 7px}fieldset,article{padding-inline:8px}.row,.wrap{gap:4px}.tab{padding:0 6px}.tab svg{width:13px}.eq button{padding-inline:4px}}'+
+'.inputTime{display:flex;align-items:center;height:36px;color:#116e7a;font-weight:700}.band{margin-top:7px}.band:empty{margin:0}:host{--bg:#edf3f7;--brand:#087a88;--brand-soft:#e0f3f6;--line:#dbe5eb;--text:#193549;--secondary:#587284;--shadow:0 16px 48px #27465e14;font-size:13px}header{min-height:40px;padding:4px 12px}main{padding:12px 11px 18px}header button{font-size:12px}h3{font-size:15px;letter-spacing:.2px}button,input,select,.mini,.tab{min-height:36px;border-radius:9px}button{font-weight:550}button.plain{min-height:34px}input,select{font-size:13px;color:#203c50;padding:0 9px;line-height:normal}input::placeholder{color:#8495a2}article,fieldset{padding:12px;border-radius:15px;border-color:#e0e9ef;box-shadow:0 2px 6px #33526406;margin-bottom:10px}fieldset{padding-top:6px}.wrap,.grid,.row,.pair{gap:8px}.mode{gap:3px}.mode button{font-size:12px;min-height:32px}.mode .on{box-shadow:0 1px 4px #1f48581a}.tab{font-size:12px;padding:0 9px;gap:4px}.tab svg{width:16px;height:16px}.gap{height:9px}.line{min-height:45px}.line .grow{min-width:0;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(6,1fr);padding:5px 10px;gap:6px}nav button{width:100%;height:40px}.badge{min-height:34px;width:34px}.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.modes button{padding:5px 0;gap:4px;min-height:56px;flex-direction:column;background:#f3f7fa;border:1px solid transparent;color:#526c7e;font-size:12px}.modes svg{width:20px;height:20px}.modes .on{background:#dcf3f4;border-color:#85c9ce;color:#006473}.stops{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:6px}.stop{display:grid;grid-template-columns:15px 1fr 35px;align-items:center;gap:5px}.stop button{padding:0}.stop i{border-radius:50%;width:10px;height:10px;justify-self:center;border:3px solid #159a95}.stop.end i{border-color:#4978c9}.stop input{height:39px;background:#f8fafc}.stop .linked{background:#eaf8f7;color:#006e75;border-color:#acddda}.clock{display:grid;align-items:center;grid-template-columns:30px minmax(0,1fr) 44px;gap:6px}.clock button{padding:0}.clock input{max-width:100%;min-width:0;appearance:none;height:37px}.stamp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stamp button{min-height:41px;font-size:13px;background:#e7f5f5;border-color:#cde8ea;color:#076871}.stamp button:last-child{background:#edf3fe;color:#345ea0;border-color:#dae5f6}.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}.quick button{flex:none;min-height:32px;font-size:12px;color:#186e7b}.quick button.on{color:white}label{display:grid;gap:4px;color:#587080;font-size:12px;align-content:start}label input{margin:0;color:#223e50;font-size:13px}.plate{font-weight:650;text-transform:uppercase;letter-spacing:.8px}.band{padding:9px 10px;border-radius:10px;background:#eef6fa;color:#305f74;font-size:12px;overflow-wrap:anywhere}.band:empty{display:none}.band button{min-height:28px}.summary{color:#e0f1f5;background:linear-gradient(118deg,#174763,#096f7a);border:0;padding:15px}.summary b,.summary .num{color:white}.summary small{display:block;color:#dbedf0;margin-top:5px}.summary .num{font-size:21px}.listitem{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:9px;align-items:center}.listitem .cut{display:block;text-align:left;white-space:normal;font-size:13px;padding:0;color:var(--text)}.listitem small{line-height:1.7}.listitem .price{font-weight:700;font-size:13px;justify-self:end}.days button{min-height:44px}.days span{max-width:100%;font-size:10px}.days svg{max-width:32%}details summary{padding:10px 0;min-height:34px}.actions button{height:40px}.metric{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:5px}.metric b{font-size:16px;color:#126677;display:block}.history{display:grid;gap:5px}.history button{min-width:0}@media(max-width:360px){article,fieldset{padding:8px}main{padding:8px 7px}.row,.wrap,.grid,.pair{gap:5px}.tab{font-size:11px;padding:0 6px}.clock input{padding:0 4px;font-size:12px}.modes button{font-size:11px}.days svg{width:10px}.mode button{font-size:11px}}</style><section><header></header><main></main><nav></nav></section><dialog></dialog><output></output><input hidden type="file" id="file" accept="application/json"><input hidden type="file" id="photos" accept="image/*" multiple>';
 const q=s=>root.querySelector(s),main=q('main'),dlg=q('dialog'),E=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const paths={
+home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9Z',
+gps:'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M12 1v4m0 14v4M1 12h4m14 0h4M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+more:'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z',pool:'M3 12h18v7H3Zm1 0 2-6h12l2 6M6 15h2m8 0h2M5 19v2m14-2v2M9 9h1m4 0h1',
 ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3M7 10h4m-4 4h3',
 car:'M3 11h18v7H3Zm1 0 2-6h12l2 6M6 14h2m8 0h2M5 18v2m14-2v2',
 rail:'M6 3h12v14H6ZM6 11h12M9 14h.1m5.9 0h.1M9 17l-3 4m9-4 3 4M9 6h6',
@@ -8372,7 +8375,7 @@ let timer;
 function say(t){q('output').textContent=t;clearTimeout(timer);timer=setTimeout(()=>q('output').textContent='',2600)}
 const empty=()=>({legs:[],people:['han','xiao'],log:[],favorites:[]});
 let db=read(key,empty()),demo=false,actor=read(key+'actor','han'),page=read(key+'page',0),date=day(new Date()),period='月',person='',kind='',scope='当日',trip='',sub=0,query='',focus='',busy=false,seq=0,liveMap,searchTimer,lookup=0,selected=new Set(),picking='',pics=[],backupKey=key+'backups';
-const fresh=()=>({id:'',trip:uid(),start:now(),end:'',mode:'自驾',from:'',to:'',who:[actor],pics:[],cost:'',km:'',num:'',extra:'',note:'',fees:[],qty:'',discount:'',refund:'',seat:'',payer:''});
+const fresh=()=>({id:'',trip:uid(),plate:'',role:'乘客',estimate:null,start:now(),end:'',mode:'自驾',from:'',to:'',who:[actor],pics:[],cost:'',km:'',num:'',extra:'',note:'',fees:[],qty:'',discount:'',refund:'',seat:'',payer:''});
 let d=read(key+'draft',null)||fresh();
 function stash(){if(!demo&&!write(key+'draft',d))say('空间不足，草稿未保存')}
 function commit(next,action){
@@ -8383,24 +8386,106 @@ function commit(next,action){
 const active=()=>db.legs.filter(l=>!l.deleted).sort((a,b)=>a.start.localeCompare(b.start)),money=n=>n==null?'待补':'¥'+Number(n.toFixed(2)),cents=x=>Math.round(Number(x||0)*100);
 function total(l){let auto=l.fees.reduce((s,x,i)=>s+cents(x)*(i?1:+l.qty||1),0)-cents(l.discount);return l.cost===''&&!l.fees.some(x=>x!=null&&x!=='')?null:((l.cost===''?auto:cents(l.cost))-cents(l.refund))/100}
 const duration=l=>l.end?Math.round((Date.parse(l.end)-Date.parse(l.start))/60000):null,minutes=n=>n==null?'—':(n>=60?Math.floor(n/60)+'时':'')+n%60+'分',unique=a=>[...new Set(a)],label=l=>l.from+' → '+l.to;
-function summary(a){return {trips:unique(a.map(l=>l.trip)).length,count:a.length,n:unique(a.flatMap(l=>l.who)).length,amount:a.some(l=>total(l)!=null)?a.reduce((s,l)=>s+cents(total(l)),0)/100:null,time:a.some(l=>l.end)?a.reduce((s,l)=>s+duration(l),0):null,km:a.some(l=>l.km!=='')?+a.reduce((s,l)=>s+Number(l.km),0).toFixed(2):'—'}}
-function stats(a){const s=summary(a);return '<article class="soft">'+pair('<b>'+s.trips+' 趟 · '+s.count+' 段 · '+s.n+' 人</b>','<b class="num">'+money(s.amount)+'</b>')+small('乘行 '+minutes(s.time)+'　里程 '+s.km+' km　'+[['金额',l=>total(l)==null],['时长',l=>!l.end],['里程',l=>l.km==='']].map(([k,f])=>a.filter(f).length?k+'待补 '+a.filter(f).length:'').filter(Boolean).join(' · '))+'</article>'}
+function summary(a){return {trips:unique(a.map(l=>l.trip)).length,count:a.length,n:unique(a.flatMap(l=>l.who)).length,amount:a.some(l=>total(l)!=null)?a.reduce((s,l)=>s+cents(total(l)),0)/100:null,time:a.some(l=>l.end)?a.reduce((s,l)=>s+duration(l),0):null,km:a.some(l=>l.km!==''&&l.kmSource!=='estimate')?+a.reduce((s,l)=>s+(l.kmSource==='estimate'?0:Number(l.km)),0).toFixed(2):'—',planned:+a.reduce((s,l)=>s+(l.kmSource==='estimate'?Number(l.km):0),0).toFixed(2)}}
+function stats(a){const s=summary(a);return '<article class="soft summary">'+pair('<b>'+s.trips+' 趟 · '+s.count+' 段 · '+s.n+' 人</b>','<b class="num">'+money(s.amount)+'</b>')+small('乘行 '+minutes(s.time)+'　实测 '+s.km+' km　'+(s.planned?'估算 '+s.planned+' km　':'')+[['金额',l=>total(l)==null],['时长',l=>!l.end],['里程',l=>l.km==='']].map(([k,f])=>a.filter(f).length?k+'待补 '+a.filter(f).length:'').filter(Boolean).join(' · '))+'</article>'}
 function input(k,h,t='text',v=d[k]){return '<input data-k="'+k+'" aria-label="'+h+'" placeholder="'+h+'" type="'+t+'" value="'+E(v??'')+'" '+(t==='number'?'min="0" step="0.01" inputmode="decimal"':'maxlength="90"')+'>'}
 const opts=(a,x)=>a.map(v=>'<option '+(v===x?'selected':'')+' value="'+E(v)+'">'+E(v)+'</option>').join(''),choose=(k,a,x,title)=>'<select aria-label="'+title+'" data-choice="'+k+'"><option value="">'+title+'</option>'+opts(a,x)+'</select>',tabs=(a,values,current)=>row(values.map(v=>btn(a,E(v),v,v===current?'on':'')).join(''),'eq mode');
 function bill(){return pair('<b>本段实付</b>','<b class="num">'+money(total(d))+'</b>')}
+
+const motor=m=>['自驾','顺风车','打车'].includes(m),bookmarks=()=>db.routes||[],normalize=s=>String(s||'').trim().replace(/\s+/g,'').toLowerCase();
+const shortPoint=(l,k)=>({name:l[k],pos:l[k+'Pos']});
+function near(a,b){
+ if(!coord(a)||!coord(b))return false;
+ return Math.hypot((a.xy[0]-b.xy[0])*Math.cos(a.xy[1]*Math.PI/180),a.xy[1]-b.xy[1])<.00135
+}
+function samePlace(a,b,k){
+ const p=a[k+'Pos'],r=b[k+'Pos'];
+ if(coord(p)&&coord(r))return near(p,r);
+ return normalize(a[k])===normalize(b[k])&&(!p?.city||!r?.city||p.city===r.city)
+}
+function sameRoute(a,b){return samePlace(a,b,'from')&&samePlace(a,b,'to')}
+function routeOf(l){return {id:uid(),from:l.from,to:l.to,fromPos:l.fromPos,toPos:l.toPos,mode:l.mode}}
+function flipRoute(l){return {...l,from:l.to,to:l.from,fromPos:l.toPos,toPos:l.fromPos}}
+function favorite(l){return bookmarks().find(x=>sameRoute(x,l)&&x.mode===l.mode)}
+let geoID=0,estimateID=0,modeDraft={},routeList=[],pendingPlace=null;
+const routeCache=new Map();
+function kmBox(){
+ const r=d.estimate;
+ if(!motor(d.mode)&&!['步行','骑行'].includes(d.mode))return '';
+ if(!coord(d.fromPos)||!coord(d.toPos))return '起终点均选点后自动估算';
+ if(!r)return '正在规划路线…';
+ return pair('<span>高德估算 '+E(r.km)+' km · '+minutes(r.min)+'</span>',btn('adopt','采用估算','','plain'))
+}
+function invalidate(){d.estimate=null;if(d.kmSource==='estimate')d.km='';d.kmSource='';estimateID++}
+async function estimate(){
+ const panel=q('#estimate');
+ if(!panel||d.estimate||!coord(d.fromPos)||!coord(d.toPos)||!panel.textContent)return;
+ const token=++estimateID,method=d.mode==='步行'?'Walking':d.mode==='骑行'?'Riding':'Driving',from=d.fromPos.xy,to=d.toPos.xy,key=JSON.stringify([method,from,to]);
+ try{
+ if(!await ensureAutoAmap()||token!==estimateID||!await plugins('AMap.'+method))throw Error();
+ if(token!==estimateID)return;
+ let r=routeCache.get(key);
+ if(!r){
+ r=await new Promise(resolve=>{
+ const timer=setTimeout(()=>resolve(null),12000);
+ new AMap[method]().search(from,to,(status,result)=>{clearTimeout(timer);resolve(status==='complete'?result.routes?.[0]:null)})
+ });
+ if(r&&+r.distance>0)routeCache.set(key,{distance:r.distance,time:r.time})
+ }
+ if(!r||!(+r.distance>0))throw Error();if(routeCache.size>60)routeCache.delete(routeCache.keys().next().value);
+ if(token!==estimateID||page!==0)return;
+ d.estimate={km:Math.max(.01,Math.round(r.distance/10)/100),min:r.time?Math.max(1,Math.round(r.time/60)):null};
+ if(d.km===''&&d.kmSource!=='manual'){d.km=String(d.estimate.km);d.kmSource='estimate';q('[data-k=km]').value=d.km}
+ panel.innerHTML=kmBox();q('#kmTitle').textContent=d.kmSource==='estimate'?'估算里程 km':'实际里程 km';stash()
+ }catch{if(token===estimateID)panel.innerHTML=pair('暂时无法估算，可手填里程',btn('retry','重试','','plain'))}
+}
+async function stamp(k){
+ const token=++geoID,time=k==='from'?'start':'end',stampTime=now(),draft=d;
+ if(k==='to'&&d.start>stampTime)return say('当前时间早于出发时间，请检查出发日期');
+ const button=q('[data-a=stamp][data-v='+k+']');
+ if(button)button.textContent='定位中…';
+ try{
+ if(!await ensureAutoAmap()||token!==geoID||!await plugins('AMap.Geolocation'))throw Error();
+ if(token!==geoID)return;
+ const r=await new Promise(resolve=>{
+ const timer=setTimeout(()=>resolve(null),11000);
+ new AMap.Geolocation({enableHighAccuracy:true,timeout:9000,convert:true,needAddress:true,noIpLocate:3,showMarker:false,showCircle:false,showButton:false}).getCurrentPosition((status,data)=>{clearTimeout(timer);resolve(status==='complete'?data:null)})
+ });
+ if(token!==geoID||draft!==d||(page!==0&&k!=='favorite')||(k==='favorite'&&!dlg.open))return;
+ const p=r?.position,ac=r?.addressComponent||{},pos={xy:[Number(p?.getLng?.()??p?.lng),Number(p?.getLat?.()??p?.lat)],city:String(ac.city||ac.province||''),address:r?.formattedAddress||''};
+ if(!coord(pos))throw Error();
+ const known=db.favorites.filter(x=>near(x.pos,pos)).sort((a,b)=>Math.hypot(a.pos.xy[0]-pos.xy[0],a.pos.xy[1]-pos.xy[1])-Math.hypot(b.pos.xy[0]-pos.xy[0],b.pos.xy[1]-pos.xy[1]))[0],name=known?.name||r.pois?.[0]?.name||pos.address||pos.xy.map(x=>x.toFixed(5)).join(', ');
+ if(k==='favorite')return pickFavorite({name:pos.address||name,pos});if(d[k]&&!near(d[k+'Pos'],pos)&&!confirm('将'+(k==='from'?'出发':'到达')+'地点改为「'+name+'」并更新时间？'))return;
+ invalidate();d[k]=name;d[k+'Pos']=pos;d[time]=stampTime;stash();render();say(k==='from'?'出发已打卡，草稿已更新':'到达已打卡，请确认后保存')
+ }catch{if(token===geoID)say('定位失败，请检查定位权限或手动选点')}
+ finally{if(button)button.innerHTML=icon('gps')+(k==='from'?'出发打卡':'到达打卡')}
+}
+function transport(){
+ const list=modes.slice(0,4);if(!list.includes(d.mode))list[3]=d.mode;
+ return '<div class="modes">'+list.map(m=>btn('mode',icon(m==='顺风车'?'pool':symbol(m))+m,m,m===d.mode?'on':'')).join('')+btn('more',icon('more')+'全部')+'</div>'
+}
+function meta(sp,ticket){
+ const plate=motor(d.mode),recent=unique(active().reverse().filter(l=>l.mode===d.mode&&l.plate).map(l=>l.plate)).slice(0,4);
+ const fld=(k,title)=>'<label>'+title+input(k,title)+'</label>';
+ return (plate?'<div class="grid"><label>车牌号<input class="plate" autocapitalize="characters" autocomplete="off" data-k="plate" placeholder="皖A·12345" maxlength="12" value="'+E(d.plate)+'"></label>'+fld('num',sp[0])+'</div>'+gap+(recent.length?'<div class="quick">'+recent.map(x=>btn('plate',E(x),x)).join('')+'</div>'+gap:'')+(d.mode==='顺风车'?tabs('role',['乘客','车主'],d.role||'乘客'):fld('extra',sp[1])):'<div class="grid">'+fld('num',sp[0])+fld('extra',sp[1])+'</div>')+gap+
+ '<div class="grid"><label><span id="kmTitle">'+(d.kmSource==='estimate'?'估算':'实际')+'里程 km</span>'+input('km','可手填','number')+'</label>'+(ticket?fld('seat','车厢 / 座位'):'<label>乘行时长<div class="inputTime">'+minutes(duration(d))+'</div></label>')+'</div><div class="band" id="estimate">'+kmBox()+'</div>'
+}
 function form(){
  let sp=spec(d.mode),ticket=['rail','plane'].includes(symbol(d.mode));
- const place=(k,h)=>row(icon('pin')+input(k,h)+btn('pick',icon('search'),k,'','搜索或选点')+(d[k+'Pos']?'<span style="color:#328869">'+icon('ok')+'</span>':''));
- return pair('<h3>'+(d.id?'编辑路段':db.legs.some(l=>l.trip===d.trip)?'接下一段':'记录出行')+'</h3>',btn('new','新行程','','plain'))+
- box('time','<div class="wrap">'+modes.slice(0,4).map(m=>btn('mode',icon(symbol(m))+m,m,'tab '+(m===d.mode?'on':''))).join('')+btn('more',modes.indexOf(d.mode)>3?d.mode:'更多','',modes.indexOf(d.mode)>3?'tab on':'tab')+'</div>'+gap+
- row('<small>出发</small>'+input('start','出发','datetime-local')+btn('now',icon('time'),'','plain','此刻'))+gap+row('<small>到达</small>'+input('end','到达','datetime-local')+btn('tomorrow','次日','','plain')))+
- box('pin',row('<div class="grow">'+place('from','从哪里出发')+gap+place('to','到哪里去')+'</div>'+btn('swap',icon('swap'),'','plain','交换起终点'))+gap+'<div class="grid"><label>'+sp[0]+input('num',sp[0])+'</label><label>'+sp[1]+input('extra',sp[1])+'</label></div>'+gap+row((ticket?input('seat','车厢 / 座位'):'')+input('km','实际里程 km','number'),'eq'))+
+
+ const place=(k,h)=>'<div class="stop '+(k==='to'?'end':'')+'"><i></i>'+input(k,h)+btn('pick',icon(coord(d[k+'Pos'])?'ok':'search'),k,coord(d[k+'Pos'])?'linked':'','搜索或选点')+'</div>';
+ const clock=(k,h)=>'<div class="clock">'+small(h)+input(k,h,'datetime-local')+btn(k==='start'?'now':'tomorrow',k==='start'?'此刻':'次日','','plain')+'</div>';
+ return pair('<h3>'+(d.id?'编辑路段':db.legs.some(l=>l.trip===d.trip)?'接下一段':'记录出行')+'</h3>',btn('routes',icon('star')+'常用路线','','plain'))+
+ box('time',transport()+gap+'<div class="stamp">'+btn('stamp',icon('gps')+'出发打卡','from')+btn('stamp',icon('gps')+'到达打卡','to')+'</div>'+gap+clock('start','出发')+gap+clock('end','到达'))+
+ box('pin','<div class="quick">'+btn('quick',icon('home')+'家','home')+btn('quick','公司','work')+db.favorites.map((p,i)=>!p.tag?btn('quick',E(p.alias||p.name),i):'').join('')+btn('setPlace',icon('add')+'常去地')+'</div>'+gap+
+ '<div class="stops"><div>'+place('from','出发地')+gap+place('to','目的地')+'</div>'+btn('swap',icon('swap'),'','plain','交换起终点')+'</div>'+gap+meta(sp,ticket)+pair(btn('favorite',icon('star')+(favorite(d)?'已收藏':'收藏路线'),'','plain'),btn('history','历次耗时','','plain')))+
  box('people','<div class="wrap">'+unique([...db.people,...d.who]).map(n=>btn('who',E(n),n,'tab '+(d.who.includes(n)?'on':''))).join('')+btn('personAdd',icon('add'),'','tab','新增人员')+btn('persons',icon('edit'),'','tab','管理人员')+'</div>')+
- box('coin','<div id="bill">'+bill()+'</div>'+gap+row(input('cost','整段实付 · 元','number')+input('payer','付款人'),'eq')+'<details '+(d.fees.some(Boolean)||d.refund?'open':'')+'><summary>费用明细与退款</summary><div class="grid">'+[...sp.slice(2),'票数 / 份数','优惠','已退款'].map((h,i)=>{const k=['f0','f1','f2','qty','discount','refund'][i];return '<label>'+h+input(k,h,'number',i<3?d.fees[i]||'':d[k])+'</label>'}).join('')+'</div></details>')+
+ box('coin','<div id="bill">'+bill()+'</div>'+gap+'<div class="grid"><label>实付金额（元）'+input('cost','留空按明细合计','number')+'</label><label>付款人'+input('payer','姓名')+'</label></div>'+'<details '+(d.fees.some(Boolean)||d.refund?'open':'')+'><summary>费用明细与退款</summary><div class="grid">'+[...sp.slice(2),'票数 / 份数','优惠','已退款'].map((h,i)=>{const k=['f0','f1','f2','qty','discount','refund'][i];return '<label>'+h+input(k,h,'number',i<3?d.fees[i]||'':d[k])+'</label>'}).join('')+'</div></details>')+
  box('photo',row(input('note','备注')+btn('upload',icon('photo')+d.pics.length+'/5'))+'<div class="wrap">'+d.pics.map((p,i)=>btn('delPic','<img class="photo" src="'+E(p)+'">×',i,'plain')).join('')+'</div>')+
- row(btn('reset',icon('reset')+'重置')+btn('continue',icon('add')+'接下一段')+btn('save',icon('save')+'保存','','primary'),'eq')
+ row(btn('reset',icon('reset')+'重置')+btn('continue',icon('add')+'接下一段')+btn('save',icon('save')+'保存','','primary'),'eq actions')
 }
 function save(next){
+ if(motor(d.mode)&&d.plate&&!/^[\u4e00-\u9fa5A-Z0-9]{5,10}$/.test(d.plate))return say('请核对车牌号，或留空稍后补录');
  if(busy)return say('请等待图片处理完成');
  if(!d.start||!d.from.trim()||!d.to.trim()||!d.who.length)return say('请填写出发时间、起终点并选择出行人');
  if(d.end&&d.end<d.start)return say('到达时间早于出发时间');
@@ -8409,11 +8494,11 @@ function save(next){
  if(active().some(x=>x.id!==l.id&&x.who.some(n=>l.who.includes(n))&&(x.start===l.start||x.start<(l.end||l.start)&&l.start<(x.end||x.start)))&&!confirm('同行人的出行时间有重叠，仍要保存？'))return;
  if(!commit({...db,legs:[...db.legs.filter(x=>x.id!==l.id),l]},(d.id?'修改 ':'新增 ')+label(l)))return;
  date=l.start.slice(0,10);trip=l.trip;focus=l.id;kind=person='';scope='当日';
- d=next?{...fresh(),from:l.to,fromPos:l.toPos,trip:l.trip,start:l.end||'',who:l.who.slice()}:fresh();stash();go(next?0:1);say(next?'上段已保存，请填写下一段':'已保存')
+ modeDraft={};d=next?{...fresh(),from:l.to,fromPos:l.toPos,trip:l.trip,start:l.end||'',who:l.who.slice()}:fresh();stash();go(next?0:1);say(next?'上段已保存，请填写下一段':'已保存')
 }
 
 const todayRows=()=>active().filter(l=>l.start.startsWith(date)),match=l=>(!kind||l.mode===kind)&&(!person||(person==='两人同行'?['han','xiao'].every(p=>l.who.includes(p)):l.who.includes(person))),filters=()=>row(choose('person',['两人同行',...unique([...db.people,...active().flatMap(l=>l.who)])],person,'全部人员')+choose('kind',modes,kind,'全部方式')+btn('clear',icon('reset'),'','plain','重置筛选'),'eq'),dateRow=()=>row(btn('prev','‹')+input('date','选择日期','date',date)+btn('next','›')+btn('today','今天'));
-function lines(a){return a.map((l,i)=>(i&&a[i-1].trip===l.trip&&a[i-1].end&&l.start>a[i-1].end?'<small class="pill">间隔 '+minutes(Math.round((Date.parse(l.start)-Date.parse(a[i-1].end))/60000))+'</small>':'')+'<div class="line row">'+btn('locate',icon(symbol(l.mode)),l.id,'badge','地图查看')+'<button class="grow cut plain" data-a="detail" data-v="'+l.id+'" style="justify-content:start;color:inherit"><div><b>'+E(label(l))+'</b>'+small(l.start.slice(11)+' – '+(l.end?(l.end.slice(0,10)!==l.start.slice(0,10)?l.end.slice(5,10)+' ':'')+l.end.slice(11):'—')+' · '+l.mode+' '+E(l.num)) +small(E(l.who.join(' · ')))+'</div></button>'+btn('ticket',money(total(l)),l.id,'plain','生成车票')+'</div>').join('')||btn('new','＋ 记一段','','wide plain')}
+function lines(a){return a.map((l,i)=>(i&&a[i-1].trip===l.trip&&a[i-1].end&&l.start>a[i-1].end?'<small class="pill">间隔 '+minutes(Math.round((Date.parse(l.start)-Date.parse(a[i-1].end))/60000))+'</small>':'')+'<div class="line row listitem">'+btn('locate',icon(symbol(l.mode)),l.id,'badge','地图查看')+'<button class="grow cut plain" data-a="detail" data-v="'+l.id+'" style="justify-content:start;color:inherit"><div><b>'+E(label(l))+'</b>'+small(l.start.slice(11)+' – '+(l.end?(l.end.slice(0,10)!==l.start.slice(0,10)?l.end.slice(5,10)+' ':'')+l.end.slice(11):'—')+' · '+l.mode+' '+E(l.num)+' '+E(l.plate||'')) +small(E(l.who.join(' · ')))+'</div></button>'+btn('ticket',money(total(l)),l.id,'plain price','生成车票')+'</div>').join('')||btn('new','＋ 记一段','','wide plain')}
 function byTrip(a){
  return groups(a,x=>x.trip).sort((x,y)=>x[1][0].start.localeCompare(y[1][0].start)).map(([,ls],i)=>{
  const t=ls.at(-1).end,span=t?minutes(Math.round((Date.parse(t)-Date.parse(ls[0].start))/60000)):'';
@@ -8450,29 +8535,81 @@ function report(){
 }
 let list=[],places=[],sort='次数';
 const placeList=()=>{let arr=[...db.favorites,...active().reverse().flatMap(l=>['from','to'].map(k=>({name:l[k],pos:l[k+'Pos']})))];return arr.filter((p,i)=>arr.findIndex(x=>x.name===p.name&&x.pos?.city===p.pos?.city)===i)};
+
+function setPlace(tag='',i=-1){
+ const p=db.favorites[i]||db.favorites.find(x=>tag&&x.tag===tag);
+ pendingPlace={...p,tag,index:p?db.favorites.indexOf(p):-1};
+ pop(tag==='home'?'设置家':tag==='work'?'设置公司':'常去地点',card('<input id="alias" maxlength="20" placeholder="简称，如健身房" value="'+E(p?.alias||'')+'">'+gap+
+ '<div class="cut" id="addr">'+E(p?.name||'尚未选择地点')+'</div>'+gap+row(btn('address','地图搜索')+btn('here','当前位置'),'eq')+gap+row((d.from?btn('capture','用出发地','from'):'')+(d.to?btn('capture','用目的地','to'):''),'eq'))+
+ row((p?btn('forget','移除'):'')+btn('placeSave','保存地点','','primary'),'eq'))
+}
+function pickFavorite(p){
+ pendingPlace.name=p.name;pendingPlace.pos=p.pos;
+ if(picking==='favorite'){lookup++;clearTimeout(searchTimer);pickMap?.destroy();pickMap=null;host.querySelector('[slot="pick"]')?.remove();picking=''}
+ let copy=pendingPlace;setPlace(copy.tag,copy.index);pendingPlace=copy;q('#alias').value=copy.alias||'';q('#addr').textContent=p.name
+}
+function routeGroups(){
+ const routes=bookmarks().map(l=>({l,items:[],star:true}));
+ for(const l of active().reverse().filter(l=>l.start<=now())){
+ let g=routes.find(x=>x.l.mode===l.mode&&sameRoute(x.l,l));
+ if(g)g.items.push(l);else routes.push({l,items:[l],star:false})
+ }
+ return routes
+}
+function routeButtons(only){
+ routeList=routeGroups().filter(g=>only||[label(g.l),g.l.mode].join(' ').includes(query));
+ if(!only)routeList.sort((a,b)=>Number(b.star)-Number(a.star)||(sort==='名称'?label(a.l).localeCompare(label(b.l),'zh'):sort==='最近'?(b.items[0]?.start||'').localeCompare(a.items[0]?.start||''):b.items.length-a.items.length));
+ return routeList.map(({l,items,star},i)=>{
+ const times=items.map(duration).filter(n=>n>0);
+ return '<div class="line">'+pair('<b class="cut">'+E(label(l))+'</b>',btn('starRoute',star?'★ 已收藏':'☆ 收藏',i,'plain'))+
+ pair(small(l.mode+' · '+items.length+' 次 · 均时 '+average(times)),row(btn('history','明细',i,'mini')+btn('applyRoute','使用',i,'mini')))+'</div>'
+ }).join('')||small('填写起终点后可收藏路线')
+}
+function average(times){return times.length?minutes(Math.round(times.reduce((a,b)=>a+b,0)/times.length)):'—'}
+function historyOf(l){
+ if(!l.from||!l.to)return say('请先填写起终点');
+ const a=active().filter(x=>x.start<=now()&&sameRoute(l,x)&&x.mode===l.mode).reverse(),times=a.map(duration).filter(n=>n>0);
+ pop(label(l),card(pair('<b>'+E(l.mode)+' · '+a.length+' 次</b>',small(times.length+' 次计入均时'))+gap+'<div class="metric">'+['平均','最快','最慢'].map((s,i)=>'<div>'+s+'<b>'+(!times.length?'—':[average(times),minutes(Math.min(...times)),minutes(Math.max(...times))][i])+'</b></div>').join('')+'</div>')+
+ card(a.map(x=>'<div class="line">'+pair(btn('detail',x.start.replace('T',' '),x.id,'plain'),'<b>'+minutes(duration(x))+'</b>')+pair(small(E(x.who.join('、'))),small(money(total(x))))+'</div>').join('')||small('暂无同方向、同方式的出行记录')))
+}
+function toggleRoute(l){
+ if(!l.from.trim()||!l.to.trim()){say('请先填写起终点');return false}
+ const old=favorite(l);
+ return commit({...db,routes:old?bookmarks().filter(x=>x!==old):[routeOf(l),...bookmarks()]},(old?'取消收藏 ':'收藏 ')+label(l))
+}
+
 function library(){
- const a=active().filter(l=>l.start<=now()),type=['地点','路线','同行人'][sub];places=placeList();
- let rows=sub===0?places.map((p,i)=>[p.name,i,a.filter(l=>[l.from,l.to].includes(p.name)),p.pos?.city||'']):sub===1?groups(a,l=>[l.fromPos?.city,l.from,l.toPos?.city,l.to].join('|')).map(([,v])=>[label(v[0]),v.at(-1).id,v,'']):db.people.map(n=>[n,n,a.filter(l=>l.who.includes(n)),'']);
- rows=rows.filter(r=>r[0].includes(query)).sort((x,y)=>sort==='名称'?x[0].localeCompare(y[0],'zh'):sort==='最近'?(y[2].at(-1)?.start||'').localeCompare(x[2].at(-1)?.start||''):y[2].length-x[2].length);
- return card(tabs('library',['地点','路线','同行人'],type)+gap+row(input('query','搜索'+type,'search',query)+btn('find',icon('search'),'','plain','搜索')+'<select style="width:83px" data-choice="sort">'+opts(['次数','名称','最近'],sort)+'</select>')+gap+
- (sub===2?btn('personAdd','＋ 添加同行人','','plain'):sub===0?btn('fav','＋ 常用地点','','plain'):'')+rows.map(([n,id,v,c])=>'<div class="row line"><div class="grow cut"><b>'+E(n)+'</b>'+small(E(c)+' '+v.length+' 次　'+(v.at(-1)?.start.slice(0,10)||''))+'</div>'+(sub===2?(db.people.indexOf(n)>1?btn('removePerson','移除',n):''):sub===1?btn('compare','对比',id)+btn('reuse','复用',id):btn('fav','编辑',id)+btn('usePlace','设为起点',id))+'</div>').join('')+(!rows.length?small('暂无资料'):''))
+ const type=['地点','路线','同行人'][sub],a=active().filter(l=>l.start<=now());
+ places=placeList();
+ const head=tabs('library',['地点','路线','同行人'],type)+gap+row(input('query','搜索'+type,'search',query)+btn('find',icon('search'),'','plain','搜索')+'<select style="width:83px" data-choice="sort">'+opts(['次数','名称','最近'],sort)+'</select>')+gap;
+ if(sub===1)return card(head+routeButtons(false));
+ const entries=(sub===2?db.people:places).map((p,i)=>{
+ const name=sub===2?p:p.name;
+ const records=a.filter(l=>sub===2?l.who.includes(name):['from','to'].some(k=>coord(p.pos)&&coord(l[k+'Pos'])?near(p.pos,l[k+'Pos']):name===l[k]));
+ return {p,i,name,records}
+ }).filter(x=>x.name.includes(query));
+ entries.sort((x,y)=>sort==='名称'?x.name.localeCompare(y.name,'zh'):sort==='最近'?(y.records.at(-1)?.start||'').localeCompare(x.records.at(-1)?.start||''):y.records.length-x.records.length);
+ const list=entries.map(({p,i,name,records})=>'<div class="line row"><div class="grow cut"><b>'+E(name)+'</b>'+small(records.length+' 次　'+(records.at(-1)?.start.slice(0,10)||''))+'</div>'+(sub===2?(i>1?btn('removePerson','移除',name):''):row(btn('recent','收藏',i,'plain')+btn('quickRecent','使用',i,'tab')))+'</div>').join('');
+ if(sub===2)return card(head+btn('personAdd','＋ 添加同行人','','plain')+list);
+ return card(head+row(btn('setPlace',icon('home')+'家','home')+btn('setPlace','公司','work')+btn('setPlace','＋ 常去地'),'eq')+
+ db.favorites.map((p,i)=>!((p.alias||'')+p.name).includes(query)?'':'<div class="line row"><div class="grow cut"><b>'+E(p.alias||p.name)+'</b>'+small(E(p.name))+'</div>'+row(btn('setPlace','编辑',i)+btn('quick','使用',i))+'</div>').join(''))+card('<h3>地点历史</h3>'+(list||small('暂无地点')))
 }
 let since='',until='';
 function manage(){
- list=db.legs.filter(l=>!!l.deleted===(sub===1)&&(!since||l.start>=since)&&(!until||l.start.slice(0,10)<=until)&&[l.from,l.to,l.mode,l.num,...l.who].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.start.localeCompare(a.start));
- let body=sub<2?row(input('since','开始日期','date',since)+input('until','结束日期','date',until),'eq')+gap+row(input('query','起终点、人员、方式、班次','search',query)+btn('find',icon('search'),'','plain','查询')+btn('wipe',icon('reset'),'','plain','清除'))+gap+pair(btn('all','全选 / 取消'),btn('batch',sub?'恢复所选':'移入回收站'))+list.map(l=>'<div class="row line"><input type="checkbox" aria-label="选择记录" data-check="'+l.id+'" '+(selected.has(l.id)?'checked':'')+'><div class="grow cut"><b>'+E(label(l))+'</b>'+small(l.start.replace('T',' ')+' '+l.mode+' '+E(l.num))+'</div>'+btn(sub?'restore':'detail',sub?'恢复':'查看',l.id)+'</div>').join('')+(!list.length?small('暂无记录'):''):sub===2?row(btn('snapshot','新建快照')+btn('export','导出')+btn('import','导入'),'eq')+(demo?[]:read(backupKey,[])).map((b,i)=>'<div class="line">'+pair(small(E(b.at)+' · '+b.data.legs.length+' 段'),row(btn('restoreDB','恢复',i)+btn('drop','删除',i)))+'</div>').join(''):db.log.map(s=>'<div class="cut line">'+E(s)+'</div>').join('')||'暂无日志';
+ list=db.legs.filter(l=>!!l.deleted===(sub===1)&&(!since||l.start>=since)&&(!until||l.start.slice(0,10)<=until)&&[l.from,l.to,l.mode,l.num,l.plate,...l.who].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.start.localeCompare(a.start));
+ let body=sub<2?row(input('since','开始日期','date',since)+input('until','结束日期','date',until),'eq')+gap+row(input('query','起终点、人员、方式、班次','search',query)+btn('find',icon('search'),'','plain','查询')+btn('wipe',icon('reset'),'','plain','清除'))+gap+pair(btn('all','全选 / 取消'),btn('batch',sub?'恢复所选':'移入回收站'))+list.map(l=>'<div class="row line"><input type="checkbox" aria-label="选择记录" data-check="'+l.id+'" '+(selected.has(l.id)?'checked':'')+'><div class="grow cut"><b>'+E(label(l))+'</b>'+small(l.start.replace('T',' ')+' '+l.mode+' '+E(l.num)+' '+E(l.plate||''))+'</div>'+btn(sub?'restore':'detail',sub?'恢复':'查看',l.id)+'</div>').join('')+(!list.length?small('暂无记录'):''):sub===2?row(btn('snapshot','新建快照')+btn('export','导出')+btn('import','导入'),'eq')+(demo?[]:read(backupKey,[])).map((b,i)=>'<div class="line">'+pair(small(E(b.at)+' · '+b.data.legs.length+' 段'),row(btn('restoreDB','恢复',i)+btn('drop','删除',i)))+'</div>').join(''):db.log.map(s=>'<div class="cut line">'+E(s)+'</div>').join('')||'暂无日志';
  return card(tabs('manage',['记录','回收站','备份','日志'],['记录','回收站','备份','日志'][sub])+gap+body)+small('HHX · 出行 '+APP_VERSION)
 }
 function render(){
  q('header').innerHTML=btn('demo',demo?'演示 · 退出':'本机保存 · 体验演示','','plain')+btn('actor','<span class="dot">'+actor[0].toUpperCase()+'</span>'+actor,'','plain');
  q('nav').innerHTML=[...document.querySelectorAll('.tab-buttons button')].slice(0,6).map((b,i)=>btn('page',i?b.innerHTML:icon('ticket'),i,i===page?'on':'',['记录','日历','地图','统计','数据','管理'][i])).join('');
- clearMap();main.innerHTML=[form,calendar,atlas,report,library,manage][page]();if(q('#mapInfo'))showMap(page===1?todayRows():mapRows())
+ geoID++;estimateID++;clearMap();main.innerHTML=[form,calendar,atlas,report,library,manage][page]();if(page===0)estimate();if(q('#mapInfo'))showMap(page===1?todayRows():mapRows())
 }
 function go(i){sub=0;query='';selected.clear();page=i;if(!demo&&!fullDemo)write(key+'page',i);if(page===2&&!active().some(l=>l.trip===trip))trip=active().at(-1)?.trip||'';render();main.scrollTop=0}
 function pop(title,body){dlg.innerHTML=pair('<h3 class="cut">'+E(title)+'</h3>',btn('close',icon('x'),'','plain','关闭'))+gap+body;if(!dlg.open)dlg.showModal()}
 function detail(l){
  let g=active().filter(x=>x.trip===l.trip),sp=spec(l.mode);
- pop(l.mode+' · '+l.num,card('<b>'+E(label(l))+'</b>'+gap+small(E([l.start.replace('T',' '),l.end.replace('T',' '),l.extra,l.seat,l.who.join('、'),l.payer&&l.payer+' 付款',...l.fees.map((x,i)=>x?sp[i+2]+' '+money(+x)+(i===0&&l.qty?' × '+l.qty:''):''),l.discount&&'优惠 '+money(+l.discount),l.refund&&'已退款 '+money(+l.refund),l.note].filter(Boolean).join(' · ')))+gap+pair(minutes(duration(l))+' · '+(l.km||'—')+' km','<b>'+money(total(l))+'</b>')+l.pics.map(p=>'<img src="'+E(p)+'">').join(''))+row(btn('edit','编辑',l.id)+btn('ticket','本段票据',l.id)+btn('join','接下一段',l.id),'eq')+gap+card(pair('<b>整趟行程</b>',btn('whole','整趟地图',l.id,'plain'))+stats(g)+lines(g)+gap+btn('wholeTicket','整趟行程单',l.id,'wide'))+choose('move',[],null,'移动本段到…').replace('data-choice="move"','data-choice="move" data-id="'+l.id+'"').replace('</select>','<option value="new">拆为独立行程</option>'+unique(active().map(x=>x.trip)).filter(t=>t!==l.trip).map(t=>{let x=active().find(v=>v.trip===t);return '<option value="'+t+'">'+E(x.start.slice(0,10)+' '+label(x))+'</option>'}).join('')+'</select>'))
+ pop(l.mode+' · '+l.num,card('<b>'+E(label(l))+'</b>'+gap+small(E([l.start.replace('T',' '),l.end.replace('T',' '),l.plate,l.mode==='顺风车'?l.role:'',l.extra,l.seat,l.who.join('、'),l.payer&&l.payer+' 付款',...l.fees.map((x,i)=>x?sp[i+2]+' '+money(+x)+(i===0&&l.qty?' × '+l.qty:''):''),l.discount&&'优惠 '+money(+l.discount),l.refund&&'已退款 '+money(+l.refund),l.note].filter(Boolean).join(' · ')))+gap+pair(minutes(duration(l))+' · '+((l.kmSource==='estimate'?'≈ ':'')+(l.km||'—'))+' km','<b>'+money(total(l))+'</b>')+l.pics.map(p=>'<img src="'+E(p)+'">').join(''))+row(btn('edit','编辑',l.id)+btn('ticket','本段票据',l.id)+btn('join','接下一段',l.id),'eq')+gap+row(btn('routeHistory','历次耗时',l.id)+btn('starLeg',favorite(l)?'取消收藏':'收藏路线',l.id),'eq')+gap+card(pair('<b>整趟行程</b>',btn('whole','整趟地图',l.id,'plain'))+stats(g)+lines(g)+gap+btn('wholeTicket','整趟行程单',l.id,'wide'))+choose('move',[],null,'移动本段到…').replace('data-choice="move"','data-choice="move" data-id="'+l.id+'"').replace('</select>','<option value="new">拆为独立行程</option>'+unique(active().map(x=>x.trip)).filter(t=>t!==l.trip).map(t=>{let x=active().find(v=>v.trip===t);return '<option value="'+t+'">'+E(x.start.slice(0,10)+' '+label(x))+'</option>'}).join('')+'</select>'))
 }
 
 const coord=p=>p&&Array.isArray(p.xy)&&p.xy.length===2&&p.xy.every(Number.isFinite)&&Math.abs(p.xy[0])<=180&&Math.abs(p.xy[1])<=90&&p.xy.some(Boolean);
@@ -8496,7 +8633,7 @@ async function showMap(a){
  }
  let n=0;
  for(const p of points.values()){
- const node=document.createElement('div');node.style.cssText='background:'+(p.legs.some(l=>l.id===focus)?'#147b73':'#e87532')+';color:white;border:2px solid white;border-radius:18px;padding:2px 6px;font:bold 12px/17px sans-serif;box-shadow:0 2px 5px #0003;white-space:nowrap';
+ const node=document.createElement('div');node.style.cssText='background:'+(p.legs.some(l=>l.id===focus)?'#147b73':'#167f92')+';color:white;border:2px solid white;border-radius:18px;padding:2px 6px;font:bold 12px/17px sans-serif;box-shadow:0 2px 5px #0003;white-space:nowrap';
  node.textContent=foot?(p.city||'')+' '+unique(p.legs).length:++n;
  const pin=new AMap.Marker({position:p.xy,offset:new AMap.Pixel(-11,-12),content:node,zIndex:150});pin.on('click',()=>pop('关联路段',lines(unique(p.legs))));map.add(pin)
  }
@@ -8509,7 +8646,7 @@ async function showMap(a){
  let planned=0,estimated=0;
  const info=()=>{msg.textContent=foot?'按城市汇总关联段数，未知城市按站点展示':('实线为规划 · 虚线为示意　'+planned+' 段规划'+(estimated?' ≈ '+(estimated/1000).toFixed(1)+' km':'')+'　'+(a.length-segments.length)+' 段缺位置')};
  info();
- const draw=(l,path,solid)=>{const line=new AMap.Polyline({path,strokeColor:l.id===focus?'#e87532':solid?'#197e74':'#4584bd',strokeWeight:l.id===focus?6:4,strokeStyle:solid?'solid':'dashed',strokeOpacity:focus&&focus!==l.id?0.6:1,isOutline:true,outlineColor:'#fff',borderWeight:1});line.on('click',()=>detail(l));map.add(line);return line};
+ const draw=(l,path,solid)=>{const line=new AMap.Polyline({path,strokeColor:l.id===focus?'#167f92':solid?'#197e74':'#4584bd',strokeWeight:l.id===focus?6:4,strokeStyle:solid?'solid':'dashed',strokeOpacity:focus&&focus!==l.id?0.6:1,isOutline:true,outlineColor:'#fff',borderWeight:1});line.on('click',()=>detail(l));map.add(line);return line};
  const initial=segments.map(l=>draw(l,[l.fromPos.xy,l.toPos.xy],false));
  for(const [i,l] of segments.entries()){
  if(seq!==id)return;
@@ -8548,25 +8685,25 @@ async function picker(k){
  pickMap=new AMap.Map(el,{resizeEnable:true,zoom:13,center:d[k+'Pos']?.xy||[117.27,31.83]});
  pickMap.on('click',e=>{const name=q('#keyword').value.trim()||'手动选点';accept({name,pos:{xy:[e.lnglat.getLng(),e.lnglat.getLat()],city:q('#city').value.trim()}})})
 }
-function accept(p){d[picking]=p.name;d[picking+'Pos']=p.pos||null;stash();dlg.close();render()}
-dlg.addEventListener('close',()=>{lookup++;clearTimeout(searchTimer);pickMap?.destroy();pickMap=null;host.querySelector('[slot="pick"]')?.remove()});
+function accept(p){if(picking==='favorite')return pickFavorite(p);invalidate();d[picking]=p.name;d[picking+'Pos']=p.pos||null;stash();dlg.close();render()}
+dlg.addEventListener('close',()=>{geoID++;lookup++;clearTimeout(searchTimer);pickMap?.destroy();pickMap=null;host.querySelector('[slot="pick"]')?.remove()});
 let ticketRows=[],ticketTitle='',privacy=false,hideMoney=false,sheet=0;
 function issue(a,title){if(!a.length)return say('暂无出行记录');ticketRows=a;ticketTitle=title;sheet=0;privacy=hideMoney=false;printTicket()}
 function annual(){
  const yr=date.slice(0,4),a=active().filter(l=>match(l)&&l.start<=now()&&l.start.startsWith(yr));
  if(!a.length)return say('所选年份暂无记录');
- const cities=unique(a.flatMap(l=>[l.fromPos?.city,l.toPos?.city]).filter(Boolean)),s=summary(a),best=a.filter(l=>+l.km>0).sort((x,y)=>+y.km-+x.km)[0],rank=groups(a,l=>l.mode);
+ const cities=unique(a.flatMap(l=>[l.fromPos?.city,l.toPos?.city]).filter(Boolean)),s=summary(a),best=a.filter(l=>l.kmSource!=='estimate'&&+l.km>0).sort((x,y)=>+y.km-+x.km)[0],rank=groups(a,l=>l.mode);
  const c=document.createElement('canvas');c.width=760;c.height=1120;
  const ctx=c.getContext('2d'),txt=(v,x,y,size,color='#fff',align='left',max=626)=>{ctx.fillStyle=color;ctx.font='600 '+size+'px sans-serif';ctx.textAlign=align;ctx.fillText(String(v),x,y,max)};
  ctx.fillStyle='#174c49';ctx.fillRect(0,0,760,1120);
  for(let j=0;j<7;j++){ctx.strokeStyle='#ffffff18';ctx.beginPath();ctx.arc(700,90,100+j*33,0,Math.PI*2);ctx.stroke()}
  txt('HHX     /     TRAVEL JOURNAL',55,79,22,'#b4e0d6');txt(yr+'   出行纪念票',55,190,62);
- txt(s.km==='—'?'里程待补':s.km+' km',55,323,68,'#ffbc87');
+ txt(s.km==='—'?'里程待补':s.km+' km',55,323,68,'#9de1eb');
  txt(s.trips+' 趟    /    '+s.count+' 段    /    '+cities.length+' 座城市    /    '+minutes(s.time),55,390,27);
  ctx.fillStyle='#fff9ef';ctx.fillRect(34,455,692,578);
  const ink='#204a46';txt('年度足迹',67,518,31,ink);txt(cities.slice(0,6).join('   ·   ')||'暂无城市信息',67,572,24,ink);
  txt('最远一段',67,661,24,'#926043');txt(best?label(best)+'   '+best.km+' km':'里程待补',67,715,30,ink);
- rank.slice(0,3).forEach(([k,v],i)=>{txt(k,67,797+i*70,24,ink);ctx.fillStyle='#e4e8db';ctx.fillRect(180,782+i*70,385,11);ctx.fillStyle='#e68851';ctx.fillRect(180,782+i*70,385*v.length/rank[0][1].length,11);txt(v.length+' 段',688,797+i*70,24,ink,'right')});
+ rank.slice(0,3).forEach(([k,v],i)=>{txt(k,67,797+i*70,24,ink);ctx.fillStyle='#e4e8db';ctx.fillRect(180,782+i*70,385,11);ctx.fillStyle='#369ba4';ctx.fillRect(180,782+i*70,385*v.length/rank[0][1].length,11);txt(v.length+' 段',688,797+i*70,24,ink,'right')});
  txt('HHX  ·  '+APP_VERSION+'     /     '+(demo?'演示数据':'出行纪念'),55,1087,19,'#b4e0d6');
  ticketTitle=yr+' 年度纪念票';sheet=0;pop(ticketTitle,'<img id="ticketImage" src="'+c.toDataURL()+'">'+gap+btn('download','保存图片','','wide primary'))
 }
@@ -8575,23 +8712,23 @@ function printTicket(){
  const ctx=c.getContext('2d');
  function rect(x,y,w,h,color,r=0){ctx.beginPath();if(r&&ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fillStyle=color;ctx.fill()}
  function text(v,x,y,size,color='#223735',weight=500,align='left',max=680){ctx.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(String(v),x,y,max)}
- rect(0,0,760,c.height,'#f6f3ed');text('HHX   /   '+ticketTitle,32,55,30,'#233d37',750);text('出行纪念 · 非乘车凭证',726,54,19,'#836f5b',500,'right');
+ rect(0,0,760,c.height,'#eaf1f5');text('HHX   /   '+ticketTitle,32,55,30,'#233d37',750);text('出行纪念 · 非乘车凭证',726,54,19,'#836f5b',500,'right');
  text(s.trips+' 趟   ·   '+s.count+' 段   ·   '+s.n+' 人   ·   '+minutes(s.time)+'   ·   '+s.km+' km',34,106,22);
- if(!hideMoney)text((ticketRows.some(l=>total(l)==null)?'已知 ':'')+money(s.amount),726,108,32,'#be5424',750,'right',233);
+ if(!hideMoney)text((ticketRows.some(l=>total(l)==null)?'已知 ':'')+money(s.amount),726,108,32,'#116582',750,'right',233);
  a.forEach((l,i)=>{
- let y=140+i*354,kind=symbol(l.mode),[color,en]=kind==='plane'?['#344779','BOARDING PASS']:kind==='rail'?['#246e95','RAIL TICKET']:l.mode==='顺风车'?['#167566','SHARED RIDE']:['#b95628',l.mode==='自驾'?'ROAD TRIP':'TRAVEL PASS'];
+ let y=140+i*354,kind=symbol(l.mode),[color,en]=kind==='plane'?['#344779','BOARDING PASS']:kind==='rail'?['#246e95','RAIL TICKET']:l.mode==='顺风车'?['#167566','SHARED RIDE']:['#116582',l.mode==='自驾'?'ROAD TRIP':'TRAVEL PASS'];
  rect(22,y,716,330,'white',20);rect(22,y,716,67,color,20);rect(22,y+42,716,25,color);
  ctx.save();ctx.translate(44,y+13);ctx.scale(1.6,1.6);ctx.lineWidth=1.6;ctx.strokeStyle='white';ctx.stroke(new Path2D(paths[kind]));ctx.restore();
  text(l.mode+'   '+en,98,y+43,23,'white',700);text(l.start.slice(0,10).replaceAll('-',' / '),715,y+43,21,'white',600,'right');
  const station=k=>privacy?l[k+'Pos']?.city||(k==='from'?'出发地':'目的地'):l[k];
  text(station('from'),48,y+129,34,color,750,'left',245);text(station('to'),711,y+129,34,color,750,'right',245);
- text(privacy?'':l.num,380,y+109,22,color,700,'center',154);rect(334,y+133,89,2,color);ctx.beginPath();ctx.moveTo(410,y+124);ctx.lineTo(427,y+134);ctx.lineTo(410,y+134);ctx.fillStyle=color;ctx.fill();
+ text(privacy?'':(l.plate||l.num),380,y+109,22,color,700,'center',154);rect(334,y+133,89,2,color);ctx.beginPath();ctx.moveTo(410,y+124);ctx.lineTo(427,y+134);ctx.lineTo(410,y+134);ctx.fillStyle=color;ctx.fill();
  text(l.start.slice(11),48,y+177,29);text(l.end?(l.end.slice(0,10)!==l.start.slice(0,10)?l.end.slice(5,10)+'  ':'')+l.end.slice(11):'—',711,y+177,29,'#223735',500,'right',230);
  text(minutes(duration(l)),380,y+183,19,'#698080',500,'center');
  for(let j=45;j<715;j+=15)rect(j,y+208,8,2,'#d5dedb');
- for(let x of [22,738]){ctx.beginPath();ctx.arc(x,y+209,13,0,Math.PI*2);ctx.fillStyle='#f6f3ed';ctx.fill()}
+ for(let x of [22,738]){ctx.beginPath();ctx.arc(x,y+209,13,0,Math.PI*2);ctx.fillStyle='#eaf1f5';ctx.fill()}
  text(privacy?l.who.length+' 人':l.who.join(' · '),48,y+256,24,color,650,'left',430);
- text(privacy?'出行纪念':([l.extra,l.seat,l.km&&l.km+' km',!hideMoney&&+l.refund&&'已退 '+money(+l.refund)].filter(Boolean).join(' · ')||'HHX   /   '+en),48,y+302,20,'#61746d',500,'left',453);
+ text(privacy?'出行纪念':([l.plate,l.mode==='顺风车'?l.role:'',l.extra,l.seat,l.km&&(l.kmSource==='estimate'?'≈ ':'')+l.km+' km',!hideMoney&&+l.refund&&'已退 '+money(+l.refund)].filter(Boolean).join(' · ')||'HHX   /   '+en),48,y+302,20,'#61746d',500,'left',453);
  if(!hideMoney)text(money(total(l)),710,y+268,32,color,700,'right',195);
  text('HHX     '+pad(sheet*6+i+1)+'   /   '+pad(s.count),710,y+302,17,color,600,'right')
  });
@@ -8603,12 +8740,12 @@ function snap(){
  const a=[{at:now().replace('T',' '),data:db},...read(backupKey,[])].slice(0,8);if(!write(backupKey,a)){say('快照失败，请先导出并整理存储空间');return false}return true
 }
 function restore(data){
- if(!data||!Array.isArray(data.legs)||!Array.isArray(data.people)||!data.people.every(x=>typeof x==='string')||data.people.slice(0,2).join()!=='han,xiao'||!Array.isArray(data.favorites)||!data.favorites.every(p=>p&&typeof p.name==='string'&&(!p.pos||coord(p.pos)))||!data.legs.every(l=>l&&['id','trip'].every(k=>typeof l[k]==='string'&&/^[a-z0-9]+$/.test(l[k]))&&['from','to','start','end','km','cost','note','num','extra','seat','payer'].every(k=>typeof l[k]==='string')&&Number.isFinite(Date.parse(l.start))&&modes.includes(l.mode)&&Array.isArray(l.who)&&l.who.every(p=>typeof p==='string')&&Array.isArray(l.fees)&&Array.isArray(l.pics)&&l.pics.every(x=>/^data:image\/jpeg;base64,/.test(x))&&(!l.fromPos||coord(l.fromPos))&&(!l.toPos||coord(l.toPos)))||unique(data.legs.map(x=>x.id)).length!==data.legs.length)return say('备份格式不正确');
+ if(!data||data.routes!=null&&(!Array.isArray(data.routes)||!data.routes.every(x=>x&&typeof x.from==='string'&&typeof x.to==='string'&&modes.includes(x.mode)&&(!x.fromPos||coord(x.fromPos))&&(!x.toPos||coord(x.toPos))))||!Array.isArray(data.legs)||!Array.isArray(data.people)||!data.people.every(x=>typeof x==='string')||data.people.slice(0,2).join()!=='han,xiao'||!Array.isArray(data.favorites)||!data.favorites.every(p=>p&&typeof p.name==='string'&&(!p.pos||coord(p.pos)))||!data.legs.every(l=>l&&['id','trip'].every(k=>typeof l[k]==='string'&&/^[a-z0-9]+$/.test(l[k]))&&['from','to','start','end','km','cost','note','num','extra','seat','payer'].every(k=>typeof l[k]==='string')&&Number.isFinite(Date.parse(l.start))&&modes.includes(l.mode)&&Array.isArray(l.who)&&l.who.every(p=>typeof p==='string')&&Array.isArray(l.fees)&&Array.isArray(l.pics)&&l.pics.every(x=>/^data:image\/jpeg;base64,/.test(x))&&(!l.fromPos||coord(l.fromPos))&&(!l.toPos||coord(l.toPos)))||unique(data.legs.map(x=>x.id)).length!==data.legs.length)return say('备份格式不正确');
  if(confirm('将替换本机出行数据及草稿，共 '+data.legs.length+' 段。恢复前自动快照。')&&snap()&&commit(data,'恢复备份')){d=fresh();stash();selected.clear();person=kind='';render()}
 }
 function newDraft(obj){
  if((d.id||d.from||d.to||d.pics.length||d.cost||d.note||d.num||d.km||d.fees.some(Boolean))&&!confirm('替换当前出行草稿？'))return;
- d={...fresh(),...obj};stash();dlg.close();go(0)
+ modeDraft={};d={...fresh(),...obj};stash();dlg.close();go(0)
 }
 function move(ids,trash){
  if(!ids.length)return say('请选择记录');
@@ -8625,7 +8762,7 @@ async function shareTicket(){
  }catch(e){if(e.name!=='AbortError')download(url,ticketTitle+'_'+(sheet+1)+'.png')}
 }
 function download(url,name){let a=document.createElement('a');a.href=url;a.download='HHX_出行_'+name;document.body.append(a);a.click();a.remove()}
-function switchDemo(){
+function switchDemo(){modeDraft={};pendingPlace=null;
  if(!demo){
  const pt=(x,y,city='合肥市')=>({xy:[x,y],city});
  const ps=[pt(117.228,31.813),pt(117.289,31.8),pt(118.796,31.968,'南京市'),pt(118.784,32.042,'南京市'),pt(117.298,31.864),pt(116.976,31.987),pt(113.298,23.392,'广州市')];
@@ -8641,7 +8778,10 @@ root.addEventListener('input',e=>{
  if(k==='query'){query=el.value;return}
  if(!k||page!==0)return;
  if(/^f\d$/.test(k))d.fees[+k[1]]=el.value;else d[k]=el.value;
- if(k==='from'||k==='to'){d[k+'Pos']=null;el.parentNode.querySelector('span')?.remove()}
+ if(k==='plate'){el.value=el.value.toUpperCase().replace(/[\s·.-]/g,'');d.plate=el.value}
+ if(k==='km'){d.kmSource='manual';q('#kmTitle').textContent='实际里程 km'}
+ if(k==='start'||k==='end'){geoID++;if(q('.inputTime'))q('.inputTime').textContent=minutes(duration(d))}
+ if(k==='from'||k==='to'){q('[data-a=favorite]').innerHTML=icon('star')+'收藏路线';geoID++;invalidate();d[k+'Pos']=null;const b=el.parentNode.querySelector('button');b.classList.remove('linked');b.innerHTML=icon('search');q('#estimate').textContent=kmBox();q('[data-k=km]').value=d.km;q('#kmTitle').textContent='实际里程 km'}
  q('#bill').innerHTML=bill();stash()
 });
 root.addEventListener('change',async e=>{
@@ -8671,11 +8811,43 @@ root.addEventListener('click',e=>{
  case 'page':return go(+v);
  case 'actor':{const prev=actor;actor=actor==='han'?'xiao':'han';if(!d.id&&!d.from&&!d.to&&!d.num&&!d.cost&&d.who.length===1&&d.who[0]===prev){d.who=[actor];stash()}}if(!demo)write(key+'actor',actor);break;
  case 'demo':return fullDemo?demoWindow('travel'):switchDemo();
- case 'more':return pop('交通方式','<div class="grid">'+modes.map(m=>btn('mode',icon(symbol(m))+m,m)).join('')+'</div>');
- case 'mode':if(d.mode!==v){if((d.num||d.extra||d.seat||d.fees.some(Boolean))&&!confirm('切换方式将清空班次、专属信息与费用明细，继续？'))return;Object.assign(d,{mode:v,num:'',extra:'',seat:'',fees:[],qty:'',discount:'',refund:''})}dlg.close();break;
+ case 'more':return pop('交通方式',[['道路',['自驾','顺风车','打车','客车']],['铁路与航空',['高铁','动车','火车','飞机']],['市内与其他',['地铁','公交','轮渡','步行','骑行','其他']]].map(([h,ms])=>card(small(h)+gap+'<div class="grid">'+ms.map(m=>btn('mode',icon(symbol(m))+m,m,m===d.mode?'on':'')).join('')+'</div>')).join(''));
+
+ case 'mode':if(d.mode!==v){
+ const fields=['num','seat','extra','plate','role','qty','fees','discount','refund','cost','km','kmSource'];
+ modeDraft[d.mode]=Object.fromEntries(fields.map(k=>[k,d[k]]));
+ const initial=fresh();Object.assign(d,Object.fromEntries(fields.map(k=>[k,initial[k]])),modeDraft[v]||{},{mode:v,estimate:null})
+ }dlg.close();break;
+ case 'stamp':return stamp(v);
+ case 'role':d.role=v;break;
+ case 'plate':d.plate=v;break;
+ case 'adopt':if(d.estimate){d.km=String(d.estimate.km);d.kmSource='estimate'}break;
+ case 'retry':q('#estimate').textContent='正在规划路线…';return estimate();
+ case 'routes':return pop('收藏与最近路线',routeButtons(true));
+ case 'starRoute':if(toggleRoute(routeList[v].l)){if(dlg.open)pop('收藏与最近路线',routeButtons(true));else render()}return;
+ case 'applyRoute':{const x=routeList[v].l;return newDraft({from:x.from,to:x.to,fromPos:x.fromPos,toPos:x.toPos,mode:x.mode})}
+ case 'starLeg':if(toggleRoute(l))detail(l);return;case 'routeHistory':return historyOf(l);case 'history':return historyOf(v===''?d:routeList[v].l);
+ case 'favorite':toggleRoute(d);break;
+ case 'setPlace':if(v!==''&&Number.isInteger(+v))return setPlace(db.favorites[v].tag||'',+v);return setPlace(v);
+ case 'recent':setPlace();pickFavorite(places[v]);return;
+ case 'quickRecent':case 'quick':{const p=a==='quickRecent'?places[v]:['home','work'].includes(v)?db.favorites.find(x=>x.tag===v):db.favorites[v];if(!p)return setPlace(v);
+ pendingPlace=p;return pop(p.alias||p.name,card('<div class="cut">'+E(p.name)+'</div>')+row(btn('fill','设为出发地','from')+btn('fill','设为目的地','to','',''),'eq'))}
+ case 'fill':invalidate();d[v]=pendingPlace.name;d[v+'Pos']=pendingPlace.pos||null;stash();dlg.close();go(0);return;
+ case 'capture':pendingPlace.alias=q('#alias').value;return pickFavorite(shortPoint(d,v));
+ case 'here':pendingPlace.alias=q('#alias').value;return stamp('favorite');
+ case 'address':pendingPlace.alias=q('#alias').value;return picker('favorite');
+ case 'placeSave':case 'forget':{
+ const p=pendingPlace,items=db.favorites.filter((x,i)=>i!==p.index);
+ if(a==='placeSave'){
+ if(!p.name)return say('请先选择地点');
+ const alias=q('#alias').value.trim()||({home:'家',work:'公司'}[p.tag]||p.name);
+ items.unshift({name:p.name,pos:p.pos,alias,tag:p.tag})
+ }else if(!confirm('移除此常用地点？历史出行不受影响。'))return;
+ if(commit({...db,favorites:items},'更新常用地点'))dlg.close();break}
+
  case 'now':d.start=now();break;
  case 'tomorrow':if(!d.start)return;{const t=new Date(d.start);t.setDate(t.getDate()+1);d.end=day(t)+'T'+(d.end||d.start).slice(11)}break;
- case 'swap':[d.from,d.to,d.fromPos,d.toPos]=[d.to,d.from,d.toPos,d.fromPos];break;
+ case 'swap':invalidate();[d.from,d.to,d.fromPos,d.toPos]=[d.to,d.from,d.toPos,d.fromPos];break;
  case 'pick':return picker(v);
  case 'manual':if(q('#keyword').value.trim())accept({name:q('#keyword').value.trim()});return;
  case 'accept':return accept(candidates[+v]);
@@ -8686,7 +8858,7 @@ root.addEventListener('click',e=>{
  case 'upload':return d.pics.length===5?say('已选 5 张'):q('#photos').click();
  case 'delPic':d.pics.splice(+v,1);break;
  case 'new':return newDraft(page===1?{start:date+now().slice(10)}:{});
- case 'reset':if(confirm('清空当前草稿？已保存的记录不受影响。')){d=fresh();stash();render()}return;
+ case 'reset':if(confirm('清空当前草稿？已保存的记录不受影响。')){modeDraft={};d=fresh();stash();render()}return;
  case 'continue':case 'save':return save(a==='continue');
  case 'day':date=v;focus='';break;
  case 'today':date=day(new Date());focus='';break;
@@ -8732,9 +8904,10 @@ root.addEventListener('click',e=>{
  case 'restoreDB':return restore(read(backupKey,[])[v].data);
  case 'close':return dlg.close()
  }
- if(page===0)stash();render()
+ if(page===0||a==='fill')stash();render()
 });
-return visible=>{host.hidden=!visible;if(visible){if(fullDemo&&!demo){switchDemo();return}let y=main.scrollTop;render();main.scrollTop=y}else{clearMap();if(dlg.open)dlg.close()}}
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k==='query'){e.preventDefault();selected.clear();render()}});
+return visible=>{host.hidden=!visible;if(visible){if(fullDemo&&!demo){switchDemo();return}let y=main.scrollTop;render();main.scrollTop=y}else{geoID++;estimateID++;clearMap();if(dlg.open)dlg.close()}}
 })();
 </script>
 
@@ -9755,7 +9928,7 @@ function moduleView(key) {
   if ((memo || cooking || key==="travel") && changed) document.dispatchEvent(new Event("hhx:memo"));
   currentModule = key;
   if (memo) {
-    document.title = "家庭备忘录 · HHX v1.63";
+    document.title = "家庭备忘录 · HHX v1.64";
     if (!liveTimer) liveTimer = setInterval(refreshDate, 30000);
     render();
     return;
