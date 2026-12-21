@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff9f2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./hhx-192.png">
-<title>HHX v1.65</title>
+<title>HHX v1.66</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1394,7 +1394,7 @@ if(!fullDemo&&/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.65";
+const APP_VERSION="v1.66";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -8603,13 +8603,191 @@ function library(){
 let since='',until='';
 function manage(){
  list=db.legs.filter(l=>!!l.deleted===(sub===1)&&(!since||l.start>=since)&&(!until||l.start.slice(0,10)<=until)&&[l.from,l.to,l.mode,l.num,l.plate,...l.who].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.start.localeCompare(a.start));
- let body=sub<2?row(input('since','开始日期','date',since)+input('until','结束日期','date',until),'eq')+gap+row(input('query','起终点、人员、方式、班次','search',query)+btn('find',icon('search'),'','plain','查询')+btn('wipe',icon('reset'),'','plain','清除'))+gap+pair(btn('all','全选 / 取消'),btn('batch',sub?'恢复所选':'移入回收站'))+list.map(l=>'<div class="row line"><input type="checkbox" aria-label="选择记录" data-check="'+l.id+'" '+(selected.has(l.id)?'checked':'')+'><div class="grow cut"><b>'+E(label(l))+'</b>'+small(l.start.replace('T',' ')+' '+l.mode+' '+E(l.num)+' '+E(l.plate||''))+'</div>'+btn(sub?'restore':'detail',sub?'恢复':'查看',l.id)+'</div>').join('')+(!list.length?small('暂无记录'):''):sub===2?row(btn('snapshot','新建快照')+btn('export','导出')+btn('import','导入'),'eq')+(demo?[]:read(backupKey,[])).map((b,i)=>'<div class="line">'+pair(small(E(b.at)+' · '+b.data.legs.length+' 段'),row(btn('restoreDB','恢复',i)+btn('drop','删除',i)))+'</div>').join(''):db.log.map(s=>'<div class="cut line">'+E(s)+'</div>').join('')||'暂无日志';
+ let body=sub<2?row(input('since','开始日期','date',since)+input('until','结束日期','date',until),'eq')+gap+row(input('query','起终点、人员、方式、班次','search',query)+btn('find',icon('search'),'','plain','查询')+btn('wipe',icon('reset'),'','plain','清除'))+gap+pair(btn('all','全选 / 取消'),btn('batch',sub?'恢复所选':'移入回收站'))+list.map(l=>'<div class="row line"><input type="checkbox" aria-label="选择记录" data-check="'+l.id+'" '+(selected.has(l.id)?'checked':'')+'><div class="grow cut"><b>'+E(label(l))+'</b>'+small(l.start.replace('T',' ')+' '+l.mode+' '+E(l.num)+' '+E(l.plate||''))+'</div>'+btn(sub?'restore':'detail',sub?'恢复':'查看',l.id)+'</div>').join('')+(!list.length?small('暂无记录'):''):sub===2?row(btn('snapshot','新建快照')+btn('export','导出')+btn('import','导入'),'eq')+(demo?[]:read(backupKey,[])).map((b,i)=>'<div class="line">'+pair(small(E(b.at)+' · '+b.data.legs.length+' 段 · '+(b.data.journals||[]).length+' 趟旅行'),row(btn('restoreDB','恢复',i)+btn('drop','删除',i)))+'</div>').join(''):db.log.map(s=>'<div class="cut line">'+E(s)+'</div>').join('')||'暂无日志';
  return card(tabs('manage',['记录','回收站','备份','日志'],['记录','回收站','备份','日志'][sub])+gap+body)+small('HHX · 出行 '+APP_VERSION)
 }
+
+const jTypes=['景点','美食','交通','住宿','购物','其他'],jViews=['行程','开销','回顾'];
+let jMode=false,jId='',jView='行程',jDay='',jDraft=null,jSources=[];
+const journals=()=>db.journals||[],currentJ=()=>journals().find(x=>x.id===jId),jDone=x=>x.state==='已打卡';
+const jDays=j=>1+(Date.parse(j.end)-Date.parse(j.start))/86400000;
+const jSum=(a,k='paid')=>a.reduce((s,x)=>s+cents(x[k]),0)/100;
+const jDate=x=>x.at.slice(0,10),jOrder=a=>a.slice().sort((x,y)=>x.at.localeCompare(y.at));
+const jStamp=j=>E(j.start)+' — '+E(j.end)+' · '+jDays(j)+' 天';
+const jMoney=x=>x===''?'待补':money(Number(x));
+const jText=x=>[x.address,x.food?'吃了 · '+x.food:'',x.note,x.planned&&jDone(x)?'原计划 '+x.planned.replace('T',' ')+(x.price!==''?' · '+jMoney(x.price):''):''].filter(Boolean).map(v=>'<div class="jn">'+E(v)+'</div>').join('');
+const jPhoto=x=>x.photo?'<img class="jimg" alt="旅行照片" src="'+E(x.photo)+'">':'';
+const jStyle=document.createElement('style');
+jStyle.textContent='.jcover{background:linear-gradient(115deg,#104760,#087f87);color:white;border:0;padding:16px;overflow-wrap:anywhere}.jcover small{color:#caeeee}.jcover h2{margin:5px 0;font-size:20px;line-height:1.35}.jcover button{color:white;background:#ffffff16;border:1px solid #ffffff42}.jm{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}.jtrack{height:5px;margin:6px 0 10px;background:#deebef;border-radius:6px;overflow:hidden}.jtrack i{display:block;height:100%;background:#119b96;border-radius:6px}.jflow{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;padding:10px 0}.jflow>div{min-width:0;overflow-wrap:anywhere}.jflow>div+div{border-left:2px solid #cfe5ea;padding-left:10px}.jflow time{font-weight:700;font-size:13px;color:#126776}.jflow b{font-size:14px}.jn{color:#506e7e;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:3px 0}.jimg{width:100%;max-height:320px;object-fit:contain;border-radius:10px;margin-top:7px;background:#edf3f7}.jf{display:grid;gap:10px}.jf .pair:has(#jname){align-items:flex-end}.jf textarea{font:inherit;color:inherit;resize:vertical;min-height:60px;border:1px solid var(--line);padding:8px;border-radius:9px;width:100%}.jf label{display:grid;gap:4px;min-width:0}.jf input,.jf select{width:100%;max-width:100%}.jf input[type=date]{appearance:none}.jerr:empty{display:none}.jerr{color:#b34924}.jstrip{display:flex;gap:6px;overflow:auto;padding:2px 0 5px}.jstrip button{flex:none}.jlink{white-space:normal;text-align:left;padding:10px;width:100%;justify-content:space-between;margin-bottom:6px;overflow-wrap:anywhere}.jlink span{min-width:0}.jlink strong{flex:none}.jflow .pill{display:inline-flex;color:#126878;font-size:11px}.jflow .pair{flex-wrap:wrap}.jflow button{padding:0 7px}.jtitle{margin:0;font-size:14px}.jlist{display:grid;gap:5px}.jlist button{padding:14px}.jtotal{margin:10px 0 3px;font-size:23px;font-weight:700}';
+root.append(jStyle);
+function jHero(j){
+ const done=j.items.filter(jDone),cost=jSum(done);
+ return '<article class="jcover">'+pair(small(jStamp(j)),btn('j-edit',icon('edit'),'','plain','编辑旅行'))+'<h2>'+E(j.name)+'</h2>'+row(icon('pin')+'<span class="grow">'+E(j.dest)+'</span>'+icon('people')+'<span class="grow">'+E(j.who)+'</span>')+gap+
+ pair('<span>已打卡 '+done.length+' · 待行 '+j.items.filter(x=>x.state==='计划').length+'</span>','<span>实付　<span class="jm">'+money(cost)+'</span></span>')+'</article>'
+}
+function jEntry(x,review=false){
+ const done=jDone(x),plan=x.state==='计划',charge=done?jMoney(x.paid):plan&&x.price!==''?'预计 '+jMoney(x.price):'';
+ return '<div class="jflow"><div><time>'+E(x.at.slice(11))+'</time>'+small('<br>'+E(x.type))+'</div><div>'+
+ pair('<b>'+E(x.name)+'</b>','<strong>'+charge+'</strong>')+jText(x)+jPhoto(x)+
+ (review?'':pair('<span class="pill">'+(done?icon('ok'):'')+E(x.state)+(x.src?' · 快照':'')+'</span>',row((plan?btn('j-check','打卡',x.id,'on'):'')+btn('j-item',icon('edit'),x.id,'plain','编辑行程'))))+'</div></div>'
+}
+function jLedger(j){
+ const a=j.items.filter(jDone),spent=jSum(a),budget=Number(j.budget),left=budget-spent;
+ const bar=(n,m)=>'<div class="jtrack"><i style="width:'+(m>0?Math.min(100,Math.max(0,n/m*100)):0)+'%"></i></div>';
+ return card(pair('<b>实际开销</b>',small(j.budget===''?'未设预算':'预算 '+money(budget)))+'<div class="jtotal">'+money(spent)+'</div>'+
+ (j.budget!==''?bar(spent,budget)+pair('<b>'+(left<0?'超出 ':'剩余 ')+money(Math.abs(left))+'</b>',small('日均 '+money(spent/jDays(j)))):'')+gap+
+ pair('待行预计 '+money(jSum(j.items.filter(x=>x.state==='计划'),'price')),small(a.filter(x=>x.paid==='').length+' 笔待补')))+
+ (a.length?card(jTypes.map(t=>{
+ const b=a.filter(x=>x.type===t);if(!b.length)return '';
+ const n=jSum(b);return pair('<b>'+t+'</b>','<b>'+money(n)+'</b>')+bar(n,spent)+jOrder(b).map(x=>btn('j-item','<span>'+E(x.at.slice(5,10))+'　'+E(x.name)+'</span><strong>'+jMoney(x.paid)+'</strong>',x.id,'jlink')).join('')+gap
+ }).join('')):card('打卡后在这里查看实际开销'))
+}
+function journal(){
+ const j=currentJ();
+ if(!j)return card(pair('<h3>我的旅行</h3>',btn('j-edit',icon('add')+'新旅行','','primary')))+
+ (journals().length?'<div class="jlist">'+journals().slice().sort((a,b)=>b.start.localeCompare(a.start)).map(t=>btn('j-open','<span><b class="jm">'+E(t.name)+'</b><br>'+E(t.dest)+'<br>'+small(jStamp(t))+'</span><strong>'+money(jSum(t.items.filter(jDone)))+' ›</strong>',t.id,'jlink')).join('')+'</div>':card('<h3>下一站，去哪里？</h3>'+small('创建旅行，按天安排路线、餐馆和住宿。')));
+ const all=jOrder(j.items),a=all.filter(jDone),head=pair(btn('j-back','‹ 我的旅行','','plain'),btn('j-export',icon('save')+'导出游记','','plain'))+gap+jHero(j)+tabs('j-view',jViews,jView)+gap;
+ if(jView==='开销')return head+jLedger(j);
+ if(jView==='回顾')return head+(j.note?card('<h3>旅行手记</h3><div class="jn">'+E(j.note)+'</div>'):'')+
+ (a.some(x=>coord(x.pos))?card(pair('<h3>打卡足迹</h3>',btn('fit',icon('reset'),'','plain','重置视野'))+'<div class="stage"><slot name="amap"></slot></div><small id="mapInfo"></small>'):'')+
+ (unique(a.map(jDate)).map(k=>{const b=a.filter(x=>jDate(x)===k);return card(pair('<b>'+E(k)+'</b>',small(money(jSum(b))))+b.map(x=>jEntry(x,true)).join(''))}).join('')||card('还没有打卡记录'));
+ if(!jDay||jDay<j.start||jDay>j.end)jDay=j.start;
+ const b=all.filter(x=>jDate(x)===jDay),ds=Array.from({length:jDays(j)},(_,i)=>new Date(Date.parse(j.start)+i*86400000).toISOString().slice(0,10));
+ return head+'<div class="jstrip">'+ds.map((k,i)=>btn('j-day','D'+(i+1)+' · '+k.slice(5).replace('-','/'),k,k===jDay?'on':'')).join('')+'</div>'+gap+
+ card(pair('<b>'+E(jDay)+'</b>',small('实付 '+money(jSum(b.filter(jDone)))))+gap+row(btn('j-item',icon('add')+'计划')+btn('j-check',icon('pin')+'打卡','','primary')+btn('j-link',icon('more')+'导入'),'eq')+
+ (b.length?b.map(x=>jEntry(x)).join(''):gap+small('可导入当天的出行路段和美食记录')))
+}
+
+function jForm(x,item=false){
+ jDraft={...x};
+ const f=(k,h,t='text',extra='')=>'<label>'+h+'<input id="j'+k+'" type="'+t+'" maxlength="120" value="'+E(x[k])+'" '+(t==='number'?'step=".01" min="0" inputmode="decimal"':'')+extra+'></label>';
+ const sel=(k,h,a)=>'<label>'+h+'<select id="j'+k+'">'+opts(a,x[k])+'</select></label>',grid=(a,b)=>'<div class="grid">'+a+b+'</div>';
+ const fields=item?grid(sel('type','类别',jTypes),sel('state','状态',['计划','已打卡','跳过']))+
+ grid(f('date','日期','date',' min="'+currentJ().start+'" max="'+currentJ().end+'"'),f('time','时间','time'))+
+ '<div class="pair"><div class="grow">'+f('name','地点 / 项目')+'</div>'+btn('j-pick',icon(coord(x.pos)?'ok':'search'),'','tab','地图选点')+'</div>'+
+ f('address','详细地址 / 行程')+'<div id="jmeal" '+(x.type==='美食'?'':'hidden')+'>'+f('food','吃了什么')+'</div>'+
+ grid(f('price','预计（元）','number'),f('paid','实付（元）','number',' placeholder="打卡后计入"')) :
+ f('name','旅行名称','text',' placeholder="如 南京周末游"')+f('dest','目的地','text',' placeholder="可填写多个城市"')+
+ grid(f('start','出发','date'),f('end','结束','date'))+grid(f('who','同行人'),f('budget','预算（元）','number'));
+ pop(item?(x.id?'编辑行程':x.state==='计划'?'添加计划':'记录打卡'):x.id?'编辑旅行':'新旅行','<div class="jf">'+fields+
+ '<label>'+(item?'备注 / 感受':'旅行手记')+'<textarea id="jnote" maxlength="3000">'+E(x.note)+'</textarea></label>'+
+ (item?'<div id="jpreview">'+jPhoto(x)+'</div>'+row(btn('j-photo',icon('photo')+'照片')+btn('j-clear','移除照片','','plain')+'<input hidden type="file" id="jfile" accept="image/*">'):'')+
+ '<div class="jerr" role="alert"></div>'+row((x.id?btn('j-delete','删除',item?'item':'trip'):'')+btn('j-save',icon('ok')+'保存',item?'item':'trip','primary'),'eq')+'</div>');
+ if(item)q('#jfile').onchange=async e=>{
+ const file=e.target.files[0],draft=jDraft;if(!file)return;
+ busy=true;const img=new Image(),url=URL.createObjectURL(file);
+ try{img.src=url;await img.decode();const c=document.createElement('canvas'),r=Math.min(1,960/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ if(jDraft===draft&&q('#jpreview')){draft.photo=c.toDataURL('image/jpeg',.69);q('#jpreview').innerHTML=jPhoto(draft)}}
+ catch{jError('无法读取照片，请重新选择')}finally{busy=false;URL.revokeObjectURL(url);e.target.value=''}
+ }
+}
+function jRead(){
+ const x={...jDraft};for(const el of root.querySelectorAll('.jf input,.jf select,.jf textarea'))if(el.id!=='jfile')x[el.id.slice(1)]=el.value.trim();
+ if(x.name!==jDraft.name||x.address!==jDraft.address)x.pos=null;
+ return x
+}
+function jError(t){if(q('.jerr'))q('.jerr').textContent=t;else say(t)}
+function jWrite(j,id,action){
+ const a=journals().filter(t=>t.id!==id);if(j)a.unshift(j);
+ if(!commit({...db,journals:a},action))return jError(q('output').textContent);
+ if(dlg.open)dlg.close();jDraft=null;jSources=[];jId=j?.id||'';render()
+}
+const jValidDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const jAmount=v=>typeof v==='string'&&(v===''||/^\d{1,9}(\.\d{1,2})?$/.test(v));
+function jSave(item){
+ const x=jRead(),j=currentJ();
+ if(!x.name)return jError(item?'请填写地点或项目':'请填写旅行名称');
+ if(!x.id)x.id=uid();
+ if(!item){
+ if(!x.dest||!x.who)return jError('请填写目的地和同行人');
+ if(!jValidDate(x.start)||!jValidDate(x.end)||x.end<x.start||jDays(x)>366)return jError('请检查日期，单次旅行最多 366 天');
+ if(x.items.some(i=>jDate(i)<x.start||jDate(i)>x.end))return jError('日期范围需包含已有行程');
+ if(!jAmount(x.budget))return jError('预算请填写非负金额，最多两位小数');
+ if(!j){jDay=x.start;jView='行程'}
+ return jWrite(x,x.id,'保存旅行')
+ }
+ if(!jValidDate(x.date)||x.date<j.start||x.date>j.end||!x.time)return jError('请填写旅行期间的日期和时间');
+ if(![x.price,x.paid].every(jAmount))return jError('金额请填写非负数字，最多两位小数');
+ if(!jDone(x)&&x.paid!=='')return jError('实付需选「已打卡」，计划请填写预计金额');
+ if(x.state==='计划')delete x.planned;
+ else if(x.at&&!x.planned&&j.items.find(i=>i.id===x.id)?.state==='计划')x.planned=x.at;
+ x.at=x.date+'T'+x.time;delete x.date;delete x.time;if(x.type!=='美食')x.food='';
+ jDay=jDate(x);jWrite({...j,items:[...j.items.filter(i=>i.id!==x.id),x]},j.id,'保存旅行行程')
+}
+function jSource(l){
+ return {id:uid(),src:'leg:'+l.id,type:'交通',name:label(l),address:[l.mode,l.num,l.end?.slice(11)].filter(Boolean).join(' · '),at:l.start,state:'已打卡',price:'',paid:total(l)==null?'':String(cents(total(l))/100),pos:l.toPos||null,note:l.note||''}
+}
+async function jImport(j){
+ const k=jDay;
+ pop('导入 · '+k,'<div id="jwait">正在读取…</div>');
+ let meals=[],msg='';
+ if(!demo){
+ try{await startDining();if(!demoActive)meals=simulatedRecords.filter(r=>r.date===k&&r.mealPlace!=='home');else msg='请先退出美食演示再导入用餐。'}catch{msg='暂时无法读取用餐记录。'}
+ }
+ if(!q('#jwait')||!dlg.open||currentJ()!==j)return;
+ jSources=active().filter(l=>l.start.slice(0,10)===k).map(jSource).concat(meals.map(r=>{
+ const p=r.location;
+ return {id:uid(),src:'food:'+(r.id||[k,r.time,r.restaurant].join('|')),type:'美食',name:r.restaurant||'用餐',address:[r.mall,p?.address].filter(Boolean).join(' · '),food:(r.dishes||[]).map(x=>x.name).filter(Boolean).join('、'),at:k+'T'+(r.time||'12:00').slice(0,5),state:'已打卡',price:'',paid:r.total==null?'':String(cents(r.total)/100),pos:validPoint(p)&&pointSystem(p)==='GCJ-02'?{xy:[+p.longitude,+p.latitude]}:null,note:r.mealType||''}
+ })).filter(x=>!j.items.some(i=>i.src===x.src)&&jAmount(x.paid));
+ pop('导入 · '+k,small(msg)+(jSources.length?jSources.map((x,i)=>btn('j-take','<span>'+E(x.at.slice(11))+' · '+x.type+'<br><b>'+E(x.name)+'</b></span><strong>'+jMoney(x.paid)+'</strong>',i,'jlink')).join('')+small('复制为已打卡快照，后续独立编辑。'):'当天暂无可导入的路段或用餐记录')+'<div class="jerr"></div>')
+}
+function jExport(j){
+ const a=jOrder(j.items),done=a.filter(jDone);
+ const html='<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(j.name)+'</title><style>body{font:15px/1.65 system-ui;margin:auto;padding:24px;max-width:680px;color:#17394d}h2,time{color:#087e85}h2{border-bottom:1px solid #cee2e4}section{break-inside:avoid;margin-bottom:20px}b{font-size:17px}'+jStyle.textContent+'</style><h1>'+E(j.name)+'</h1>'+jStamp(j)+'<p>'+E(j.dest)+' · '+E(j.who)+'</p><strong>实付 '+money(jSum(done))+'　预算 '+jMoney(j.budget)+'</strong><p class="jn">'+E(j.note)+'</p>'+
+ unique(a.map(jDate)).map(k=>'<h2>'+E(k)+'</h2>'+a.filter(x=>jDate(x)===k).map(x=>'<section><time>'+E(x.at.slice(11))+' · '+x.type+' · '+x.state+'</time><br><b>'+E(x.name)+'</b>　'+(jDone(x)?'实付 '+jMoney(x.paid):'预计 '+jMoney(x.price))+jText(x)+jPhoto(x)+'</section>').join('')).join('')+'</html>';
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));download(url,j.start+'_游记.html');setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+
+function journalAction(a,v){
+ const j=currentJ(),x=j?.items.find(i=>i.id===v);
+ switch(a){
+ case 'j-mode':jMode=v==='旅行';break;
+ case 'j-open':jId=v;jView='行程';jDay='';break;
+ case 'j-back':jId='';break;
+ case 'j-view':jView=v;break;
+ case 'j-day':jDay=v;break;
+ case 'j-edit':return jForm(j||{start:day(new Date()),end:day(new Date()),who:actor,items:[]});
+ case 'j-item':case 'j-check':{
+ const check=a==='j-check',today=day(new Date());
+ const data=x||{name:'',type:'景点',state:'计划',price:'',paid:''};
+ return jForm({...data,state:check?'已打卡':data.state,date:x?jDate(x):jDay,time:check&&jDay===today?now().slice(11):x?.at.slice(11)||'09:00'},true)}
+ case 'j-return':return jAccept({name:jDraft.name,pos:jDraft.pos});
+ case 'j-pick':jDraft=jRead();return picker('journal');
+ case 'j-photo':return q('#jfile').click();
+ case 'j-clear':jDraft.photo='';q('#jpreview').innerHTML='';return;
+ case 'j-save':return jSave(v==='item');
+ case 'j-delete':if(confirm(v==='item'?'删除这条行程？':'删除整趟旅行及所有行程和照片？'))jWrite(v==='item'?{...j,items:j.items.filter(i=>i.id!==jDraft.id)}:null,j.id,'删除旅行记录');return;
+ case 'j-link':return jImport(j);
+ case 'j-take':{const i=jSources[v];if(i&&!j.items.some(y=>y.src===i.src))jWrite({...j,items:[...j.items,i]},j.id,'导入旅行快照');return}
+ case 'j-export':return jExport(j)
+ }
+ render();main.scrollTop=0
+}
+function jAccept(p){
+ lookup++;clearTimeout(searchTimer);pickMap?.destroy();pickMap=null;host.querySelector('[slot="pick"]')?.remove();
+ jForm({...jDraft,name:p.name,pos:p.pos||null,address:p.pos?.address||jDraft.address},true)
+}
+function validJournals(a){
+ const ids=items=>Array.isArray(items)&&items.every(i=>i&&typeof i.id==='string'&&/^[a-z0-9]+$/.test(i.id))&&unique(items.map(i=>i.id)).length===items.length;
+ return ids(a)&&a.every(j=>jValidDate(j.start)&&jValidDate(j.end)&&jDays(j)>0&&jDays(j)<=366&&jAmount(j.budget)&&['name','dest','who'].every(k=>typeof j[k]==='string')&&ids(j.items)&&j.items.every(x=>typeof x.at==='string'&&/T([01]\d|2[0-3]):[0-5]\d$/.test(x.at)&&x.at.length===16&&jValidDate(jDate(x))&&jDate(x)>=j.start&&jDate(x)<=j.end&&typeof x.name==='string'&&(!x.planned||typeof x.planned==='string')&&jTypes.includes(x.type)&&['已打卡','计划','跳过'].includes(x.state)&&jAmount(x.paid)&&jAmount(x.price)&&(!x.pos||coord(x.pos))&&(!x.photo||/^data:image\/jpeg;base64,/.test(x.photo))))
+}
+function jDemo(){
+ const k=day(new Date()),leg=jSource(db.legs[1]);
+ db.journals=[{id:uid(),name:'金陵两日',dest:'南京',who:'han、xiao',start:date,end:k,budget:'800',note:'沿老城南慢慢走，记下这次周末旅行。',items:[leg,
+ {id:uid(),name:'老门东',at:date+'T11:20',type:'景点',state:'已打卡',paid:'0',price:'',pos:{xy:[118.789,32.012]},note:'穿过小巷，在城墙下看梧桐。'},
+ {id:uid(),name:'秦淮小馆',address:'夫子庙',food:'鸭血粉丝汤、桂花糖芋苗',at:date+'T12:30',type:'美食',state:'已打卡',paid:'68',price:'80'},
+ {id:uid(),name:'南京博物院',at:k+'T10:00',type:'景点',state:'计划',paid:'',price:'0',note:'带好身份证，提前预约。'}]}]
+}
+
+
 function render(){
  q('header').innerHTML=btn('demo',demo?'演示 · 退出':'本机保存 · 体验演示','','plain')+btn('actor','<span class="dot">'+actor[0].toUpperCase()+'</span>'+actor,'','plain');
  q('nav').innerHTML=[...document.querySelectorAll('.tab-buttons button')].slice(0,6).map((b,i)=>btn('page',i?b.innerHTML:icon('ticket'),i,i===page?'on':'',['记录','日历','地图','统计','数据','管理'][i])).join('');
- geoID++;estimateID++;clearMap();main.innerHTML=[form,calendar,atlas,report,library,manage][page]();if(page===0)estimate();if(q('#mapInfo'))showMap(page===1?todayRows():mapRows())
+ geoID++;estimateID++;clearMap();const isJ=page===0&&jMode;
+ main.innerHTML=page===0?tabs('j-mode',['路段','旅行'],isJ?'旅行':'路段')+gap+(isJ?journal():form()):[null,calendar,atlas,report,library,manage][page]();
+ if(page===0&&!isJ)estimate();
+ const strip=q('.jstrip'),target=q('.jstrip .on');if(target)strip.scrollLeft=target.offsetLeft-strip.offsetLeft-strip.clientWidth/2+target.offsetWidth/2;
+ if(q('#mapInfo'))showMap(isJ?jOrder(currentJ().items.filter(jDone)).map(x=>({...x,fromPos:x.pos})):page===1?todayRows():mapRows())
 }
 function go(i){sub=0;query='';selected.clear();page=i;if(!demo&&!fullDemo)write(key+'page',i);if(page===2&&!active().some(l=>l.trip===trip))trip=active().at(-1)?.trip||'';render();main.scrollTop=0}
 function pop(title,body){dlg.innerHTML=pair('<h3 class="cut">'+E(title)+'</h3>',btn('close',icon('x'),'','plain','关闭'))+gap+body;if(!dlg.open)dlg.showModal()}
@@ -8641,16 +8819,16 @@ async function showMap(a){
  for(const p of points.values()){
  const node=document.createElement('div');node.style.cssText='background:'+(p.legs.some(l=>l.id===focus)?'#147b73':'#167f92')+';color:white;border:2px solid white;border-radius:18px;padding:2px 6px;font:bold 12px/17px sans-serif;box-shadow:0 2px 5px #0003;white-space:nowrap';
  node.textContent=foot?(p.city||'')+' '+unique(p.legs).length:++n;
- const pin=new AMap.Marker({position:p.xy,offset:new AMap.Pixel(-11,-12),content:node,zIndex:150});pin.on('click',()=>pop('关联路段',lines(unique(p.legs))));map.add(pin)
+ const pin=new AMap.Marker({position:p.xy,offset:new AMap.Pixel(-11,-12),content:node,zIndex:150});pin.on('click',()=>page===0?pop('打卡足迹',p.legs.map(x=>small(E(jDate(x)))+jEntry(x,true)).join('')):pop('关联路段',lines(unique(p.legs))));map.add(pin)
  }
  function fit(){if(points.size===1)map.setZoomAndCenter(15,[...points.values()][0].xy);else map.setFitView(null,true,[34,34,34,34],16)}
  routeCanvas=fit;fit();
  const target=valid.find(l=>l.id===focus);
- if(target&&!foot){const pos=[target.fromPos,target.toPos].filter(coord).map(p=>p.xy);
+ if(page!==0&&target&&!foot){const pos=[target.fromPos,target.toPos].filter(coord).map(p=>p.xy);
  if(pos.length===1||pos[0].join()===pos[1].join())map.setZoomAndCenter(15,pos[0]);
  else map.setBounds(new AMap.Bounds(new AMap.LngLat(Math.min(...pos.map(p=>p[0])),Math.min(...pos.map(p=>p[1]))),new AMap.LngLat(Math.max(...pos.map(p=>p[0])),Math.max(...pos.map(p=>p[1])))),true,[45,45,45,45])}
  let planned=0,estimated=0;
- const info=()=>{msg.textContent=foot?'按城市汇总关联段数，未知城市按站点展示':('实线为规划 · 虚线为示意　'+planned+' 段规划'+(estimated?' ≈ '+(estimated/1000).toFixed(1)+' km':'')+'　'+(a.length-segments.length)+' 段缺位置')};
+ const info=()=>{msg.textContent=page===0?points.size+' 处打卡地点':foot?'按城市汇总关联段数，未知城市按站点展示':('实线为规划 · 虚线为示意　'+planned+' 段规划'+(estimated?' ≈ '+(estimated/1000).toFixed(1)+' km':'')+'　'+(a.length-segments.length)+' 段缺位置')};
  info();
  const draw=(l,path,solid)=>{const line=new AMap.Polyline({path,strokeColor:l.id===focus?'#167f92':solid?'#197e74':'#4584bd',strokeWeight:l.id===focus?6:4,strokeStyle:solid?'solid':'dashed',strokeOpacity:focus&&focus!==l.id?0.6:1,isOutline:true,outlineColor:'#fff',borderWeight:1});line.on('click',()=>detail(l));map.add(line);return line};
  const initial=segments.map(l=>draw(l,[l.fromPos.xy,l.toPos.xy],false));
@@ -8685,13 +8863,13 @@ function search(){
 }
 async function picker(k){
  picking=k;places=placeList();
- pop(k==='from'?'出发地':'目的地',row('<input id="city" placeholder="全国" style="width:80px"><input id="keyword" placeholder="搜索车站、机场、地点" value="'+E(d[k])+'">')+gap+'<slot name="pick"></slot><div id="results"></div>'+btn('manual','使用输入名称','','wide'));search();
+ pop(k==='from'?'出发地':'目的地',row('<input id="city" placeholder="全国" style="width:80px"><input id="keyword" placeholder="搜索车站、机场、地点" value="'+E(k==='journal'?jDraft.name:d[k])+'">')+gap+'<slot name="pick"></slot><div id="results"></div>'+btn('manual','使用输入名称','','wide')+(k==='journal'?btn('j-return','返回行程','','wide'):''));search();
  const el=mapNode('pick',180);
  if(!await ensureAutoAmap()||!el.isConnected){if(el.isConnected){el.style.display='none';q('#results').prepend('地图暂不可用，可手动填写地点')}return}
- pickMap=new AMap.Map(el,{resizeEnable:true,zoom:13,center:d[k+'Pos']?.xy||[117.27,31.83]});
+ pickMap=new AMap.Map(el,{resizeEnable:true,zoom:13,center:(k==='journal'?jDraft.pos:d[k+'Pos'])?.xy||[117.27,31.83]});
  pickMap.on('click',e=>{const name=q('#keyword').value.trim()||'手动选点';accept({name,pos:{xy:[e.lnglat.getLng(),e.lnglat.getLat()],city:q('#city').value.trim()}})})
 }
-function accept(p){if(picking==='favorite')return pickFavorite(p);invalidate();d[picking]=p.name;d[picking+'Pos']=p.pos||null;stash();dlg.close();render()}
+function accept(p){if(picking==='journal')return jAccept(p);if(picking==='favorite')return pickFavorite(p);invalidate();d[picking]=p.name;d[picking+'Pos']=p.pos||null;stash();dlg.close();render()}
 dlg.addEventListener('close',()=>{geoID++;lookup++;clearTimeout(searchTimer);pickMap?.destroy();pickMap=null;host.querySelector('[slot="pick"]')?.remove()});
 let ticketRows=[],ticketTitle='',privacy=false,hideMoney=false,sheet=0;
 function issue(a,title){if(!a.length)return say('暂无出行记录');ticketRows=a;ticketTitle=title;sheet=0;privacy=hideMoney=false;printTicket()}
@@ -8746,12 +8924,13 @@ function snap(){
  const a=[{at:now().replace('T',' '),data:db},...read(backupKey,[])].slice(0,8);if(!write(backupKey,a)){say('快照失败，请先导出并整理存储空间');return false}return true
 }
 function restore(data){
+ if(data?.journals!=null&&!validJournals(data.journals))return say('旅行备份格式不正确');
  if(!data||data.routes!=null&&(!Array.isArray(data.routes)||!data.routes.every(x=>x&&typeof x.from==='string'&&typeof x.to==='string'&&modes.includes(x.mode)&&(!x.fromPos||coord(x.fromPos))&&(!x.toPos||coord(x.toPos))))||!Array.isArray(data.legs)||!Array.isArray(data.people)||!data.people.every(x=>typeof x==='string')||data.people.slice(0,2).join()!=='han,xiao'||!Array.isArray(data.favorites)||!data.favorites.every(p=>p&&typeof p.name==='string'&&(!p.pos||coord(p.pos)))||!data.legs.every(l=>l&&['id','trip'].every(k=>typeof l[k]==='string'&&/^[a-z0-9]+$/.test(l[k]))&&['from','to','start','end','km','cost','note','num','extra','seat','payer'].every(k=>typeof l[k]==='string')&&Number.isFinite(Date.parse(l.start))&&modes.includes(l.mode)&&Array.isArray(l.who)&&l.who.every(p=>typeof p==='string')&&Array.isArray(l.fees)&&Array.isArray(l.pics)&&l.pics.every(x=>/^data:image\/jpeg;base64,/.test(x))&&(!l.fromPos||coord(l.fromPos))&&(!l.toPos||coord(l.toPos)))||unique(data.legs.map(x=>x.id)).length!==data.legs.length)return say('备份格式不正确');
- if(confirm('将替换本机出行数据及草稿，共 '+data.legs.length+' 段。恢复前自动快照。')&&snap()&&commit(data,'恢复备份')){d=fresh();stash();selected.clear();person=kind='';render()}
+ if(confirm('将替换本机出行数据及草稿，共 '+data.legs.length+' 段、'+(data.journals||[]).length+' 趟旅行。恢复前自动快照。')&&snap()&&commit(data,'恢复备份')){d=fresh();stash();selected.clear();person=kind='';render()}
 }
 function newDraft(obj){
  if((d.id||d.from||d.to||d.pics.length||d.cost||d.note||d.num||d.km||d.fees.some(Boolean))&&!confirm('替换当前出行草稿？'))return;
- modeDraft={};d={...fresh(),...obj};stash();dlg.close();go(0)
+ jMode=false;modeDraft={};d={...fresh(),...obj};stash();dlg.close();go(0)
 }
 function move(ids,trash){
  if(!ids.length)return say('请选择记录');
@@ -8768,13 +8947,13 @@ async function shareTicket(){
  }catch(e){if(e.name!=='AbortError')download(url,ticketTitle+'_'+(sheet+1)+'.png')}
 }
 function download(url,name){let a=document.createElement('a');a.href=url;a.download='HHX_出行_'+name;document.body.append(a);a.click();a.remove()}
-function switchDemo(){modeDraft={};pendingPlace=null;
+function switchDemo(){jMode=false;jId='';jDraft=null;jSources=[];modeDraft={};pendingPlace=null;
  if(!demo){
  const pt=(x,y,city='合肥市')=>({xy:[x,y],city});
  const ps=[pt(117.228,31.813),pt(117.289,31.8),pt(118.796,31.968,'南京市'),pt(118.784,32.042,'南京市'),pt(117.298,31.864),pt(116.976,31.987),pt(113.298,23.392,'广州市')];
  const names=['天鹅湖','合肥南站','南京南站','新街口','包河万达','新桥机场','白云机场'];
  db=empty();db.legs=[['顺风车',0,1,'07:10','07:35','拼车',32],['高铁',1,2,'08:00','08:56','G1234',134],['地铁',2,3,'09:10','09:35','1 号线',4],['自驾',4,5,'06:10','07:05','家庭用车',48],['飞机',5,6,'09:20','11:30','CZ1234',790]].map(([mode,i,j,start,end,num,price],n)=>{let t=new Date();t.setDate(t.getDate()-(n<3?1:2));return {...fresh(),id:uid(),mode,trip:n<3?'demo1':'demo2',who:n===2?['xiao']:['han','xiao'],from:names[i],to:names[j],fromPos:ps[i],toPos:ps[j],num,start:day(t)+'T'+start,end:day(t)+'T'+end,cost:String(price)}});
- date=db.legs[0].start.slice(0,10);demo=true;d=fresh()
+ date=db.legs[0].start.slice(0,10);demo=true;d=fresh();jDemo()
  }else{demo=false;db=read(key,empty());d=read(key+'draft',null)||fresh();date=day(new Date())}
  kind=person=focus='';scope='当日';go(demo?1:0)
 }
@@ -8792,6 +8971,7 @@ root.addEventListener('input',e=>{
 });
 root.addEventListener('change',async e=>{
  const el=e.target,k=el.dataset.choice,v=el.value;
+ if(el.id==='jtype'){q('#jmeal').hidden=v!=='美食';return}
  if(el.id==='file'){
  try{const b=JSON.parse(await el.files[0].text());if(!demo&&b.module==='hhx.travel.1')restore(b.data);else say('请选择出行备份')}catch{say('文件无法导入')}el.value='';return
  }
@@ -8812,6 +8992,7 @@ root.addEventListener('change',async e=>{
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  const a=b.dataset.a,v=b.dataset.v,l=db.legs.find(x=>x.id===v),g=l?active().filter(x=>x.trip===l.trip):[];
+ if(a?.startsWith('j-'))return journalAction(a,v);
  if(demo&&['import','export','drop','snapshot','restoreDB'].includes(a))return say('演示数据与本机备份隔离');
  switch(a){
  case 'page':return go(+v);
@@ -8838,7 +9019,7 @@ root.addEventListener('click',e=>{
  case 'recent':setPlace();pickFavorite(places[v]);return;
  case 'quickRecent':case 'quick':{const p=a==='quickRecent'?places[v]:['home','work'].includes(v)?db.favorites.find(x=>x.tag===v):db.favorites[v];if(!p)return setPlace(v);
  pendingPlace=p;return pop(p.alias||p.name,card('<div class="cut">'+E(p.name)+'</div>')+row(btn('fill','设为出发地','from')+btn('fill','设为目的地','to','',''),'eq'))}
- case 'fill':invalidate();d[v]=pendingPlace.name;d[v+'Pos']=pendingPlace.pos||null;stash();dlg.close();go(0);return;
+ case 'fill':jMode=false;invalidate();d[v]=pendingPlace.name;d[v+'Pos']=pendingPlace.pos||null;stash();dlg.close();go(0);return;
  case 'capture':pendingPlace.alias=q('#alias').value;return pickFavorite(shortPoint(d,v));
  case 'here':pendingPlace.alias=q('#alias').value;return stamp('favorite');
  case 'address':pendingPlace.alias=q('#alias').value;return picker('favorite');
@@ -9935,7 +10116,7 @@ function moduleView(key) {
   currentModule = key;
   document.body.classList.toggle("kitchen-theme", key === "kitchen");
   if (memo) {
-    document.title = "家庭备忘录 · HHX v1.65";
+    document.title = "家庭备忘录 · HHX v1.66";
     if (!liveTimer) liveTimer = setInterval(refreshDate, 30000);
     render();
     return;
