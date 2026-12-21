@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.62</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./hhx-192.png">
+<title>HHX v1.63</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1068,7 +1070,33 @@ body.fm-preview.map-stage .toast{bottom:calc(64px + var(--module-h))}
 #hhxModules.demo-navigation button{font-size:11px;gap:3px}
 #hhxModules #exitDemo{height:34px;margin-top:2px;padding:0 7px;background:#fff0df;color:#ad461d}
 @media(max-width:410px){#hhxModules.demo-navigation .fm-i{display:none}}
-</style></head>
+</style><style>
+.fm-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fm-levels button,.fm-rank{--tone:#527382;--pale:#ebf2f6}
+.fm-l2{--tone:#19725e!important;--pale:#e7f6ee!important}
+.fm-l3{--tone:#b3520b!important;--pale:#fff0dd!important}
+.fm-l4{--tone:#bd3540!important;--pale:#ffebed!important}
+.fm-ui .fm-levels button{height:36px;font-size:13px;border:1px solid var(--stroke);color:var(--dim)}
+.fm-levels button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);background:var(--pale);font-weight:650}
+.fm-levels .fm-i,.fm-rank .fm-i{width:13px;height:13px;color:var(--tone);fill:var(--tone)}
+.fm-ui .fm-rank{display:inline-flex;align-items:center;gap:3px;background:var(--pale);color:var(--tone);border-radius:6px;padding:1px 5px;font-size:11px;font-weight:600}
+.fm-ui .fm-alert-settings{margin-left:auto;color:var(--jade);font-size:13px;min-height:36px}
+.fm-ui .fm-phone{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:46px;border-bottom:1px solid var(--stroke);border-radius:0;font-size:14px;gap:10px}
+.fm-phone b{color:var(--jade);font-size:13px}
+.fm-phone input{width:19px;height:19px;flex:none}
+.fm-phone .fm-i{color:var(--jade)}
+.fm-ui .fm-ical{display:flex;width:100%;margin:10px 0}
+.fm-ui .fm-channel{display:flex;gap:6px;align-items:center;margin-top:10px}
+.fm-channel button{flex:none}
+.fm-ui #fmPhoneResult{font-size:13px;color:var(--jade);overflow-wrap:anywhere}
+.fm-ui .fm-route{margin-top:10px;font-size:12px;line-height:1.55;color:var(--dim)}
+.fm-route a{color:var(--jade)}
+#hhxModules button{gap:3px;font-size:clamp(11px,3vw,12px)}
+@media(max-width:398px){#hhxModules .fm-i{width:15px;height:15px}#hhxModules{padding-inline:5px}#hhxModules>div{gap:1px}}
+@media(max-width:345px){#hhxModules button .fm-i{display:none}}
+
+</style>
+</head>
 <body>
 <main class="shell">
   <header class="top"><button id="deviceStatus" title="数据空间和同步"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span id="deviceState">本机保存</span></button><span class="top-profile"><span class="top-avatar" id="userBadge">H</span><button id="userToggle" aria-label="点击切换用户">hanhan</button></span></header>
@@ -1360,7 +1388,7 @@ if(!fullDemo&&/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.62";
+const APP_VERSION="v1.63";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -8764,7 +8792,7 @@ const roles={admin:'管理员',member:'成员',viewer:'只读'};
 const kinds={家务:'home',采购:'bag',家人:'heart',缴费:'wallet',出行:'travel',生活:'leaf',其他:'box'};
 const statuses={open:'待办',done:'已完成',skip:'不做'};
 const repeats={none:'不重复',day:'每天',week:'每周',month:'每月'};
-const notices={off:'不提醒',due:'截止时',hour:'提前 1 小时',day:'提前 1 天'};
+const notices={off:'不提醒',due:'截止时',min5:'提前 5 分钟',min15:'提前 15 分钟',min30:'提前 30 分钟',hour:'提前 1 小时',hours2:'提前 2 小时',day:'提前 1 天'};
 const shade=['sun','jade','blue','iris','rose'];
 const pad=n=>String(n).padStart(2,'0');
 const uid=()=>window.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -8782,7 +8810,7 @@ const timestamp=ms=>{const d=new Date(ms);return nearbyDay(toKey(d))+' '+pad(d.g
 const deadline=t=>t.date?new Date(t.date+'T'+(t.time?t.time+':00':'23:59:59.999')).getTime():Infinity;
 const overdue=t=>t.state==='open'&&deadline(t)<Date.now();
 const peopleNames=t=>t.who.map(id=>nameOf(id)).join('、')||'待认领';
-const alertDue=t=>t.state==='open'&&!!t.date&&t.notice!=='off'&&Date.now()>=deadline(t)-({day:86400000,hour:3600000,due:0}[t.notice]||0);
+const alertDue=t=>t.state==='open'&&!!t.date&&t.notice!=='off'&&Date.now()>=alarmTime(t);
 function nextDate(t,now=Date.now()){
  const base=t.plan||t.date;
  if(!base||t.repeat==='none')return '';
@@ -8825,7 +8853,7 @@ function initial(example){
   const created=noon(Math.min(days??0,0)-3,'09:15'),state=opts.state||'open';
   const steps=(opts.items||[]).map((text,i)=>({text,ok:state==='done'||i<(opts.checked||0)}));
   const item={id,title,kind,who,by,date,time,plan:date,anchor:date?localDay(date).getDate():0,
-   repeat:opts.repeat||'none',notice:opts.notice||'off',priority:!!opts.priority,note:opts.note||'',steps,
+   repeat:opts.repeat||'none',notice:opts.notice||'off',priority:rank(opts.priority),note:opts.note||'',steps,
    state,created,updated:created,ended:0,closedBy:'',reason:opts.reason||''};
   if(state!=='open'){
    item.ended=days===0?Math.max(noon(0,'00:00'),since-(family.tasks.length-8)*1320000):noon(days,'17:40');
@@ -8835,14 +8863,14 @@ function initial(example){
   family.logs.push({at:created,actor:by,task:id,action:'创建',detail:title});
   if(item.ended)family.logs.push({at:item.ended,actor:item.closedBy,task:id,action:statuses[state],detail:title});
  }
- row('预约空调清洗','家务',['h'],-1,'18:00',{priority:true,by:'x',note:'客厅和卧室各一台，先问清周末上门的时间。',notice:'hour'});
+ row('预约空调清洗','家务',['h'],-1,'18:00',{priority:4,by:'x',note:'客厅和卧室各一台，先问清周末上门的时间。',notice:'hour'});
  row('下班带牛奶和水果','采购',['x'],0,'',{items:['鲜牛奶两瓶','小番茄','蓝莓一盒'],checked:1,note:'牛奶选小瓶装，水果看当天新鲜的。',priority:true});
  row('给阳台的花浇水','家务',[],0,'',{repeat:'week',by:'x',notice:'day',note:'薄荷和茉莉，先看盆土干湿。'});
  row('一起选周末的电影','生活',['h','x'],0,'',{note:'选一部大家都想看的，记得看看场次。'});
  row('拿洗好的冬被','家务',['h'],1,'16:30',{by:'x',notice:'hour',note:'取件码在短信里。'});
  row('交水电费','缴费',['h'],2,'20:00',{repeat:'month',notice:'day',items:['核对水费','核对电费','保存账单']});
  row('和爸妈视频','家人',['h','x'],3,'19:30',{repeat:'week',notice:'hour'});
- row('规划一次短途旅行','出行',[],null,'',{by:'x',items:['定出行日期','选目的地','看住宿']});
+ row('规划一次短途旅行','出行',[],null,'',{by:'x',priority:1,items:['定出行日期','选目的地','看住宿']});
  row('整理玄关的鞋柜','家务',['h'],0,'',{state:'done'});
  row('补充猫粮','采购',['x'],0,'',{state:'done',by:'x'});
  row('寄出给爸妈的包裹','家人',['x'],-1,'',{state:'done'});
@@ -8961,7 +8989,7 @@ function filtered(){
  return db.tasks.filter(t=>{
   if(t.state!==status)return false;
   if(scope==='mine'&&!assigned(t)||scope==='free'&&t.who.length||scope==='created'&&t.by!==actor)return false;
-  if(filters.type&&t.kind!==filters.type||filters.who&&!t.who.includes(filters.who)||filters.priority&&!t.priority)return false;
+  if(filters.type&&t.kind!==filters.type||filters.who&&!t.who.includes(filters.who)||filters.priority&&rank(t.priority)!==+filters.priority)return false;
   if(q&&![t.title,t.note,t.kind,t.reason,peopleNames(t),...t.steps.map(x=>x.text)].join(' ').toLowerCase().includes(q))return false;
   const date=t.state==='open'?t.date:toKey(new Date(t.ended));
   switch(filters.period){
@@ -8974,11 +9002,11 @@ function filtered(){
   }
  });
 }
-const compareTime=(a,b)=>deadline(a)-deadline(b)||Number(b.priority)-Number(a.priority)||b.created-a.created;
+const compareTime=(a,b)=>deadline(a)-deadline(b)||rank(b.priority)-rank(a.priority)||b.created-a.created;
 function bucket(t){
  if(t.state!=='open')return nearbyDay(toKey(new Date(t.ended)));
  if(filters.sort==='recent')return '最近添加';
- if(filters.sort==='priority')return t.priority?'重要':'其他待办';
+ if(filters.sort==='priority')return levels[rank(t.priority)]+'优先级';
  if(!t.date)return '未设期限';
  if(overdue(t))return '已逾期';
  if(t.date===today())return '今天';
@@ -9052,17 +9080,17 @@ const dueText=t=>t.date?nearbyDay(t.date)+(t.time?' '+t.time:''):'无期限';
 const smallTag=(icon,text,cls='')=>`<span class="fm-meta ${cls}">${ico(icon)}${esc(text)}</span>`;
 function taskRow(t,calendar=false){
  const open=t.state==='open',late=overdue(t),can=open&&allowed(t),done=t.state==='done';
- const ring=btn(can?'finish':'detail',open?'':ico(done?'yes':'no'),'fm-check '+(t.priority?'fm-high ':'' )+t.state,
+ const ring=btn(can?'finish':'detail',open?'':ico(done?'yes':'no'),'fm-check '+(rank(t.priority)>=3?'fm-high ':'' )+t.state,
   (can?'完成任务 · ':'查看 · ')+t.title,t.id);
  const person=t.who.length?`<span class="fm-faces">${t.who.slice(0,2).map(avatar).join('')}${t.who.length>2?`<small>+${t.who.length-2}</small>`:''}</span>`:'';
  const info=open?[
-  smallTag(kinds[t.kind],t.kind,'fm-type'),
+  badge(t),smallTag(kinds[t.kind],t.kind,'fm-type'),
   t.date?smallTag('time',dueText(t),late?'fm-warning':''):'',
   t.steps.length?smallTag('list',t.steps.filter(s=>s.ok).length+'/'+t.steps.length):'',
   t.repeat!=='none'?smallTag('repeat',repeats[t.repeat]):''
  ]:[smallTag(done?'yes':'no',calendar?statuses[t.state]:nameOf(t.closedBy),done?'fm-green':'fm-muted'), smallTag('time',timestamp(t.ended))];
- const extra=open&&t.priority?`<i class="fm-priority" aria-label="重要">${ico('flag')}</i>`:'';
- const center=`<span class="fm-task-name">${esc(t.title)}${extra}</span><span class="fm-task-data">${info.join('')}</span>`+
+
+ const center=`<span class="fm-task-name">${esc(t.title)}</span><span class="fm-task-data">${info.join('')}</span>`+
   (!open&&t.reason?`<span class="fm-reason">${esc(t.reason)}</span>`:'');
  const take=claimable(t)?btn('claim','认领','fm-claim','认领 · '+t.title,t.id):'';
  return `<div class="fm-row" data-task="${t.id}">${ring}${btn('detail',`<span class="fm-task-copy">${center}</span>${person}`,'fm-row-main',t.title+' · '+peopleNames(t),t.id)}${take}</div>`;
@@ -9081,15 +9109,15 @@ function filterTags(){
  if(filters.who)a.push(nameOf(filters.who));
  if(filters.type)a.push(filters.type);
  if(filters.period)a.push(periods[filters.period]);
- if(filters.priority)a.push('重要');
- if(filters.sort!=='date')a.push(filters.sort==='priority'?'重要优先':'最近添加');
+ if(filters.priority)a.push(levels[filters.priority]);
+ if(filters.sort!=='date')a.push(filters.sort==='priority'?'优先级':'最近添加');
  return a;
 }
 function listPage(){
  const tags=filterTags(),items=filtered(),open=status==='open';
  const scoped=!!tags.length||query||scope!=='all';
  if(!open)items.sort((a,b)=>b.ended-a.ended);
- else if(filters.sort==='priority')items.sort((a,b)=>Number(b.priority)-Number(a.priority)||compareTime(a,b));
+ else if(filters.sort==='priority')items.sort((a,b)=>rank(b.priority)-rank(a.priority)||compareTime(a,b));
  else if(filters.sort==='recent')items.sort((a,b)=>b.created-a.created);
  else items.sort(compareTime);
  const groups=new Map();
@@ -9133,12 +9161,180 @@ function calendarPage(){
  ${btn('toggle-mine',scope==='mine'?'只看我的':'全家', 'fm-chip','切换全家或只看我的','',mark(scope==='mine'))}</div>
  ${sections||empty('这天没有安排',writable()?'create':'','为这天新建')}`;
 }
+const levels=['','低','普通','高','紧急'];
+const rank=v=>v===true?3:[1,2,3,4].includes(v)?v:2;
+const badge=t=>`<span class="fm-rank fm-l${rank(t.priority)}">${ico('flag')}${levels[rank(t.priority)]}</span>`;
+function priorities(value){
+ return levels.slice(1).map((text,i)=>btn('priority',ico('flag')+text,'fm-l'+(i+1),'优先级 · '+text,String(i+1),mark(rank(value)===i+1))).join('');
+}
+const offsets={due:0,min5:5,min15:15,min30:30,hour:60,hours2:120,day:1440};
+const alarmTime=t=>deadline(t)-(offsets[t.notice]||0)*60000;
+const prefKey=keyBase+'phone163';
+let prefs={},sound=null;
+try{prefs=JSON.parse(read(prefKey)||'{}')||{}}catch{}
+const nativeOK=()=>location.protocol==='https:'&&'serviceWorker' in navigator&&!!window.Notification;
+const enabled=()=>nativeOK()&&prefs.local&&window.Notification.permission==='granted';
+const activePhone=()=>!fullDemo&&mode==='home';
+const statusPhone=msg=>{
+ if(dialog.open&&modal==='phone')byId('fmPhoneResult').textContent=msg;
+ else flash(msg);
+};
+function phonePanel(){
+ if(!activePhone())return showPanel('phone','手机提醒','<p class="fm-copy">示例清单不发送通知。请切换到自用清单设置。</p>',primary('source','切换清单'));
+ const toggle=(k,label,on)=>`<label class="fm-phone">${label}<input type="checkbox" data-alert="${k}" ${on?'checked':''}></label>`;
+ const link=(k,label,state)=>btn(k,ico('bell')+label+'<span class="fm-gap"></span><b>'+state+'</b>','fm-phone');
+ const channel=prefs.topic||'';
+ const tip=nativeOK()?'允许通知后，新增待办及到点提醒会出现在本机通知中心。':'请使用 HTTPS 访问。iPhone 请先添加到主屏幕，再从图标打开。';
+ showPanel('phone','手机提醒',`<div id="fmPhoneResult" role="status"></div>
+ ${link('native','本机通知',enabled()?'关闭通知':'开启通知')}
+ <p class="fm-route">${tip}</p>
+ ${toggle('ring','到点响铃',prefs.ring)}
+ ${toggle('show','通知显示任务标题',prefs.show)}
+ <p class="fm-route">网页运行时检查全家待办。锁屏或关闭页面后，请使用任务详情中的日历提醒。铃声受静音和系统设置影响。</p>
+ ${link('try','本机测试','试听与通知')}
+ <h3 class="fm-label">家人手机推送</h3>
+ <p class="fm-route">手机安装 <a href="https://ntfy.sh/" target="_blank" rel="noopener noreferrer">ntfy</a>，订阅下方频道。开启后，新建任务会向该频道发送优先级及通知，显示标题时也会发送标题。频道未加密，知道频道名的人可收发，请勿公开。任务内容不会自动同步。</p>
+ ${channel?`<div class="fm-channel"><input id="fmTopic" class="fm-input" readonly aria-label="家庭频道" value="${esc(channel)}">${secondary('copy-topic','复制')}</div>
+ ${toggle('push','新待办推送至 ntfy',prefs.push)}
+ ${link('test-push','推送测试','发送一条')}
+ ${btn('forget','移除本机频道','fm-text')}`:`<div class="fm-line">${secondary('generate','生成随机频道')}${secondary('join-channel','使用已有频道')}</div>`}
+ `,secondary('dismiss','完成'));
+}
+function changePrefs(p){
+ Object.assign(prefs,p);
+ if(!remember(prefKey,JSON.stringify(prefs)))return statusPhone('设置仅本次有效');
+}
+async function localNotify(title,body,tag){
+ if(!enabled())return;
+ const sw=await navigator.serviceWorker.register('./memo-sw.js');
+ const ready=sw.active?sw:await navigator.serviceWorker.ready;
+ await ready.showNotification(title,{body,tag,icon:'./hhx-192.png'});
+}
+async function enableLocal(){
+ if(enabled()){changePrefs({local:false});return phonePanel()}
+ if(!nativeOK())return statusPhone('此环境无法开启通知，请用手机主屏幕入口或 ntfy。');
+ try{
+  if(await window.Notification.requestPermission()!=='granted')return statusPhone('未获得通知权限，请在系统或浏览器设置中允许通知。');
+  changePrefs({local:true});await localNotify('HHX · 通知已开启','新待办和到期提醒','hhx-test');phonePanel();
+ }catch{changePrefs({local:false});statusPhone('通知注册失败，请检查网络和浏览器权限。')}
+}
+async function ring(){
+ const A=window.AudioContext||window.webkitAudioContext;
+ if(!A)throw Error();
+ if(!sound)sound=new A();
+ await sound.resume();
+ for(const [i,hz] of [660,880,988,660,880,988].entries()){
+  const osc=sound.createOscillator(),gain=sound.createGain(),start=sound.currentTime+i*.24;
+  osc.frequency.value=hz;gain.gain.setValueAtTime(.001,start);gain.gain.exponentialRampToValueAtTime(.18,start+.02);
+  gain.gain.exponentialRampToValueAtTime(.001,start+.34);
+  osc.connect(gain);gain.connect(sound.destination);osc.start(start);osc.stop(start+.36);
+ }
+}
+async function shareAlert(t){
+ if(!activePhone()||!prefs.push||!/^hhx-[a-f0-9]{32}$/.test(prefs.topic||''))return statusPhone('请先开启新待办推送');
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000);
+ try{
+  const payload={topic:prefs.topic,title:'HHX · 家庭备忘录',message:t?'新增待办 · '+levels[rank(t.priority)]+(prefs.show?' · '+t.title:''):'HHX 推送测试',
+   priority:t?[0,2,3,4,5][rank(t.priority)]:3,click:'https://nianxiao-hh.github.io/hhx/#memo'};
+  const r=await fetch('https://ntfy.sh/',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:stop.signal,body:JSON.stringify(payload)});
+  if(!r.ok||!(await r.json()).id)throw Error();
+  if(!t)statusPhone('ntfy 已接收，请检查订阅手机');
+ }catch{statusPhone(t?'任务已保存，手机推送失败':'推送失败，请检查 ntfy 网络连接')}
+ finally{clearTimeout(timer)}
+}
+function sendNew(t){
+ if(!activePhone())return;
+ if(enabled())localNotify('HHX · 新待办 · '+levels[rank(t.priority)],prefs.show?t.title:'你有一项新待办','new-'+t.id).catch(()=>statusPhone('已保存，本机通知发送失败'));
+ if(prefs.push)shareAlert(t);
+}
+function tickPhone(){
+ if(!db||!activePhone()||!(enabled()||prefs.ring))return;
+ const now=Date.now();
+ const due=db.tasks.filter(t=>alertDue(t)&&now-alarmTime(t)<300000);
+ for(const t of due){
+  const k=keyBase+'alarm_'+t.id,token=String(alarmTime(t));
+  if(read(k)===token||t._rang===token)continue;
+  remember(k,token);Object.defineProperty(t,'_rang',{value:token,configurable:true});
+  const msg=prefs.show?t.title:'待办提醒 · '+levels[rank(t.priority)];
+  if(enabled())localNotify('HHX · '+notices[t.notice],msg,'due-'+t.id).catch(()=>statusPhone('本机通知失败'));
+  if(prefs.ring)ring().catch(()=>statusPhone('请在提醒中点一次试听解锁铃声'));
+  if(!fm.hidden&&!undoAction)flash('提醒 · '+t.title);
+ }
+}
+function phoneAction(act,t){
+ switch(act){
+  case 'phone':phonePanel();break;
+  case 'native':enableLocal();break;
+  case 'try':
+   ring().catch(()=>statusPhone('当前浏览器无法播放铃声'));
+   if(enabled())localNotify('HHX · 测试','手机通知已开启','hhx-test').catch(()=>statusPhone('通知发送失败'));
+   break;
+  case 'generate':
+   changePrefs({topic:'hhx-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),push:false});phonePanel();break;
+  case 'forget':if(window.confirm('停止推送并移除本机频道？')){changePrefs({topic:'',push:false});phonePanel()}break;
+  case 'join-channel':
+   showPanel('join','使用家庭频道',field('粘贴另一台设备生成的频道名','<input class="fm-input" id="fmJoin" placeholder="hhx-…" autocomplete="off" maxlength="40">'),
+    secondary('phone','取消')+primary('connect-channel','保存'));break;
+  case 'connect-channel':{
+   const topic=byId('fmJoin').value.trim();
+   if(!/^hhx-[a-f0-9]{32}$/.test(topic))return errorText('请填写完整的 HHX 频道名','fmJoin');
+   changePrefs({topic,push:false});phonePanel();break;
+  }
+  case 'copy-topic':
+   byId('fmTopic').select();
+   if(navigator.clipboard)navigator.clipboard.writeText(prefs.topic).then(()=>statusPhone('已复制频道名')).catch(()=>statusPhone('请长按复制频道名'));
+   else statusPhone('请长按复制频道名');
+   break;
+  case 'test-push':shareAlert();break;
+  case 'ical':exportAlarm(t);break;
+ }
+}
+panel.addEventListener('change',e=>{
+ const k=e.target.dataset.alert;
+ if(modal!=='phone'||!['ring','show','push'].includes(k))return;
+ changePrefs({[k]:e.target.checked});
+ if(k==='ring'&&prefs.ring)ring().catch(()=>statusPhone('请检查设备声音权限'));
+});
+function calendarText(t){
+ const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const clean=s=>s.replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&');
+ const fold=s=>{
+  let n=0,line='';
+  for(const c of s){const len=new TextEncoder().encode(c).length;if(n+len>73){line+='\r\n ';n=1}line+=c;n+=len}
+  return line;
+ };
+ const start=deadline(t);
+ const mins=offsets[t.notice]||0;
+ const alarm=mins&&start-mins*60000>Date.now()?'-PT'+mins+'M':'PT0M';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HHX//Memo//ZH','BEGIN:VEVENT','UID:'+clean(t.id)+'@hhx','DTSTAMP:'+stamp(Date.now()),
+  'DTSTART:'+stamp(start),'DTEND:'+stamp(start+900000),'SUMMARY:'+clean(t.title),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(t.title),
+  'TRIGGER:'+alarm,'END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+}
+function exportAlarm(t){
+ const url=URL.createObjectURL(new Blob([calendarText(t)],{type:'text/calendar;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='HHX-'+t.date+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+if(!fullDemo){
+ window.addEventListener('storage',e=>{
+  if(e.key!==prefKey&&e.key!==null)return;
+  try{prefs=JSON.parse(read(prefKey)||'{}')||{}}catch{prefs={}}
+  if(dialog.open&&modal==='phone')phonePanel();
+ });
+ navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='hhx:open-memo'&&!dialog.open)navigateTo('memo')});
+ setInterval(tickPhone,15000);
+ document.addEventListener('visibilitychange',tickPhone);
+ document.addEventListener('pointerdown',()=>{
+  if(!prefs.ring||sound)return;
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(A){sound=new A();sound.resume().catch(()=>{})}
+ });
+}
+
 function alertsPage(){
  const events=db.tasks.filter(t=>t.state==='open'&&(scope!=='mine'||assigned(t))).sort(compareTime);
  const late=events.filter(overdue),now=events.filter(t=>!overdue(t)&&alertDue(t));
  const later=events.filter(t=>!overdue(t)&&!alertDue(t)&&t.date&&t.notice!=='off');
- return `<div class="fm-filters">${btn('alert-scope','我的','fm-chip','','mine',mark(scope==='mine'))}${btn('alert-scope','全家','fm-chip','','all',mark(scope==='all'))}</div>
- <p class="fm-note">${ico('bell')}页面打开时提醒，逾期事项自动列出。</p>`+
+ return `<div class="fm-filters">${btn('alert-scope','我的','fm-chip','','mine',mark(scope==='mine'))}${btn('alert-scope','全家','fm-chip','','all',mark(scope==='all'))}${btn('phone',ico('bell')+'手机提醒','fm-alert-settings')}</div>`+
   (block('已逾期',late)+block('现在提醒',now)+block('稍后提醒',later)||empty('暂时没有提醒'));
 }
 const rowLink=(action,icon,title,caption='',id='')=>btn(action,`${ico(icon)}<span>${esc(title)}</span><small>${esc(caption)}</small>${ico('right')}`,'fm-link','',id);
@@ -9156,7 +9352,7 @@ function familyPage(){
  <div class="fm-card fm-links">${rowLink('source','book','当前清单',mode==='demo'?'示例':'自用')}${rowLink('export','save','导出清单','JSON')}
  ${mode==='demo'&&admin()?rowLink('reset-demo','undo','还原示例数据'):''}</div>
  <p class="fm-local">备忘录仅保存在当前浏览器，不同设备不会同步。</p>
- <div class="fm-version">HHX · 家庭备忘录 v0.1</div>`;
+ <div class="fm-version">HHX · 家庭备忘录 v0.2</div>`;
 }
 function render(resetScroll=false){
  titlebar();actions();renderBody();
@@ -9219,8 +9415,8 @@ function showFilters(){
  const html=`<div class="fm-pair">${field('负责人',select('fmFWho',{'':'全部成员',...who},filters.who))}
  ${field('分类',select('fmFType',{'':'全部分类',...Object.fromEntries(Object.keys(kinds).map(k=>[k,k]))},filters.type))}</div>
  <div class="fm-pair">${field(open?'截止日期':'处理日期',select('fmFPeriod',{'':'全部时间',...times},filters.period))}
- ${open?field('排序',select('fmFSort',{date:'截止在前',priority:'重要在前',recent:'最新在前'},filters.sort)):''}</div>
- <label class="fm-choice"><input type="checkbox" id="fmFPriority" ${filters.priority?'checked':''}>只看重要任务</label>`;
+ ${open?field('排序',select('fmFSort',{date:'截止在前',priority:'优先级在前',recent:'最新在前'},filters.sort)):''}</div>
+ ${field('优先级',select('fmFPriority',{'':'全部',1:'低',2:'普通',3:'高',4:'紧急'},filters.priority||''))}`;
  showPanel('filters','筛选与排序',html,secondary('clear','重置','','undo')+primary('apply','应用'));
 }
 function showUsers(){
@@ -9300,7 +9496,7 @@ function showEditor(t=null,keep=null){
  const who=`<div class="fm-field"><span>负责人</span><div class="fm-options" id="fmWho">${btn('pick','待认领','fm-option','','',mark(!v.who.length))}${people}</div></div>`;
  const quick=[['','无期限'],[today(),'今天'],[addDays(today(),1),'明天'],[addDays(today(),7),'一周后']].map(([k,name])=>btn('quick',name,'fm-chip','',k,mark(v.date===k))).join('');
  const html=`<div class="fm-title-field"><input id="fmTaskTitle" aria-label="任务名称" maxlength="80" class="fm-input" placeholder="家里要做什么？" value="${esc(v.title)}">
- ${btn('priority',ico('flag'),'fm-important','标为重要','',mark(v.priority))}</div>${who}
+ </div><div class="fm-field"><span>优先级</span><div class="fm-levels">${priorities(v.priority)}</div></div>${who}
  <div class="fm-field"><span>截止日期</span><div class="fm-quick">${quick}</div>
  <div class="fm-pair fm-timepair"><input type="date" class="fm-input" id="fmDue" aria-label="截止日期" max="9999-12-31" value="${v.date}">
  <div class="fm-hour"><input type="time" class="fm-input" id="fmTime" aria-label="截止时间" value="${v.time}">
@@ -9324,12 +9520,12 @@ function collectTask(){
  const who=[...panel.querySelectorAll('[data-fm=pick][aria-pressed=true]')].map(b=>b.dataset.id).filter(Boolean);
  const steps=[...panel.querySelectorAll('.fm-step-input')].map(el=>({text:el.querySelector('.fm-input').value.trim(),ok:el.querySelector('input').checked===true}));
  const date=value('fmDue');
- return {title:value('fmTaskTitle').trim(),who,priority:panel.querySelector('[data-fm=priority]').getAttribute('aria-pressed')==='true',
+ return {title:value('fmTaskTitle').trim(),who,priority:+panel.querySelector('[data-fm=priority][aria-pressed=true]').dataset.id,
   date,time:date?value('fmTime'):'',repeat:date?value('fmRepeat'):'none',notice:date?value('fmNotice'):'off',
   kind:value('fmKind'),note:value('fmNote').trim(),steps};
 }
 function saveTask(id){
- const t=task(id),data=collectTask();
+ const t=task(id),data=collectTask();let added;
  if(!writable()||id&&(!allowed(t)||t.state!=='open'))return;
  if(!data.title)return errorText('请填写任务名称','fmTaskTitle');
  if(data.date&&!isDay(data.date))return errorText('请选择有效的截止日期','fmDue');
@@ -9341,24 +9537,26 @@ function saveTask(id){
  }
  if(t){
   const diff=[];
+  if(rank(data.priority)!==rank(t.priority))diff.push('优先级改为 '+levels[data.priority]);
   if(data.title!==t.title)diff.push('改名为 '+data.title);
   if(data.who.join()!==t.who.join())diff.push('指派给 '+peopleNames(data));
   if(data.date!==t.date||data.time!==t.time)diff.push('截止 '+dueText(data));
   Object.assign(t,data);record(diff.length?'调整任务':'编辑任务',t,diff.join(' · '));
  }else{
   const item={...data,id:uid(),by:actor,state:'open',created:now,updated:now,ended:0,closedBy:'',reason:''};
-  db.tasks.push(item);record('创建',item,item.title+' · '+peopleNames(item));
+  added=item;db.tasks.push(item);record('创建',item,item.title+' · '+peopleNames(item));
  }
  if(page==='calendar'&&data.date){dateCursor=data.date;scope='all'}
  else if(!t){page='list';status='open';clearFilters()}
  commit(t?'修改已保存':'已添加 · '+peopleNames(data));
+ if(added)sendNew(added);
 }
 function isDay(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&toKey(localDay(k))===k&&+k.slice(0,4)>0}
 function showTask(t){
  if(!t)return;
  const open=t.state==='open',can=allowed(t),who=`<div class="fm-assigned">${t.who.map(id=>`<span>${avatar(id)}${esc(nameOf(id))}</span>`).join('')||'待认领'}</div>`;
  const editable=open&&can;
- const meta=`<div class="fm-tags">${smallTag(kinds[t.kind],t.kind,'fm-type')}${t.priority?smallTag('flag','重要','fm-warning'):''}
+ const meta=`<div class="fm-tags">${smallTag(kinds[t.kind],t.kind,'fm-type')}${badge(t)}
  ${t.repeat!=='none'?smallTag('repeat',repeats[t.repeat]):''}${t.notice!=='off'?smallTag('bell',notices[t.notice]):''}</div>`;
  const steps=t.steps.length?`<div class="fm-step-head">步骤 <small>${t.steps.filter(s=>s.ok).length}/${t.steps.length}</small></div>
  <div class="fm-steps">${t.steps.map((s,i)=>btn('step',`<span class="fm-box">${s.ok?ico('yes'):''}</span><span>${esc(s.text)}</span>`,'','',i,mark(s.ok)+(editable?'':' disabled'))).join('')}</div>`:'';
@@ -9372,6 +9570,9 @@ function showTask(t){
  <div class="fm-details"><div><span>负责人</span>${who}</div>
  <div><span>截止</span><b class="${overdue(t)?'fm-warning':''}">${t.date?cnDay(t.date,true)+' '+(t.time||'全天'):'无期限'}</b></div>
  <div><span>创建人</span><b>${esc(nameOf(t.by))}</b></div></div>${closed}${note}${steps}${quick}
+ ${open&&t.date?`<p class="fm-route">${notices[t.notice]}${!t.time?' · 全天任务按 23:59 计算':''}</p>`:''}
+ ${open&&t.date&&!overdue(t)?`${btn('ical',ico('date')+'添加到手机日历','fm-outline fm-ical','',t.id)}
+ <p class="fm-route">打开日历文件确认导入。仅添加本次，${!offsets[t.notice]||alarmTime(t)<=Date.now()?'到点提醒':notices[t.notice]}。改期或完成后需在日历中手动更新。</p>`:''}
  <details class="fm-history"><summary>任务动态 · ${logs.length}</summary>${logList(logs)}</details>`;
  const accept=claimable(t)?primary('claim','我来认领',t.id,'person'):'';
  const finishBtn=editable?primary('finish','标记完成',t.id):!open&&can?primary('restore','恢复待办',t.id,'undo'):'';
@@ -9445,7 +9646,7 @@ function runAction(b){
   case 'filters':showFilters();break;
   case 'apply':{
    filters={who:byId('fmFWho').value,type:byId('fmFType').value,period:byId('fmFPeriod').value,
-    priority:!!byId('fmFPriority').checked,sort:byId('fmFSort')?.value||'date'};
+    priority:byId('fmFPriority').value,sort:byId('fmFSort')?.value||'date'};
    if(filters.who)scope='all';
    closePanel();render(true);break;
   }
@@ -9463,7 +9664,8 @@ function runAction(b){
   case 'edit':showEditor(t);break;
   case 'continue-edit':continueEditing(id);break;
   case 'abandon':closePanel();if(t)showTask(t);break;
-  case 'priority':b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));break;
+  case 'priority':panel.querySelectorAll('[data-fm=priority]').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));break;
+  default:phoneAction(act,t);break;
   case 'pick':pickWho(b);break;
   case 'quick':byId('fmDue').value=id;syncDueInputs();break;
   case 'all-day':byId('fmTime').value='';syncDueInputs();break;
@@ -9535,7 +9737,7 @@ let currentModule = "";
 function moduleView(key) {
   const memo = key === "memo", cooking = key === "kitchen";
   const changed = key !== currentModule;
-  if (memo && !db) { mode = read(modeKey) === "home" ? "home" : "demo"; load(); }
+  if (memo && !db) { mode = fullDemo || read(modeKey)==="demo" || (!read(modeKey)&&read(keyBase+"demo")&&!read(keyBase+"home")) ? "demo" : "home"; load(); }
   if (cooking) mountKitchen(kitchen);
   if (!memo && dialog.open) closePanel();
   if (!cooking) kitchen.shadowRoot?.getElementById("dialog")?.close();
@@ -9553,7 +9755,7 @@ function moduleView(key) {
   if ((memo || cooking || key==="travel") && changed) document.dispatchEvent(new Event("hhx:memo"));
   currentModule = key;
   if (memo) {
-    document.title = "家庭备忘录 · HHX v0.1";
+    document.title = "家庭备忘录 · HHX v1.63";
     if (!liveTimer) liveTimer = setInterval(refreshDate, 30000);
     render();
     return;
@@ -9582,7 +9784,7 @@ function enter() {
     preview = memoPreview;
     food.id = "hhxFood";
     const options = [["food", "food", "美食地图", "hhxFood"], ["kitchen", "kitchen", "家庭厨房", "hhxKitchen"],["travel","suitcase","出行","journeys"]];
-    if (preview) options.push(["memo", "book", "家庭备忘录", "fm"]);
+    options.push(["memo", "book", "家庭备忘录", "fm"]);
     const tabs = options.map(([id, symbol, label, target]) => btn("module", ico(symbol) + "<span>" + label + "</span>", "", label, id,
       'role="tab" aria-controls="' + target + '"')).join("");
     modules.innerHTML = '<div role="tablist" aria-label="切换模块" style="grid-template-columns:repeat(' + options.length + ', minmax(0, 1fr))">' + tabs + "</div>";
@@ -9599,7 +9801,7 @@ function enter() {
 
 function navigateTo(key) {
   if (dialog.open || key === currentModule || kitchen.shadowRoot?.getElementById("dialog")?.open) return;
-  const hash = key === "memo" ? "#memo" : preview ? "#memo-" + key : key === "kitchen" ? "#kitchen" : key==="travel"?"#travel":"";
+  const hash = key === "memo" ? "#memo" : key === "kitchen" ? "#kitchen" : key==="travel"?"#travel":"";
   try { history.replaceState(history.state, "", location.pathname + location.search + hash); } catch {}
   moduleView(key);
 }
@@ -9629,6 +9831,7 @@ window.addEventListener('storage',e=>{
  if(dialog.open)closePanel();
  if(!fm.hidden){render();flash('清单已在其他页面更新')}
 });
+if(!fullDemo&&(prefs.ring||prefs.local)&&read(modeKey)!=='demo'&&read(keyBase+'home')){mode='home';load()}
 enter();
 })();
 </script>
