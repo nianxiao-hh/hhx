@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.57</title>
+<title>HHX v1.58</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1345,7 +1345,7 @@ if(/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
 document.querySelector('.shell').inert=true;
 let demoActive=false;
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.57";
+const APP_VERSION="v1.58";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -1947,21 +1947,58 @@ document.getElementById("mapProvider").addEventListener("change",toggleMapSettin
 function destroyMaps(){mapGeneration++;searchGeneration++;if(pickerMap){clearPickerLocation();if(mapProvider==="osm")pickerMap.remove();else pickerMap.destroy();}if(calendarMap){if(mapProvider==="osm")calendarMap.remove();else calendarMap.destroy();}pickerMap=null;pickerMarker=null;calendarMap=null;calendarMarkers=[];calendarRouteOverlays=[];calendarRouteLabels=[];calendarEntries=[];clearTimeout(calendarLayoutTimer);document.getElementById("pickerMap").replaceChildren();document.getElementById("calendarMap").replaceChildren();}
 function ensureLeaflet(){if(mapNeedsWebOrigin())return Promise.reject(new Error("请通过 HTTPS 网站打开此页面，本地文件无法提供地图服务所需的来源"));if(window.L)return Promise.resolve();if(leafletPromise)return leafletPromise;leafletPromise=new Promise((resolve,reject)=>{if(mapNeedsWebOrigin()){reject(new Error("请通过 HTTPS 网站打开此页面，本地文件无法提供地图服务所需的来源"));return;}if(!document.getElementById("leafletStyles")){const link=document.createElement("link");link.id="leafletStyles";link.rel="stylesheet";link.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(link);}const script=document.createElement("script");script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";const timer=setTimeout(()=>{script.remove();reject(new Error("地图加载超时，请检查网络"));},15000);script.onload=()=>{clearTimeout(timer);if(window.L)resolve();else reject(new Error("地图组件加载失败"));};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("地图组件加载失败，请检查网络"));};document.head.appendChild(script);}).catch(error=>{leafletPromise=null;throw error;});return leafletPromise;}
 let amapCallbackIndex=0;
+const hhxMapService='https://hhx-map-service.nianxiao0807116159.chatgpt.site';
+const hhxMapPlugins=['AMap.PlaceSearch','AMap.AutoComplete','AMap.Driving','AMap.DistrictSearch','AMap.CitySearch','AMap.Geolocation'];
+function useAmapPlugins(names,done){
+ const plugins=Array.isArray(names)?names:[names];
+ if(plugins.every(name=>typeof window.AMap?.[name.slice(5)]==='function')){Promise.resolve().then(done);return}
+ AMap.plugin(plugins,done);
+}
 function loadAmap(key,secret,serviceHost=""){
- return new Promise((resolve,reject)=>{
-  if(amapReady){resolve();return;}
-  window._AMapSecurityConfig=serviceHost?{serviceHost}:{securityJsCode:secret};
-  const callbackName="__hhxAmapReady"+(++amapCallbackIndex),script=document.createElement("script");
-  let finished=false,stage="脚本";
-  const done=error=>{if(finished)return;finished=true;clearTimeout(timer);delete window[callbackName];script.onerror=null;if(error){script.remove();reject(error);}else resolve();};
-  const timer=setTimeout(()=>done(new Error("高德地图"+stage+"加载超时")),30000);
-  window[callbackName]=()=>{
-   if(!window.AMap){done(new Error("高德地图初始化失败"));return;}
-   stage="插件";try{AMap.plugin(["AMap.PlaceSearch","AMap.AutoComplete"],()=>{amapReady=true;done();});}catch(error){done(error);}
+ if(amapReady)return Promise.resolve();
+ const managed=serviceHost===hhxMapService+'/_AMapService';
+ window._AMapSecurityConfig=serviceHost?{serviceHost}:{securityJsCode:secret};
+ const attempt=relay=>new Promise((resolve,reject)=>{
+  const callbackName='__hhxAmapReady'+(++amapCallbackIndex),script=document.createElement('script');
+  let finished=false,stage='脚本';
+  const done=error=>{
+   if(finished)return;
+   finished=true;clearTimeout(timer);delete window[callbackName];script.onerror=null;
+   if(error){script.remove();reject(error);return}
+   amapReady=true;resolve();
   };
-  const url=new URL("https://webapi.amap.com/maps");url.searchParams.set("v","2.0");url.searchParams.set("key",key);url.searchParams.set("callback",callbackName);
-  script.src=url.toString();script.onerror=()=>done(new Error("高德地图脚本加载失败"));document.head.appendChild(script);
+  const timer=setTimeout(()=>done(new Error('高德地图'+stage+'加载超时')),relay?18000:12000);
+  window[callbackName]=()=>{
+   if(finished)return;
+   if(!window.AMap){done(new Error('高德地图初始化失败'));return}
+   stage='插件';
+   try{
+    useAmapPlugins(['AMap.PlaceSearch','AMap.AutoComplete'],()=>{
+     if(!window.AMap?.PlaceSearch||!window.AMap?.AutoComplete){done(new Error('高德搜索插件加载失败'));return}
+     done();
+    });
+   }catch(error){done(error)}
+  };
+  const url=new URL(relay?hhxMapService+'/sdk/maps.js':'https://webapi.amap.com/maps');
+  if(!relay){
+   url.searchParams.set('v','2.0');url.searchParams.set('key',key);
+   url.searchParams.set('plugin',hhxMapPlugins.join(','));
+  }
+  url.searchParams.set('callback',callbackName);
+  script.referrerPolicy='origin';script.src=url.toString();script.onerror=()=>done(new Error('高德地图脚本加载失败'));
+  document.head.appendChild(script);
  });
+ return attempt(false).catch(error=>{
+  if(!managed||location.hostname!=='nianxiao-hh.github.io')throw error;
+  return attempt(true);
+ });
+}
+function amapReason(result){
+ const code=String(result?.infocode||''),reason=String(result?.info||result||'');
+ if(code==='10009'||reason.includes('USERKEY_PLAT_NOMATCH'))return '高德 JS 服务鉴权未通过';
+ if(/INVALID_USER|INVALID_KEY|INVALID_SIGNATURE|INVALID_PARAMS|INVALID_USER_SCODE/.test(reason))return '高德服务鉴权失败';
+ if(/LIMIT|EXCEEDED|QUOTA/.test(reason))return '高德服务调用受限，请稍后重试';
+ return '';
 }
 document.getElementById("amapImportFile").addEventListener("change",async event=>{
  const input=event.currentTarget,file=input.files?.[0],status=document.getElementById("mapKeyStatus");
@@ -1986,7 +2023,7 @@ let pickerGeoPoint=null,pickerManualCity=false,pickerCityName="",pickerUserSelec
 function hideCityPanel(){document.getElementById("cityPanel").hidden=true;}
 function renderDistricts(provinces){const list=document.getElementById("cityProvince");list.replaceChildren();let preferred=-1;provinces.forEach((province,index)=>{const button=document.createElement("button");button.type="button";button.textContent=province.name;button.addEventListener("click",()=>{list.querySelectorAll("button").forEach(item=>item.classList.remove("active"));button.classList.add("active");renderDistrictCities(province);});list.append(button);if(province.name===pickerCityName||(province.districtList||[]).some(city=>city.name===pickerCityName))preferred=index;});if(list.children.length)list.children[preferred<0?0:preferred].click();}
 function renderDistrictCities(province){const list=document.getElementById("cityList");list.replaceChildren();let cities=(province.districtList||[]).filter(item=>item.level==="city"&&!/^市辖区$/.test(item.name));if(!cities.length)cities=[province];for(const city of cities){const button=document.createElement("button");button.type="button";button.textContent=city.name;button.addEventListener("click",()=>applyPickerCity(city.name));list.append(button);}}
-function loadCityDistricts(){if(cityDistricts){renderDistricts(cityDistricts);return;}const status=document.getElementById("cityListStatus");status.textContent="加载城市列表…";try{AMap.plugin("AMap.DistrictSearch",()=>{try{new AMap.DistrictSearch({level:"country",subdistrict:2,extensions:"base"}).search("中国",(state,result)=>{const provinces=state==="complete"?result?.districtList?.[0]?.districtList:null;if(!provinces?.length){status.textContent="城市列表加载失败，可输入城市名称";return;}cityDistricts=provinces;status.textContent="";renderDistricts(provinces);});}catch{status.textContent="城市列表加载失败，可输入城市名称";}});}catch{status.textContent="城市列表加载失败，可输入城市名称";}}
+function loadCityDistricts(){if(cityDistricts){renderDistricts(cityDistricts);return;}const status=document.getElementById("cityListStatus");status.textContent="加载城市列表…";try{useAmapPlugins("AMap.DistrictSearch",()=>{try{new AMap.DistrictSearch({level:"country",subdistrict:2,extensions:"base"}).search("中国",(state,result)=>{const provinces=state==="complete"?result?.districtList?.[0]?.districtList:null;if(!provinces?.length){status.textContent="城市列表加载失败，可输入城市名称";return;}cityDistricts=provinces;status.textContent="";renderDistricts(provinces);});}catch{status.textContent="城市列表加载失败，可输入城市名称";}});}catch{status.textContent="城市列表加载失败，可输入城市名称";}}
 function setPickerCity(city,manual=false){
  pickerCityName=String(city||"").trim();document.getElementById("mapCity").value=pickerCityName;
  document.getElementById("cityLabel").textContent=pickerCityName||"选择城市";
@@ -2006,7 +2043,7 @@ function locatePickerCity(){
   catch{if(live()){setPickerCity("");document.getElementById("mapSearchStatus").textContent="定位失败，请选择城市";}}
  };
  clearTimeout(pickerGeoTimer);pickerGeoTimer=setTimeout(fallback,10000);
- try{AMap.plugin(["AMap.Geolocation","AMap.CitySearch"],()=>{
+ try{useAmapPlugins(["AMap.Geolocation","AMap.CitySearch"],()=>{
   if(!live()||settled)return;
   try{const control=new AMap.Geolocation({enableHighAccuracy:true,timeout:8000,convert:true,needAddress:true,showButton:false,showMarker:true,showCircle:false,noIpLocate:3});pickerGeoControl=control;if(pickerMap.addControl)pickerMap.addControl(control);control.getCurrentPosition((state,result)=>{
    if(!live()||settled)return;const point=state==="complete"?validPickerPoint(result?.position):null;
@@ -2053,10 +2090,32 @@ async function searchPlaces(){
   try{const url=new URL(osmSearchUrl);url.searchParams.set("q",query);url.searchParams.set("format","jsonv2");url.searchParams.set("addressdetails","1");url.searchParams.set("limit","10");const response=await fetch(url.toString(),{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("搜索服务返回 "+response.status);const rows=await response.json();if(!Array.isArray(rows))throw new Error("搜索结果格式不正确");const pois=rows.map(row=>({name:String(row.name||String(row.display_name||"").split(",")[0]||keyword),address:String(row.display_name||""),longitude:Number(row.lon),latitude:Number(row.lat),poiId:String(row.osm_type||"")+":"+String(row.osm_id||""),source:"OSM",coordSystem:"WGS84"})).filter(validPoint);searchCache.set(cacheKey,pois);displayResults(pois,generation);}catch(error){if(generation===searchGeneration)status.textContent=mapError(error);}finally{searchPending=false;}return;
  }
  if(!keyword){status.textContent="";return;}status.textContent="搜索中…";
- const merged=new Map();let pending=2,failed=0;
- const done=(state,rows)=>{if(generation!==searchGeneration)return;if(state==="error")failed++;for(const row of rows){const point=pointFromAmap(row);if(!point.name||(!validPoint(point)&&!point.poiId))continue;const key=point.poiId||point.name+"|"+point.address;const old=merged.get(key);if(!old||(!validPoint(old)&&validPoint(point)))merged.set(key,point);}pending--;if(merged.size)displayResults([...merged.values()],generation);else if(!pending)status.textContent=failed===2?"搜索失败，请稍后重试":"未找到地点，可换关键词或手动选点";};
- try{new AMap.PlaceSearch({city:city||"全国",citylimit:Boolean(city),pageSize:25,pageIndex:1,extensions:"all"}).search(keyword,(state,result)=>done(state,state==="complete"?result?.poiList?.pois||[]:[]));}catch{done("error",[]);}
- try{new AMap.AutoComplete({city:city||"全国",citylimit:Boolean(city)}).search(keyword,(state,result)=>done(state,state==="complete"?result?.tips||[]:[]));}catch{done("error",[]);}
+const merged=new Map();
+ let pending=2,failed=0,reason='';
+ function receive(kind,start){
+  let settled=false;
+  const finish=(state,result)=>{
+   if(settled)return;
+   settled=true;clearTimeout(timer);
+   if(generation!==searchGeneration)return;
+   if(state!=='complete'&&state!=='no_data'){failed++;reason=amapReason(result)||reason}
+   const rows=state==='complete'?(kind==='poi'?result?.poiList?.pois:result?.tips):[];
+   for(const row of rows||[]){
+    const point=pointFromAmap(row);
+    if(!point.name||(!validPoint(point)&&!point.poiId))continue;
+    const key=point.poiId||point.name+'|'+point.address,old=merged.get(key);
+    if(!old||!validPoint(old)&&validPoint(point)||kind==='poi'&&validPoint(point))merged.set(key,point);
+   }
+   pending--;
+   if(merged.size)displayResults([...merged.values()],generation);
+   else if(!pending)status.textContent=reason||(failed===2?'搜索暂不可用，可手动选点':'未找到地点，可换关键词或手动选点');
+  };
+  const timer=setTimeout(()=>finish('error',null),12000);
+  try{start(finish)}catch(error){finish('error',error)}
+ }
+ const area={city:city||'全国',citylimit:Boolean(city)};
+ receive('poi',cb=>new AMap.PlaceSearch({...area,pageSize:25,pageIndex:1,extensions:'all'}).search(keyword,cb));
+ receive('tips',cb=>new AMap.AutoComplete(area).search(keyword,cb));
 }
 document.getElementById("pickMall").addEventListener("click",()=>openMapPicker("mall"));document.getElementById("pickShop").addEventListener("click",()=>openMapPicker("shop"));
 document.getElementById("mapKeyword").addEventListener("input",event=>{clearTimeout(pickerSearchTimer);searchGeneration++;if(mapProvider==="amap"){pickerUserSelected=false;pickerSearchActive=Boolean(event.currentTarget.value.trim());if(pickerSearchActive)pickerSearchTimer=setTimeout(searchPlaces,350);else{document.getElementById("mapSearchResults").replaceChildren();document.getElementById("mapSearchStatus").textContent="";}}});
@@ -2110,9 +2169,37 @@ function selectCalendarVisit(index){const entry=calendarEntries.find(item=>item.
 document.getElementById("visits").addEventListener("click",event=>{if(event.target.closest("[data-edit]"))return;const row=event.target.closest("[data-visit]");if(row)selectCalendarVisit(Number(row.dataset.visit));});
 document.getElementById("visits").addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&!event.target.closest("[data-edit]")){const row=event.target.closest("[data-visit]");if(row){event.preventDefault();selectCalendarVisit(Number(row.dataset.visit));}}});
 function routeDuration(seconds){const minutes=Math.max(1,Math.round(Number(seconds)*1.5/60));return minutes>=60?Math.floor(minutes/60)+"小时"+(minutes%60?minutes%60+"分钟":""):minutes+"分钟";}
-function drivingRoute(start,end){return new Promise(resolve=>{let settled=false;const finish=result=>{if(settled)return;settled=true;clearTimeout(timer);resolve(result);};const timer=setTimeout(()=>finish(null),12000);try{new AMap.Driving({policy:0}).search(start,end,(status,result)=>{const route=status==="complete"?result?.routes?.[0]:null,path=route?.steps?.flatMap(step=>Array.isArray(step.path)?step.path:[])||[],time=Number(route?.time);finish(path.length>1&&route?.time!=null&&Number.isFinite(time)&&time>=0?{path,time}:null);});}catch{finish(null);}});}
+// Both the calendar polyline and the travel-time filter use the SDK's route.
+const hhxRoutes=new Map();
+function planDrivingRoute(start,end){
+ const id=JSON.stringify([start,end]);
+ const existing=hhxRoutes.get(id);
+ if(existing&&Date.now()-existing.at<180000)return existing.task;
+ const task=new Promise(resolve=>{
+  let settled=false;
+  const finish=data=>{if(!settled){settled=true;clearTimeout(timer);resolve(data)}};
+  const timer=setTimeout(()=>finish(null),12000);
+  try{
+   new AMap.Driving({policy:0}).search(start,end,(status,result)=>{
+    if(settled)return;
+    const route=status==='complete'?result?.routes?.[0]:null;
+    if(route?.time==null||route.time===''||!Number.isFinite(+route.time)||+route.time<0){finish(null);return}
+    const path=Array.isArray(route.steps)?route.steps.flatMap(step=>Array.isArray(step.path)?step.path:[]):[];
+    finish({path,time:Number(route.time)});
+   });
+  }catch{finish(null)}
+ });
+ hhxRoutes.set(id,{task,at:Date.now()});
+ if(hhxRoutes.size>100)hhxRoutes.delete(hhxRoutes.keys().next().value);
+ task.then(r=>{if(!r?.path.length&&hhxRoutes.get(id)?.task===task)hhxRoutes.delete(id)});
+ return task;
+}
+async function drivingRoute(start,end){
+ const route=await planDrivingRoute(start,end);
+ return route?.path?.length>1?route:null;
+}
 async function drawCalendarRoutes(entries,live){const status=document.getElementById("calendarRouteStatus");if(mapProvider!=="amap"||entries.length<2)return;const pairs=[];for(let i=1;i<entries.length;i++){const from=entries[i-1],to=entries[i];if(to.itemIndex!==from.itemIndex+1)continue;const a=[Number(from.point.longitude),Number(from.point.latitude)],b=[Number(to.point.longitude),Number(to.point.latitude)];if(a[0]===b[0]&&a[1]===b[1])continue;pairs.push([a,b]);}if(!pairs.length)return;
- try{await new Promise((resolve,reject)=>{let finished=false;const timer=setTimeout(()=>{if(!finished){finished=true;reject(new Error("路线服务超时"));}},12000);try{AMap.plugin("AMap.Driving",()=>{if(!finished){finished=true;clearTimeout(timer);resolve();}});}catch(error){clearTimeout(timer);finished=true;reject(error);}});if(!live())return;const routes=await Promise.all(pairs.map(pair=>drivingRoute(pair[0],pair[1])));if(!live())return;let failed=0;for(const route of routes){if(!route){failed++;continue;}const line=new AMap.Polyline({path:route.path,isOutline:true,outlineColor:"#ffffff",borderWeight:2,strokeWeight:5,strokeOpacity:.9,strokeColor:"#338dd3",lineJoin:"round",zIndex:20});const node=document.createElement("div"),chip=document.createElement("span");node.className="calendar-route-time";chip.className="calendar-route-chip";chip.textContent=routeDuration(route.time);node.append(chip);const marker=new AMap.Marker({position:route.path[Math.floor(route.path.length/2)],content:node,offset:new AMap.Pixel(0,0),zIndex:130});calendarRouteOverlays.push(line,marker);calendarRouteLabels.push({node,marker,path:route.path});calendarMap.add([line,marker]);}if(calendarRouteOverlays.length&&!document.querySelector("#visits .map-selected"))fitCalendarView();scheduleCalendarLayout();if(failed){status.textContent=(status.hidden?"":status.textContent+" · ")+"部分驾车路线无法规划";status.hidden=false;}}
+ try{await new Promise((resolve,reject)=>{let finished=false;const timer=setTimeout(()=>{if(!finished){finished=true;reject(new Error("路线服务超时"));}},12000);try{useAmapPlugins("AMap.Driving",()=>{if(!finished){finished=true;clearTimeout(timer);resolve();}});}catch(error){clearTimeout(timer);finished=true;reject(error);}});if(!live())return;const routes=await Promise.all(pairs.map(pair=>drivingRoute(pair[0],pair[1])));if(!live())return;let failed=0;for(const route of routes){if(!route){failed++;continue;}const line=new AMap.Polyline({path:route.path,isOutline:true,outlineColor:"#ffffff",borderWeight:2,strokeWeight:5,strokeOpacity:.9,strokeColor:"#338dd3",lineJoin:"round",zIndex:20});const node=document.createElement("div"),chip=document.createElement("span");node.className="calendar-route-time";chip.className="calendar-route-chip";chip.textContent=routeDuration(route.time);node.append(chip);const marker=new AMap.Marker({position:route.path[Math.floor(route.path.length/2)],content:node,offset:new AMap.Pixel(0,0),zIndex:130});calendarRouteOverlays.push(line,marker);calendarRouteLabels.push({node,marker,path:route.path});calendarMap.add([line,marker]);}if(calendarRouteOverlays.length&&!document.querySelector("#visits .map-selected"))fitCalendarView();scheduleCalendarLayout();if(failed){status.textContent=(status.hidden?"":status.textContent+" · ")+"部分驾车路线无法规划";status.hidden=false;}}
  catch{if(live()){status.textContent=(status.hidden?"":status.textContent+" · ")+"驾车路线暂不可用";status.hidden=false;}}
 }
 async function updateCalendarMap(){
@@ -2802,7 +2889,7 @@ const atlas=(()=>{
  let selectedPin='',pins=[],origin=null,choosing=false,geoBusy=false,originChoices=[],originQuery=0,originTimer=0;
  let drawState='',drawBag=new Set(),autoDraw=false,routeBusy=false,routeUnknown=[],mapPendingHere=false;
  let away=false,drive=false,sessionViewport=null,yearVisits=[],reportYear=0,nearNotice='',mapFault=false;
- const converted=new Map(),nearCache=new Map(),routeCache=new Map();
+ const converted=new Map(),nearCache=new Map();
  const activeStore=()=>list.find(p=>p.key===current);
  // 筛选和收藏仅针对地图，演示与真实收藏分开。
  let district='',hotRows=[],queryTimer=0;
@@ -2852,7 +2939,7 @@ const atlas=(()=>{
   else if(mode==='foot'){clearChoices();update()}
  }
  function changeSource(demo,stars=[]){
-  demoActive=demo;
+  hhxRoutes.clear();demoActive=demo;
   ++heatRequest;++positionSeq;clearTimeout(originTimer);++originQuery;
   sessionViewport=null;calendarTrip=null;geoBusy=false;origin=null;firstLocate=true;autoDraw=false;
   away=drive=choosing=routeBusy=mapPendingHere=false;
@@ -3507,7 +3594,7 @@ function initMap(useReal){
    try{start(done)}catch{done(null)}
   });
  }
- const plugin=name=>callbackResult(done=>AMap.plugin([name],()=>done(true)));
+ const plugin=name=>callbackResult(done=>useAmapPlugins([name],()=>done(true)));
  function memo(cache,key,get,ms){
   const old=cache.get(key);
   if(old&&Date.now()-old.time<ms)return old.promise;
@@ -3527,14 +3614,9 @@ function initMap(useReal){
    });
   }),300000);
  }
- function driveSeconds(start,end){
-  const key=coord(start).join(',')+'>'+coord(end).join(',');
-  return memo(routeCache,key,()=>callbackResult(done=>{
-   new AMap.Driving({policy:0}).search(coord(start),coord(end),(state,res)=>{
-    const seconds=state==='complete'?res?.routes?.[0]?.time:null;
-    done(seconds!=null&&seconds!==''&&Number.isFinite(+seconds)&&+seconds>=0?+seconds:null);
-   });
-  },12000),180000);
+ async function driveSeconds(start,end){
+  const route=await planDrivingRoute(coord(start),coord(end));
+  return route?.time??null;
  }
  function buildCandidates(rows,pois,base){
   const groups=aggregate(rows);
@@ -4014,7 +4096,7 @@ function infoCard(p){
     case 'distance':drive=false;findChanged();break;
     case 'searchAgain':nearCache.clear();findChanged();break;
     case 'prefill':if(activeStore())prefill(activeStore());break;
-    case 'estimate':if(!pendingDrive.length){pendingDrive=routeUnknown.splice(0);routeCache.clear()}estimate(heatRequest);break;
+    case 'estimate':if(!pendingDrive.length){pendingDrive=routeUnknown.splice(0);hhxRoutes.clear()}estimate(heatRequest);break;
     case 'origin':openOrigins();break;
     case 'locate':locate();break;
     case 'pick':
