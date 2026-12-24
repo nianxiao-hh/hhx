@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff9f2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./hhx-192.png">
-<title>HHX v1.67</title>
+<title>HHX v2.0</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -1254,10 +1254,68 @@ body.kitchen-theme #hhxModules>div {background:#edf3ef}
 body.kitchen-theme #hhxModules button {color:#596e64}
 body.kitchen-theme #hhxModules [data-id=kitchen][aria-selected=true] {color:#126448;box-shadow:0 1px 5px #17483317}
 body.kitchen-theme #hhxModules #exitDemo {background:#d9efe4;color:#155941}
+</style><style>
+html:not(.hx-ready) body>:not(#hxGate,#hxToast){display:none!important}
+#hxGate{position:fixed;inset:0;z-index:10001;display:flex;overflow:auto;padding:24px 21px;background:radial-gradient(120% 75% at 90% -10%,#d9eae3 0%,transparent 83%),linear-gradient(157deg,#f7f8f4,#f1f4ee 66%,#f7ede1);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#193e33}
+#hxGate[hidden],#hxToast[hidden]{display:none!important}
+#hxGate *{box-sizing:border-box}
+#hxGate .hx-shell{background:#fffffff2;width:min(100%,378px);margin:auto;padding:clamp(20px,6vw,32px);box-shadow:0 22px 66px #254c3710,0 1px 2px #254c3709;border-radius:24px;border:1px solid white}
+#hxGate .hx-word,#hxGate .hx-field{display:flex;align-items:center;gap:11px}
+#hxGate .hx-word img{border-radius:12px}
+#hxGate .hx-word b{font-size:20px;letter-spacing:2px}
+#hxGate button,#hxGate input,#hxGate select{font:inherit;border:0;outline:0;color:inherit;appearance:none;background:none;margin:0;cursor:pointer}
+#hxGate button{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:10px}
+#hxGate #hxGuide{margin-left:auto;background:#edf5ee}
+#hxGate svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#hxGate .hx-intro{margin:24px 0}
+#hxGate h1{margin:0 0 3px;font-size:26px;color:#183c32}
+#hxGate p{margin:0;color:#62766b;font-size:13px}
+#hxGate label{font-weight:600;font-size:13px;display:block;margin:15px 0 6px}
+#hxGate .hx-field{border:1px solid #dce5df;border-radius:11px;background:#fcfdfb;position:relative}
+#hxGate .hx-field:focus-within,#hxGate button:focus-visible{outline:2px solid #98baab}
+#hxGate .hx-field>svg{position:absolute;right:13px}
+#hxGate .hx-field button{position:absolute;right:4px;color:#6c8176}
+#hxGate .hx-field input,#hxGate .hx-field select{padding:0 45px 0 13px;min-width:0;width:100%;height:45px;font-size:16px}
+#hxGate #hxSubmit,#hxGate #hxCloseGuide{width:100%;background:#24624e;color:white;font-size:16px;font-weight:600;margin:24px 0 0;height:46px}
+#hxGate #hxSubmit:disabled{opacity:.58}
+#hxGate #hxSample{display:block;text-align:center;margin-top:17px;font-weight:600;color:#37705c;text-decoration:none}
+#hxGate #hxNotice:not(:empty){margin-top:10px;text-align:center;font-size:13px;color:#9c432d}
+#hxGate dialog{width:min(90%,360px);border:0;border-radius:18px;padding:24px;margin:auto}
+#hxGate dialog p{margin-top:15px}
+#hxGate dialog::backdrop{background:#13251f61}
+#hxToast{position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:min(400px,92%);background:#172e29f5;color:white;z-index:10020;font-size:13px;border-radius:11px;padding:10px 14px;text-align:center;width:max-content;pointer-events:none}
+#hhxFood #deviceStatus[data-problem=true],#deviceState[data-problem=true]{color:#b25029}
+#manage>.manage-shell{display:none!important}
+.hx-native{margin-top:10px;font:inherit}
+.hx-native>summary{display:flex;align-items:center;gap:5px;padding:10px 12px;margin:6px auto 8px;font-size:13px;background:var(--surface,#fff);color:var(--text,#34493f);font-weight:600;border:1px solid var(--line,#e1e9e5);border-radius:10px;cursor:pointer}
+.hx-native>summary:after{content:"⌄";margin-left:auto;font-size:16px}
+.hx-native[open]>summary:after{content:"⌃"}
+.hx-native>summary::-webkit-details-marker{display:none}
+.hx-native button.hxa{border:1px solid var(--line,#e1e9e5);border-radius:10px;background:white;padding:10px;margin-right:6px}
+#hhxFood :is(.data-table,.stats-table,.manager-table) :is(th,td){padding:9px 7px;text-align:center;vertical-align:middle;font-size:12px}
+#hhxFood :is(.data-table,.stats-table,.manager-table) th{white-space:nowrap;font-weight:600}
+#hhxFood :is(.data-pager,.stats-pagination) button{display:inline-grid;place-items:center;padding:0;min-width:30px;height:32px;border-radius:7px}
+@media(max-width:355px){#hxGate p{font-size:12px}}
 </style></head>
 <body>
+<div id="hxGate">
+ <section class="hx-shell">
+  <div class="hx-word"><img src="./hhx-192.png" alt="" width="43" height="43"><b>HHX</b><button type="button" id="hxGuide" title="添加到桌面" aria-label="添加到桌面"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 10h6m-3-3v6m-1 5h2"/></svg></button></div>
+  <div class="hx-intro"><h1>家庭空间</h1><p>美食地图　家庭厨房　出行　备忘录</p></div>
+  <form id="hxLogin" method="post">
+   <label for="hxName">家庭账号</label><div class="hx-field"><select id="hxName" name="username" autocomplete="username" required></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+   <label for="hxPass">登录密码</label><div class="hx-field"><input type="password" id="hxPass" autocomplete="current-password" placeholder="请输入密码" required><button type="button" aria-label="显示或隐藏密码" id="hxEye"><svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <button id="hxSubmit" type="submit" disabled>登录</button>
+   <div id="hxNotice" role="status"></div>
+  </form>
+  <a href="?demo=1" id="hxSample">体验演示数据</a>
+ </section>
+ <dialog id="hxGuideDialog"><h2>添加到主屏幕</h2><p><b>iPhone</b><br>用 Safari 打开，轻点分享按钮，选择「添加到主屏幕」。</p><p><b>安卓</b><br>用浏览器打开，在菜单中选择「安装应用」或「添加到主屏幕」。</p><p><b>微信</b><br>点击右上角菜单，选择「在浏览器打开」。</p><button id="hxCloseGuide">知道了</button></dialog>
+</div>
+<div id="hxToast" role="status" hidden></div>
+
 <main class="shell">
-  <header class="top"><button id="deviceStatus" title="数据空间和同步"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span id="deviceState">本机保存</span></button><span class="top-profile"><span class="top-avatar" id="userBadge">H</span><button id="userToggle" aria-label="点击切换用户">hanhan</button></span></header>
+  <header class="top"><button id="deviceStatus" title="数据空间和同步"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span id="deviceState">同步中</span></button><span class="top-profile"><span class="top-avatar" id="userBadge">H</span><button id="userToggle" aria-label="账号与密码">hanhan</button></span></header>
   <div class="content">
     <section class="page active" id="record">
       <aside id="foodFlash" aria-label="去年今日" hidden></aside>
@@ -1523,34 +1581,35 @@ body.kitchen-theme #hhxModules #exitDemo {background:#d9efe4;color:#155941}
         <div class="atlas-fine">全年 · 全部城市　可长按保存</div>
       </dialog>
     </section>
-    <section class="page" id="manage"><div class="manage-shell"><div class="manager-heading"><strong>数据管理</strong></div><div class="sync-strip">
- <button id="cloudOpen"><svg viewBox="0 0 24 24"><path d="M6 18h12a4.5 4.5 0 1 0-1-9A6 6 0 0 0 5.5 10 4 4 0 0 0 6 18Z"/></svg><span>云同步<small id="syncSub">本机</small></span></button>
- <button id="homesOpen"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>家的地址</button>
- <button id="previewSwitch"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4ZM8 21h8m-4-4v4m-2-13 5 3-5 3z"/></svg><span id="previewCaption">演示数据</span></button>
-</div>
-<dialog id="cloudCenter" aria-label="管理云同步">
- <div class="sync-head"><strong>云同步</strong><button id="closeSync" aria-label="关闭">×</button></div>
- <div class="sync-overview"><b id="connectionState">本机保存</b><small id="connectionText"></small></div>
- <div id="syncGuest">
-  <label for="deviceKey">私人连接码</label>
-  <div class="sync-line"><input type="password" id="deviceKey" maxlength="36" placeholder="输入设备连接码" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="primary" id="bindDevice">连接</button></div>
-  <p>首次连接也可用手机相机扫描私人连接卡。连接后自动同步。</p>
- </div>
- <div id="syncMember" hidden>
-  <div class="sync-line"><button id="manualSync" class="primary">立即同步</button><button id="unbind">断开连接</button></div>
-  <div id="versionConflict" hidden><p>两端都有修改。请选择要保留的版本，替换前会保留备份。</p><div class="sync-line"><button id="useRemote">使用云端</button><button id="useLocal">使用本机</button></div></div>
-  <button id="remoteCopies">云端历史版本</button>
-  <section id="historyPane" hidden><div id="historyList"></div><div class="sync-line"><button id="pickAll">全选本页</button><button id="deleteCopies">删除选中</button></div></section>
- </div>
- <div class="sync-line"><button id="downloadState">导出本机数据</button><button id="legacyExport" hidden>导出旧版数据</button></div>
- <p id="cloudNote" role="status"></p>
-</dialog>
-<div class="manage-tabs" id="manageTabs"><button class="active" data-manage="archive">记录</button><button data-manage="backups">备份</button><button data-manage="logs">日志</button><button data-manage="account">用户</button></div>
-<div class="section manage-panel" data-manage-panel="archive"><div class="row between"><div class="manage-title-group"><h2 class="section-title">用餐记录</h2><span class="manage-meta" id="archiveCount"></span></div></div><div class="archive-filter"><label class="archive-date" for="archiveFrom"><span class="archive-date-hint">开始日期</span><input id="archiveFrom" type="date" placeholder="开始日期" aria-label="开始日期"></label><label class="archive-date" for="archiveTo"><span class="archive-date-hint">结束日期</span><input id="archiveTo" type="date" placeholder="结束日期" aria-label="结束日期"></label><input id="archiveSearch" type="search" placeholder="搜索商圈、店名、菜系" aria-label="搜索商圈、店名、菜系"><button class="mini-icon" id="archiveClear" aria-label="清空查询">×</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>日期</th><th>店铺</th><th>菜系</th><th>金额</th><th>编辑</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div class="manager-pager" id="archivePager"></div></div>
-<div class="section manage-panel" id="backupSection" data-manage-panel="backups" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">备份管理</h2><small class="manage-meta" id="backupCount"></small></div><div class="backup-toolbar"><button class="mini-icon" id="refreshBackups" aria-label="刷新备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button><button class="mini-icon" id="createBackup" aria-label="创建备份">＋</button><button class="mini-icon" id="backupSelectMode" aria-label="选择备份" title="批量选择"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="9" height="9" rx="2"/><path d="m6 8.5 1.5 1.5L10 7M15.5 6h5M15.5 10h5M4 17h16M4 20h12"/></svg></button></div><div class="backup-selection" id="backupSelectionTools" hidden><label><input type="checkbox" id="selectAllBackups"> 全选</label><button class="mini-icon" id="backupCancel" aria-label="取消选择">×</button><button class="backup-delete" id="delete" aria-label="删除所选备份" title="删除所选"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 12a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7m4 4v6m4-6v6"/></svg></button></div></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>备份日期</th><th>类型</th><th>操作</th></tr></thead><tbody id="backupList"></tbody></table></div><div class="manager-pager" id="backupPager"></div></div>
-<div class="section manage-panel" data-manage-panel="logs" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">操作日志</h2><small class="manage-meta" id="logCount"></small></div><button class="mini-icon" id="refreshLogs" aria-label="刷新日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.9-2.3L20 12M4 12l2.5 5.3A7 7 0 0 0 18.4 15"/></svg></button></div><div class="log-filters"><label>月份<input id="logMonth" type="month"></label><label>模块<select id="logModule"><option value="">全部</option><option>记录</option><option>店铺</option><option>商圈</option><option>备份</option><option>用户</option></select></label><label>结果<select id="logResult"><option value="">全部</option><option>完成</option><option>失败</option><option>待处理</option></select></label></div><input class="manage-search" id="logSearch" type="search" placeholder="关键词" aria-label="搜索日志"><details class="log-range"><summary>按日期进一步筛选</summary><div class="archive-filter"><label>开始<input id="logFrom" type="date"></label><label>结束<input id="logTo" type="date"></label></div></details><div id="logList"></div><div class="manager-pager" id="logPager"></div></div>
-<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div class="manage-title-group"><h2 class="section-title">用户管理</h2><small class="manage-meta" id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.56</footer>
-<dialog id="backupPreview" class="receipt-dialog"><div class="receipt-dialog-head"><strong>备份内容</strong><button class="mini-icon" id="closeBackupPreview" aria-label="关闭">×</button></div><div id="backupIdentity" class="backup-identity"></div><div id="backupOverview" class="backup-overview"></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>日期</th><th>店铺</th><th>金额</th></tr></thead><tbody id="backupContents"></tbody></table></div><div class="manager-pager" id="backupContentsPager"></div><div class="preview-actions"><button class="detail-save" id="restoreBackup">恢复备份</button></div></dialog></section>
+<section class="page" id="manage"><hhx-manager app="food"></hhx-manager>
+    <div class="hx-native"><button class="hxa" id="openHomeBook">家的地址</button><button class="hxa" id="openFoodTable">店铺与商圈</button></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </div>
   <nav class="bottom-nav" aria-label="主导航">
     <div class="tab-buttons">
@@ -1559,12 +1618,12 @@ body.kitchen-theme #hhxModules #exitDemo {background:#d9efe4;color:#155941}
       <button data-page="atlas" aria-label="美食地图" title="美食地图"><svg viewBox="0 0 24 24"><path d="m3 6 5-2 8 2 5-2v15l-5 2-8-2-5 2ZM8 4v15M16 6v15"/></svg></button>
       <button data-page="stats" aria-label="统计"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
       <button data-page="data" aria-label="数据整理"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></button>
-      <button data-page="manage" aria-label="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.8-.6a8 8 0 0 1-1.5.9L16 21h-3l-.3-2.1a8 8 0 0 1-1.6-.9l-1.8.6-1.4-2.4 1.5-1.2a8 8 0 0 1 0-1.8L7.9 12l1.4-2.4 1.8.6a8 8 0 0 1 1.6-.9L13 7h3l.3 2.1a8 8 0 0 1 1.5.9l1.8-.6L21 11.8 19.5 13a8 8 0 0 1-.1 2Z" transform="translate(-2 -2) scale(1.16)"/></svg></button>
+      <button data-page="manage" aria-label="管理"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.8-.6a8 8 0 0 1-1.5.9L16 21h-3l-.3-2.1a8 8 0 0 1-1.6-.9l-1.8.6-1.4-2.4 1.5-1.2a8 8 0 0 1 0-1.8L7.9 12l1.4-2.4 1.8.6a8 8 0 0 1 1.6-.9L13 7h3l.3 2.1a8 8 0 0 1 1.5.9l1.8-.6L21 11.8 19.5 13a8 8 0 0 1-.1 2Z" transform="translate(-2 -2) scale(1.16)"/></svg></button>
     </div>
   </nav>
   <div class="toast" id="toast" aria-live="polite"></div>
 </main>
-<script>
+<script type="text/hhx">
 const fullDemo = new URLSearchParams(location.search || "").get("demo") === "1";
 function demoWindow(section = 'food') {
   const url = new URL(location.href);
@@ -1574,18 +1633,18 @@ function demoWindow(section = 'food') {
   else window.open(url.href, "_blank", "noopener");
 }
 const homes=[];
-let pairingCode='';
-if(!fullDemo&&/^#pair=[A-Za-z0-9_-]{24}$/.test(location.hash||'')){
- pairingCode=location.hash.slice(6);
- history.replaceState(null,'',location.pathname+location.search);
-}
+if(location.hash.startsWith('#pair='))history.replaceState(null,'',location.pathname+location.search);
+
+
+
+
 document.querySelector('.shell').inert=true;
 let demoActive=false;
-document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.67";
-let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
+document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{Household.remember("food",button.dataset.page);document.querySelectorAll(".tab-buttons button").forEach(item=>{item.classList.toggle("active",item===button);if(item===button)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current")});document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
+const APP_VERSION="v2.0";
+let activeUser=Household.user.name;const users=Household.accounts.map(x=>x.name);
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
-document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
+document.getElementById("userToggle").onclick=()=>Household.openAdmin("food","account");
 document.getElementById("mealOptions").addEventListener("click",event=>{const button=event.target.closest(".meal");if(button)document.querySelectorAll(".meal").forEach(item=>item.classList.toggle("active",item===button));});
 document.getElementById("cuisineOptions").addEventListener("click",event=>{const remove=event.target.closest("[data-remove-cuisine]");if(remove){event.stopPropagation();const active=remove.closest(".custom-cuisine").querySelector(".pill").classList.contains("active");remove.closest(".custom-cuisine").remove();if(active)document.querySelector("#cuisineOptions .pill:not(.cuisine-add):not(.cuisine-edit)").classList.add("active");if(!document.querySelector("#cuisineOptions .custom-cuisine"))setCuisineEditing(false);return;}const button=event.target.closest(".pill:not(.cuisine-add):not(.cuisine-edit)");if(button)document.querySelectorAll(".cuisines .pill:not(.cuisine-add):not(.cuisine-edit)").forEach(item=>item.classList.toggle("active",item===button));});
 const dianpingCheckin=document.getElementById("dianpingCheckin");dianpingCheckin.addEventListener("click",()=>{const active=dianpingCheckin.getAttribute("aria-checked")!=="true";dianpingCheckin.setAttribute("aria-checked",String(active));dianpingCheckin.classList.toggle("active",active);});
@@ -2125,7 +2184,7 @@ function renderStatsTables(){const [yearText,monthText]=document.getElementById(
 document.getElementById("statsMonth").addEventListener("change",()=>{const value=document.getElementById("statsMonth").value;if(value){document.getElementById("rangeDate").value=value+"-01";selectStatsRange();}});
 document.querySelectorAll("#rankTabs button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("#rankTabs button").forEach(item=>item.classList.toggle("active",item===button));rankPageIndex=0;renderRanking(button.dataset.rank);}));
 document.getElementById("dataSearch").addEventListener("input",()=>{restaurantPage=0;mallPage=0;renderDataLists();});document.getElementById("dataSort").addEventListener("change",()=>{restaurantPage=0;mallPage=0;renderDataLists();});
-const backupSection=document.getElementById("backupSection"),backupList=document.getElementById("backupList"),backupTools=document.getElementById("backupSelectionTools"),backupSelectMode=document.getElementById("backupSelectMode");
+
 document.getElementById("dayReceipt").addEventListener("click",()=>{const selectedDate=selected,records=simulatedRecords.filter(r=>r.date===selectedDate).sort((a,b)=>a.time.localeCompare(b.time));if(!records.length){toast("所选日期暂无用餐记录");return;}renderReceipt(records,selectedDate);document.getElementById("receiptDialog").showModal();});
 document.getElementById("rankFirst").addEventListener("click",()=>{rankPageIndex=0;renderRanking(document.querySelector("#rankTabs button.active").dataset.rank);});document.getElementById("rankLast").addEventListener("click",()=>{rankPageIndex=Math.max(0,Math.ceil(rankingRows(document.querySelector("#rankTabs button.active").dataset.rank).length/5)-1);renderRanking(document.querySelector("#rankTabs button.active").dataset.rank);});document.getElementById("rankGo").addEventListener("click",()=>{const pages=Math.max(1,Math.ceil(rankingRows(document.querySelector("#rankTabs button.active").dataset.rank).length/5));rankPageIndex=Math.max(0,Math.min(pages-1,(Number(document.getElementById("rankJump").value)||1)-1));renderRanking(document.querySelector("#rankTabs button.active").dataset.rank);});document.getElementById("rankPrev").addEventListener("click",()=>{if(rankPageIndex>0){rankPageIndex--;renderRanking(document.querySelector("#rankTabs button.active").dataset.rank);}});document.getElementById("rankNext").addEventListener("click",()=>{rankPageIndex++;renderRanking(document.querySelector("#rankTabs button.active").dataset.rank);});
 function selectStatsRange(){
@@ -2136,35 +2195,40 @@ function selectStatsRange(){
  renderStatsTables();
  const hasScopeRows=simulatedRecords.some(matchesMealScope);
  const d=new Date(value+"T00:00:00"),mode=document.querySelector("#rangeTabs .active").dataset.range;for(const [id,kind] of [["weekRows","week"],["monthRows","month"],["yearRows","year"]])document.getElementById(id).closest(".section").hidden=!hasScopeRows||mode!==kind;let start,end,label;if(mode==="week"){start=new Date(d);start.setDate(d.getDate()-(d.getDay()+6)%7);end=new Date(start);end.setDate(start.getDate()+6);label=dateKey(start)+" ~ "+dateKey(end);}else if(mode==="month"){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0);label=d.getFullYear()+"年"+(d.getMonth()+1)+"月";}else if(mode==="year"){start=new Date(d.getFullYear(),0,1);end=new Date(d.getFullYear(),11,31);label=d.getFullYear()+"年";}else{start=new Date(1900,0,1);end=new Date(9999,11,31);label="全部";}renderStatsDetail(start,end,label);}
-document.querySelectorAll("#rangeTabs button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("#rangeTabs button").forEach(x=>x.classList.toggle("active",x===button));selectStatsRange();}));document.getElementById("rangeDate").addEventListener("change",()=>{const value=document.getElementById("rangeDate").value;if(value){document.getElementById("statsMonth").value=value.slice(0,7);selectStatsRange();}});let archivePageIndex=0;function renderArchives(){const from=document.getElementById("archiveFrom").value,to=document.getElementById("archiveTo").value,query=document.getElementById("archiveSearch").value.trim().toLowerCase(),rows=simulatedRecords.filter(r=>(!from||r.date>=from)&&(!to||r.date<=to)&&[r.restaurant,r.mall,r.cuisine].some(value=>String(value||"").toLowerCase().includes(query))).sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));document.getElementById("archiveCount").textContent=rows.length+" 条";archivePageIndex=renderPager("archivePager",archivePageIndex,rows.length,"archive");document.getElementById("archiveRows").innerHTML=rows.slice(archivePageIndex*5,archivePageIndex*5+5).map((r,index)=>{const display=restaurantDisplayInfo(r);return '<tr><td>'+(archivePageIndex*5+index+1)+'</td><td>'+escapeText(r.date)+'</td><td><b>'+escapeText(display.name)+'</b>'+(display.detail?'<small class="archive-mall">'+escapeText(display.detail)+'</small>':'')+'</td><td>'+escapeText(r.cuisine||"—")+'</td><td>'+money(Number(r.total)||0)+'</td><td><button class="mini-icon archive-edit" data-record-id="'+escapeText(r.id)+'" aria-label="编辑记录">✎</button></td></tr>';}).join("")||'<tr><td colspan="6">暂无记录</td></tr>';}function syncArchiveDateHints(){["archiveFrom","archiveTo"].forEach(id=>{const input=document.getElementById(id);input.closest(".archive-date").classList.toggle("has-value",Boolean(input.value));});}syncArchiveDateHints();["archiveFrom","archiveTo","archiveSearch"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{syncArchiveDateHints();archivePageIndex=0;renderArchives();}));["archiveFrom","archiveTo"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{syncArchiveDateHints();archivePageIndex=0;renderArchives();}));document.getElementById("archivePager").addEventListener("click",event=>{const button=event.target.closest("[data-pager]");if(button){archivePageIndex=button.dataset.go?Math.max(0,(Number(button.closest(".manager-pager").querySelector("input").value)||1)-1):Number(button.dataset.page);renderArchives();}});
-document.getElementById("archiveRows").addEventListener("click",event=>{const button=event.target.closest(".archive-edit");if(!button)return;const r=simulatedRecords.find(item=>String(item.id)===button.dataset.recordId);if(!r)return;selected=r.date;viewMonth=new Date(r.date+"T00:00:00");renderCalendar();renderDay();const index=(meals[r.date]||[]).findIndex(item=>item[6]===r);if(index>=0)document.querySelector('#visits [data-edit="'+index+'"]').click();});
-/* HHX 本地管理交互 */
-const auditEntries=[],backupEntries=[],backupSelected=new Set();let logPageIndex=0,backupPageIndex=0,backupContentPage=0,previewBackup=null,editingUser=null;
-function refreshCurrentUser(){document.getElementById("userToggle").textContent=activeUser;document.getElementById("userBadge").textContent=activeUser.slice(0,1).toUpperCase();document.getElementById("manageCurrentUser").textContent="当前用户 · "+activeUser;}
-function audit(module,action,detail,result="完成"){auditEntries.unshift({time:new Date(),module,action,detail,result,user:activeUser});logPageIndex=0;renderLogs();persistRecords();}
-function renderLogs(){const q=document.getElementById("logSearch").value.trim().toLowerCase(),month=document.getElementById("logMonth").value,from=document.getElementById("logFrom").value,to=document.getElementById("logTo").value,module=document.getElementById("logModule").value,result=document.getElementById("logResult").value,rows=auditEntries.filter(e=>{const date=dateKey(e.time);return (!month||date.startsWith(month))&&(!from||date>=from)&&(!to||date<=to)&&(!module||e.module===module)&&(!result||e.result===result)&&[e.action,e.detail,e.user].join(" ").toLowerCase().includes(q);});document.getElementById("logCount").textContent=rows.length+" 条";logPageIndex=renderPager("logPager",logPageIndex,rows.length,"log");document.getElementById("logList").innerHTML=rows.slice(logPageIndex*5,logPageIndex*5+5).map(e=>'<details class="log-entry"><summary><b>'+escapeText(e.module+' · '+e.action)+'</b><small>'+escapeText(e.result)+'</small></summary><div class="log-detail">'+escapeText(e.time.toLocaleString("zh-CN",{hour12:false}))+' · '+escapeText(e.user)+'<br>'+escapeText(e.detail)+'</div></details>').join("")||'<div class="empty-state">暂无日志</div>';}
-function makeSnapshot(type){const item={id:"backup-"+Date.now()+"-"+Math.random().toString(36).slice(2),time:new Date(),type,state:JSON.stringify({records:simulatedRecords,homes,places,users,activeUser,dishRatings,customAttendees})};backupEntries.unshift(item);backupPageIndex=0;return item;}
-function setBackupSelection(enabled){backupSection.classList.toggle("backup-mode",enabled);backupTools.hidden=!enabled;document.querySelector(".backup-toolbar").hidden=enabled;backupSelectMode.hidden=enabled;backupSelected.clear();document.getElementById("selectAllBackups").checked=false;renderBackupPage();}
-function renderBackupPage(){document.getElementById("backupCount").textContent=backupEntries.length+" 份";backupPageIndex=renderPager("backupPager",backupPageIndex,backupEntries.length,"backup");backupList.innerHTML=backupEntries.slice(backupPageIndex*5,backupPageIndex*5+5).map(item=>'<tr data-backup-id="'+escapeText(item.id)+'"><td><input class="backup-select" type="checkbox" '+(backupSelected.has(item.id)?'checked':'')+' aria-label="选择备份"> '+escapeText(item.time.toLocaleString("zh-CN",{hour12:false}))+'</td><td>'+escapeText(item.type)+'</td><td><div class="backup-actions"><button data-backup-action="preview" aria-label="预览备份" title="预览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button><button data-backup-action="restore" aria-label="恢复备份" title="恢复"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5"/></svg></button><button data-backup-action="delete" class="danger" aria-label="删除备份" title="删除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></td></tr>').join("")||'<tr><td colspan="3">暂无备份</td></tr>';}
-function renderBackupContents(){if(!previewBackup)return;const state=JSON.parse(previewBackup.state),records=[...state.records].sort((a,b)=>b.date.localeCompare(a.date)),dates=records.map(r=>r.date).sort();document.getElementById("backupIdentity").textContent=previewBackup.time.toLocaleString("zh-CN",{hour12:false})+" · "+previewBackup.type;document.getElementById("backupOverview").innerHTML='<span>记录<b>'+records.length+' 条</b></span><span>用户<b>'+state.users.length+' 人</b></span><span>最早<b>'+escapeText(dates[0]||"—")+'</b></span><span>最近<b>'+escapeText(dates.at(-1)||"—")+'</b></span>';backupContentPage=renderPager("backupContentsPager",backupContentPage,records.length,"backupContent");document.getElementById("backupContents").innerHTML=records.slice(backupContentPage*5,backupContentPage*5+5).map(r=>'<tr><td>'+escapeText(r.date)+'</td><td>'+escapeText(r.restaurant)+'</td><td>'+money(Number(r.total)||0)+'</td></tr>').join("")||'<tr><td colspan="3">暂无记录</td></tr>';}
-function previewItem(item){previewBackup=item;backupContentPage=0;renderBackupContents();document.getElementById("backupPreview").showModal();}
-function restoreItem(item){let state;try{state=JSON.parse(item.state);if(!Array.isArray(state.records)||!Array.isArray(state.places)||!Array.isArray(state.users)||!state.users.length)throw Error("invalid");}catch{audit("备份","恢复失败","备份内容无效","失败");toast("备份内容无效");return;}if(!window.confirm("恢复备份将替换当前数据，并先创建一份备份。继续吗？"))return;makeSnapshot("恢复前");if(Array.isArray(state.customAttendees)){customAttendees=[...new Set(state.customAttendees.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()))].filter(x=>!attendeeDefaults.some(y=>y.toLowerCase()===x.toLowerCase()));selectedAttendees.clear();attendeeEditing=false;persistAttendees();renderAttendees();}if(state.dishRatings&&typeof state.dishRatings==="object"&&!Array.isArray(state.dishRatings)){for(const key of Object.keys(dishRatings))delete dishRatings[key];for(const [key,value] of Object.entries(state.dishRatings)){if(typeof value==="number"&&Number.isFinite(value)&&value>=0&&value<=5)dishRatings[key]=value;}saveDishRatings();}editingRecord=null;editDefaults=null;document.getElementById("save").setAttribute("aria-label","保存记录");homes.splice(0,homes.length,...(state.homes||[]));homeMeals.reset();homeMeals.refresh();simulatedRecords.splice(0,simulatedRecords.length,...state.records);places.splice(0,places.length,...state.places);users.splice(0,users.length,...state.users);activeUser=users.includes(state.activeUser)?state.activeUser:users[0];Object.keys(meals).forEach(key=>delete meals[key]);for(const r of simulatedRecords)(meals[r.date]||(meals[r.date]=[])).push([mealIcons[r.mealType]||"🍽️",r.mealType,r.time,r.restaurant,r.cuisine,r.total,r]);Object.values(meals).forEach(items=>items.sort((a,b)=>a[2].localeCompare(b[2])));rebuildCalendarMarks();renderCalendar();renderDay();selectStatsRange();selectedRestaurant="";selectedMall="";renderDataLists();renderRestaurantDetail();renderMallDetail();renderDishHistory();renderMallStores();renderArchives();refreshCurrentUser();renderUsers();renderBackupPage();if(document.getElementById("backupPreview").open)document.getElementById("backupPreview").close();audit("备份","恢复备份",item.time.toLocaleString("zh-CN"));toast("备份已恢复");}
-document.getElementById("archiveClear").addEventListener("click",()=>{["archiveFrom","archiveTo","archiveSearch"].forEach(id=>document.getElementById(id).value="");syncArchiveDateHints();archivePageIndex=0;renderArchives();});
-document.querySelectorAll("#manageTabs button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("#manageTabs button").forEach(item=>item.classList.toggle("active",item===button));document.querySelectorAll("[data-manage-panel]").forEach(panel=>panel.hidden=panel.dataset.managePanel!==button.dataset.manage);}));
-document.getElementById("refreshBackups").addEventListener("click",renderBackupPage);document.getElementById("createBackup").addEventListener("click",()=>{makeSnapshot("手动");renderBackupPage();audit("备份","创建备份","手动备份");toast("备份已创建");});backupSelectMode.addEventListener("click",()=>setBackupSelection(true));document.getElementById("backupCancel").addEventListener("click",()=>setBackupSelection(false));document.getElementById("selectAllBackups").addEventListener("change",event=>{backupSelected.clear();if(event.target.checked)backupEntries.forEach(x=>backupSelected.add(x.id));renderBackupPage();});
-backupList.addEventListener("change",event=>{const row=event.target.closest("[data-backup-id]");if(!row||!event.target.matches(".backup-select"))return;if(event.target.checked)backupSelected.add(row.dataset.backupId);else backupSelected.delete(row.dataset.backupId);document.getElementById("selectAllBackups").checked=backupEntries.length>0&&backupSelected.size===backupEntries.length;});
-backupList.addEventListener("click",event=>{const row=event.target.closest("[data-backup-id]");if(!row)return;const item=backupEntries.find(x=>x.id===row.dataset.backupId),action=event.target.closest("[data-backup-action]");if(action){if(action.dataset.backupAction==="preview")previewItem(item);else if(action.dataset.backupAction==="restore")restoreItem(item);else if(window.confirm("删除这份备份？")){backupEntries.splice(backupEntries.indexOf(item),1);backupSelected.delete(item.id);renderBackupPage();audit("备份","删除备份",item.time.toLocaleString("zh-CN"));}return;}if(backupSection.classList.contains("backup-mode")&&!event.target.matches("input")){const box=row.querySelector("input");box.checked=!box.checked;box.dispatchEvent(new Event("change",{bubbles:true}));}});
-let backupPressTimer;backupList.addEventListener("pointerdown",event=>{const row=event.target.closest("[data-backup-id]");if(!row||event.target.closest("button,input"))return;backupPressTimer=setTimeout(()=>{setBackupSelection(true);backupSelected.add(row.dataset.backupId);renderBackupPage();},500);});["pointerup","pointerleave","pointercancel"].forEach(type=>backupList.addEventListener(type,()=>clearTimeout(backupPressTimer)));
-document.getElementById("delete").addEventListener("click",()=>{if(!backupSelected.size){toast("请先选择备份");return;}if(!window.confirm("删除所选备份？"))return;const count=backupSelected.size;for(let i=backupEntries.length-1;i>=0;i--)if(backupSelected.has(backupEntries[i].id))backupEntries.splice(i,1);setBackupSelection(false);audit("备份","批量删除",count+" 份备份");toast("所选备份已删除");});
+document.querySelectorAll("#rangeTabs button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("#rangeTabs button").forEach(x=>x.classList.toggle("active",x===button));selectStatsRange();}));document.getElementById("rangeDate").addEventListener("change",()=>{const value=document.getElementById("rangeDate").value;if(value){document.getElementById("statsMonth").value=value.slice(0,7);selectStatsRange();}});
+const auditEntries=[];
+function renderArchives(){document.querySelector('hhx-manager[app=food]')?.render?.()}
+function refreshCurrentUser(){document.getElementById("userToggle").textContent=activeUser;document.getElementById("userBadge").textContent=activeUser.slice(0,1).toUpperCase()}
+function audit(module,action,detail,result="完成"){auditEntries.unshift({time:new Date(),module,action,detail,result,user:activeUser});auditEntries.length=Math.min(100,auditEntries.length);persistRecords()}
 function pagerClick(event,container,callback){const button=event.target.closest("[data-pager]");if(!button)return;const page=button.dataset.go?Math.max(0,(Number(container.querySelector("input").value)||1)-1):Number(button.dataset.page);callback(page);}
-document.getElementById("backupPager").addEventListener("click",event=>pagerClick(event,event.currentTarget,page=>{backupPageIndex=page;renderBackupPage();}));document.getElementById("backupContentsPager").addEventListener("click",event=>pagerClick(event,event.currentTarget,page=>{backupContentPage=page;renderBackupContents();}));document.getElementById("logPager").addEventListener("click",event=>pagerClick(event,event.currentTarget,page=>{logPageIndex=page;renderLogs();}));document.getElementById("closeBackupPreview").addEventListener("click",()=>document.getElementById("backupPreview").close());document.getElementById("restoreBackup").addEventListener("click",()=>{if(previewBackup)restoreItem(previewBackup);});["logMonth","logModule","logResult","logSearch","logFrom","logTo"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{logPageIndex=0;renderLogs();}));document.getElementById("refreshLogs").addEventListener("click",renderLogs);
-function renderUsers(){refreshCurrentUser();document.getElementById("userRows").innerHTML=users.map(name=>'<tr data-user="'+escapeText(name)+'"><td>'+escapeText(name)+'</td><td>'+(name===activeUser?'当前':'—')+'</td><td><div class="user-actions"><button data-user-action="edit" aria-label="编辑用户" title="编辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button><button data-user-action="delete" aria-label="删除用户" title="删除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></td></tr>').join("");}
-document.getElementById("addUser").addEventListener("click",()=>{editingUser=null;document.getElementById("userNameInput").value="";document.getElementById("userEditor").hidden=false;document.getElementById("userNameInput").focus();});document.getElementById("cancelUser").addEventListener("click",()=>document.getElementById("userEditor").hidden=true);
-document.getElementById("userRows").addEventListener("click",event=>{const button=event.target.closest("[data-user-action]"),row=event.target.closest("[data-user]");if(!button||!row)return;const name=row.dataset.user;if(button.dataset.userAction==="select"){activeUser=name;renderUsers();}else if(button.dataset.userAction==="edit"){editingUser=name;document.getElementById("userNameInput").value=name;document.getElementById("userEditor").hidden=false;}else{if(users.length===1){toast("至少保留一个用户");return;}if(!window.confirm("删除用户「"+name+"」？历史记录保留原用户名。"))return;users.splice(users.indexOf(name),1);if(activeUser===name)activeUser=users[0];renderUsers();audit("用户","删除用户",name);}});
-document.getElementById("saveUser").addEventListener("click",()=>{const name=document.getElementById("userNameInput").value.trim();if(!name){toast("请输入用户名");return;}if(users.some(x=>x.toLowerCase()===name.toLowerCase()&&x!==editingUser)){toast("用户名已存在");return;}if(editingUser!==null){const old=editingUser;users[users.indexOf(old)]=name;simulatedRecords.filter(r=>r.owner===old).forEach(r=>r.owner=name);if(activeUser===old)activeUser=name;audit("用户","修改用户",old+" → "+name);}else{users.push(name);audit("用户","新增用户",name);}document.getElementById("userEditor").hidden=true;renderUsers();});
-document.getElementById("userToggle").addEventListener("click",renderUsers);
+refreshCurrentUser();
 
-renderUsers();renderLogs();renderBackupPage();renderArchives();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 renderDataLists();initialForm=readFormSnapshot();selectStatsRange();updateTotal();
 const defaultTileUrl="https://tile.openstreetmap.org/{z}/{x}/{y}.png",defaultSearchUrl="https://nominatim.openstreetmap.org/search",searchCache=new Map();
 let mapProvider="amap",osmTileUrl=defaultTileUrl,osmSearchUrl=defaultSearchUrl,amapReady=false,leafletPromise=null,amapLoading=false,pickerMap=null,pickerMarker=null,calendarMap=null,calendarMarkers=[],calendarRouteOverlays=[],calendarRouteLabels=[],calendarEntries=[],calendarLayoutTimer=0,mapDraft=null,mapKind="shop",mapPending=null,searchGeneration=0,lastSearchAt=0,searchPending=false,mapGeneration=0;
@@ -2251,7 +2315,7 @@ document.getElementById("amapImportFile").addEventListener("change",async event=
 });
 function validServiceUrl(value,isTiles){try{const parsed=new URL(value.replace("{z}","0").replace("{x}","0").replace("{y}","0"));return parsed.protocol==="https:"&&(!isTiles||["{z}","{x}","{y}"].every(token=>value.includes(token)));}catch{return false;}}
 document.getElementById("connectMap").addEventListener("click",async()=>{if(amapLoading)return;const desired=document.getElementById("mapProvider").value,status=document.getElementById("mapKeyStatus");if(desired==="osm"){const tiles=document.getElementById("osmTiles").value.trim(),search=document.getElementById("osmSearch").value.trim();if(!validServiceUrl(tiles,true)||!validServiceUrl(search,false)){status.textContent="请填写有效的 HTTPS 地址，瓦片地址需包含 {z}、{x}、{y}";return;}destroyMaps();mapProvider="osm";osmTileUrl=tiles;osmSearchUrl=search;searchCache.clear();try{localStorage.setItem("hhx_map_service_config",JSON.stringify({provider:"osm",tiles,search}));}catch{}document.getElementById("mapConnection").textContent="OpenStreetMap";document.getElementById("mapKeyDialog").close();if(mapPending){const kind=mapPending;mapPending=null;openMapPicker(kind);}else if(document.getElementById("calendar").classList.contains("active"))updateCalendarMap();return;}
- const key=document.getElementById("amapKey").value.trim(),secret=document.getElementById("amapSecret").value.trim();if(key&&secret){try{localStorage.setItem("hhx_amap_credentials",JSON.stringify({key,securityJsCode:secret}));}catch{}}if(!amapReady&&(!key||!secret)){status.textContent="请填写 Key 和安全密钥";return;}amapLoading=true;document.getElementById("connectMap").disabled=true;status.textContent="正在连接…";try{await loadAmap(key,secret);destroyMaps();mapProvider="amap";document.getElementById("amapKey").value="";document.getElementById("amapSecret").value="";document.getElementById("mapConnection").textContent="高德地图";document.getElementById("mapConnection").hidden=true;document.getElementById("mapKeyDialog").close();if(mapPending){const kind=mapPending;mapPending=null;openMapPicker(kind);}else if(document.getElementById("calendar").classList.contains("active"))updateCalendarMap();}catch(error){status.textContent=mapError(error);document.getElementById("mapConnection").textContent="高德地图 · 连接失败";}finally{amapLoading=false;document.getElementById("connectMap").disabled=false;}});
+ const key=document.getElementById("amapKey").value.trim(),secret=document.getElementById("amapSecret").value.trim();if(!amapReady&&(!key||!secret)){status.textContent="请填写 Key 和安全密钥";return;}amapLoading=true;document.getElementById("connectMap").disabled=true;status.textContent="正在连接…";try{await loadAmap(key,secret);destroyMaps();mapProvider="amap";document.getElementById("amapKey").value="";document.getElementById("amapSecret").value="";document.getElementById("mapConnection").textContent="高德地图";document.getElementById("mapConnection").hidden=true;document.getElementById("mapKeyDialog").close();if(mapPending){const kind=mapPending;mapPending=null;openMapPicker(kind);}else if(document.getElementById("calendar").classList.contains("active"))updateCalendarMap();}catch(error){status.textContent=mapError(error);document.getElementById("mapConnection").textContent="高德地图 · 连接失败";}finally{amapLoading=false;document.getElementById("connectMap").disabled=false;}});
 function leafletMap(id){const map=L.map(id,{zoomControl:true}).setView([31.8206,117.2272],12);L.tileLayer(osmTileUrl,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);return map;}
 function markerNode(number,mock=false){const node=document.createElement("div");node.className="hhx-map-marker"+(mock?" mock":"");node.textContent=String(number);return node;}
 function leafletMarker(point,number){const node=markerNode(number,point.source==="模拟");return L.marker([Number(point.latitude),Number(point.longitude)],{icon:L.divIcon({html:node.outerHTML,className:"hhx-leaflet-marker",iconSize:[25,25],iconAnchor:[12,12]})});}
@@ -4482,64 +4546,68 @@ function resetHeatFilters(){
  atlas.filterChanged();
 }
 homeMeals.reset();
-// 正式状态持久化在本机；演示状态只存在于当前页面。版本不匹配时保留两端。
+// 正式数据经家庭账号同步，演示数据仅保留在当前页。
 const hhxCloud=(()=>{
- const $=id=>document.getElementById(id),root='https://hhx-map-service.nianxiao0807116159.chatgpt.site/hhx/v1/';
- const localKey='hhx_live_v156',accessKey='hhx_device_v1',copy=x=>JSON.parse(JSON.stringify(x));
- let restoring=true,ready=false,dirty=false,revision='',changes=0,cloudBusy=false,pending=false,conflict=false,syncTimer=0;
- let db=null,localQueue=Promise.resolve(),credential='',savedTime=0,parked=null,examples=null,cloudError='',localError=false;
- const uploaded=new Set(),codec=new Map();
- function read(key){try{return localStorage.getItem(key)}catch{return null}}
- const time=v=>v?new Date(v).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
- function show(msg=''){
-  const mode=demoActive?'demo':localError||cloudError||conflict?'warn':credential?'live':'';
-  const state=demoActive?'演示 · 退出不保存':localError?'本机保存失败':conflict?'版本冲突':cloudError?'同步异常':cloudBusy?'同步中':credential?(dirty?'待同步':'已连接'):'本机保存';
-  $('deviceStatus').dataset.state=mode;$('deviceState').textContent=state;
-  $('syncSub').textContent=demoActive?'已隔离':state;
-  $('cloudOpen').disabled=demoActive;$('previewSwitch').classList.toggle('active',demoActive);
-  $('previewCaption').textContent=demoActive?'退出演示':'全应用演示';
-  $('connectionState').textContent=state;
-  $('connectionText').textContent='正式数据 · '+simulatedRecords.length+' 条记录 · '+homes.length+' 个家'+(savedTime?' · 上次同步 '+time(savedTime):'');
-  $('cloudNote').textContent=msg||cloudError||(localError?'本机空间不足，请导出留存':'');
-  $('syncGuest').hidden=!!credential;$('syncMember').hidden=!credential;$('versionConflict').hidden=!conflict;
-  for(const id of ['bindDevice','manualSync','unbind','remoteCopies','useLocal','useRemote'])$(id).disabled=cloudBusy;
+ const $=id=>document.getElementById(id);
+ let ready=false,restoring=false;
+ function changed(){
+  if(!ready||restoring)return;
+  const x=auditEntries[0];
+  Household.set('food',snapshot(),x&&!x.saved?[x.action,x.detail].join(' · '):'更新美食资料');
+  if(x)x.saved=true;
  }
- function snapshot(){
+ function preview(){demoWindow('food')}
+ function clearRecord(r){
+  const n=simulatedRecords.indexOf(r);if(n===-1)return;
+  simulatedRecords.splice(n,1);
+  const group=meals[r.date]||[];
+  meals[r.date]=group.filter(m=>m[6]!==r);if(!meals[r.date].length)delete meals[r.date];
+  if(!simulatedRecords.some(d=>d.restaurant===r.restaurant))for(let i=places.length-1;i>=0;i--)if(places[i].name===r.restaurant&&!places[i].mall)places.splice(i,1);
+  if(editingRecord)homeMeals.reset();
+  rebuildCalendarMarks();renderCalendar();renderDay();renderDataLists();selectStatsRange();audit('记录','删除就餐',r.restaurant+' '+r.date);
+ }
+ function start(){
+  const H=Household;
+  $('deviceStatus').onclick=()=>H.openAdmin('food');
+  $('deviceState').setAttribute('data-hx-state','');
+  $('openHomeBook').onclick=()=>homeMeals.open();
+  $('openFoodTable').onclick=()=>document.querySelector('.tab-buttons [data-page="data"]').click();
+  activeUser=H.user.name;users.splice(0,users.length,...H.accounts.map(u=>u.name));
+  H.register('food',{
+   root:document,types:['就餐'],columns:[['店铺','菜系']],search:'店铺、商圈、菜品、餐次、人员',
+   state:snapshot,
+   go(t){document.querySelector('.tab-buttons [data-page="'+t+'"]')?.click()},
+   rows(){return simulatedRecords.map(r=>({date:r.date,type:r.cuisine||'—',title:r.restaurant,note:[r.mall,r.time,r.mealType].filter(Boolean).join(' · '),amount:r.total,search:[r.owner,...(r.attendees||[]),...r.dishes.map(d=>d.name)].join(' '),raw:r,
+    edit(){
+     if((editingRecord||readFormSnapshot().shop||uploadedPhotos.length||$('dishList').children.length)&&!confirm('替换当前录入草稿？'))return;
+     selected=r.date;viewMonth=new Date(r.date+'T00:00:00');renderCalendar();renderDay();
+     const index=meals[r.date].findIndex(x=>x[6]===r);$('visits').querySelector('[data-edit="'+index+'"]')?.click();
+    },remove:()=>clearRecord(r)
+   }))}
+  });
+  if(fullDemo){
+   const data=foodPast.enrich(offlineExamples());demoActive=true;
+   data.records.forEach((r,i)=>{if(r.mealPlace!=='home'){r.queue=['无需排队','偶尔排队','经常排队'][i%3];r.voucher=i%3===0;r.dianpingCheckin=i%2===0}});
+   data.logs=data.records.slice(0,16).map((r,i)=>({time:new Date(Date.now()-i*7200000),module:'记录',action:'新增就餐',detail:r.restaurant,result:'完成',user:i%2?'hanhan':'xiaoxiao'}));
+   applyState(data);
+  }else{
+   const stored=H.initial('food');
+   if(stored)applyState(stored);
+   const draft=H.forms.food;
+   if(draft&&!draft.editing&&draft.dateTime&&draft.dishes)applyFormSnapshot(draft);
+  }
+  refreshCurrentUser();ready=true;renderArchives();H.status();document.querySelector('main.shell').inert=false;
+  const keep=()=>{if(ready&&!restoring&&!fullDemo)H.saveDraft('food',editingRecord?null:readFormSnapshot())};
+  let wait;const delay=()=>{clearTimeout(wait);wait=setTimeout(keep,350)};
+  for(const a of ['input','change','click'])$('record').addEventListener(a,delay);
+  $('save').addEventListener('click',()=>H.saveDraft('food',null));
+  $('resetForm').addEventListener('click',()=>H.saveDraft('food',null));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
+ }
+  function snapshot(){
   return {schema:1,space:'live',records:simulatedRecords,homes,places,users,dishRatings,customAttendees,
    categories:customDishCategories,cuisines:[...document.querySelectorAll('#cuisineOptions .custom-cuisine .pill')].map(e=>e.textContent),
    favorites:atlas.stars(),logs:auditEntries.slice(0,250)};
- }
- function openDb(){
-  return new Promise(resolve=>{
-   if(!globalThis.indexedDB){resolve(null);return}
-   const req=indexedDB.open('hhx-household-156',1);
-   req.onupgradeneeded=()=>req.result.createObjectStore('state');
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=req.onblocked=()=>resolve(null);
-  });
- }
- function transact(value){
-  if(!db){
-   if(value===undefined)return Promise.resolve(JSON.parse(read(localKey)||'null'));
-   localStorage.setItem(localKey,JSON.stringify(value));return Promise.resolve();
-  }
-  return new Promise((resolve,reject)=>{
-   const tx=db.transaction('state',value===undefined?'readonly':'readwrite');
-   const store=tx.objectStore('state'),r=value===undefined?store.get('live'):store.put(value,'live');
-   tx.oncomplete=()=>resolve(r.result);tx.onerror=tx.onabort=()=>reject(new Error('本机数据访问失败'));
-  });
- }
- function saveHere(){
-  if(demoActive)return localQueue;
-  const item=copy({state:snapshot(),activeUser,backups:backupEntries,dirty,revision,savedTime});
-  localQueue=localQueue.then(()=>transact(item)).then(()=>{localError=false}).catch(()=>{localError=true;show();toast('本机保存失败，请及时导出')});
-  return localQueue;
- }
- function changed(){
-  if(restoring||!ready||demoActive)return;
-  changes++;dirty=true;show();saveHere();
-  clearTimeout(syncTimer);
-  if(credential)syncTimer=setTimeout(()=>synchronize(),650);
  }
  function replace(a,b){a.splice(0,a.length,...(b||[]))}
  function applyState(state,options={}){
@@ -4547,9 +4615,9 @@ const hhxCloud=(()=>{
   restoring=true;
   try{
    replace(simulatedRecords,state.records);replace(homes,state.homes);replace(places,state.places);replace(users,state.users);
-   activeUser=users.includes(options.activeUser||activeUser)?options.activeUser||activeUser:users[0];
+   activeUser=Household.user.name;
    replace(customAttendees,state.customAttendees);replace(auditEntries,(state.logs||[]).map(t=>({...t,time:new Date(t.time)})));
-   replace(backupEntries,(options.backups||[]).map(t=>({...t,time:new Date(t.time)})));backupSelected.clear();previewBackup=null;
+
    for(const k of Object.keys(dishRatings))delete dishRatings[k];Object.assign(dishRatings,state.dishRatings||{});
    for(const key of Object.keys(meals))delete meals[key];
    for(const r of simulatedRecords)(meals[r.date]??=[]).push([mealIcons[r.mealType],r.mealType,r.time,r.restaurant,r.cuisine,r.total,r]);
@@ -4564,92 +4632,13 @@ const hhxCloud=(()=>{
     $('newCuisine').value='';$('newCategory').value='';
     homeMeals.reset();homeMeals.refresh();renderAttendees();
    }else homeMeals.refresh();
-   selectedRestaurant=selectedMall='';restaurantPage=mallPage=backupPageIndex=logPageIndex=0;
+   selectedRestaurant=selectedMall='';restaurantPage=mallPage=0;
    for(const id of ['archiveFrom','archiveTo','archiveSearch','dataSearch','logSearch','logMonth'])if($(id))$(id).value='';
-   $('userEditor').hidden=true;$('userNameInput').value='';
+
    rebuildCalendarMarks();renderCalendar();renderDay();renderDataLists();renderRestaurantDetail();renderMallDetail();renderDishHistory();renderMallStores();
-   renderArchives();renderUsers();renderLogs();setBackupSelection(false);renderBackupPage();selectStatsRange();
+   refreshCurrentUser();selectStatsRange();
    atlas.activate(demoActive,state.favorites||[]);
   }finally{restoring=false}
- }
- function showDialog(){
-  if(demoActive){preview(false);return}
-  show();if(!$('cloudCenter').open)$('cloudCenter').showModal();
- }
- async function api(path,{method='GET',body,key=credential,base='',binary=false}={}){
-  const headers={};
-  if(path!=='demo')headers['X-HHX-Device']=key;
-  if(base)headers['X-HHX-Version']=base;
-  if(body&&!binary)headers['Content-Type']='application/json';
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),path==='demo'?6000:25000);
-  try{
-   const r=await fetch(root+path,{method,headers,body:body&&!binary?JSON.stringify(body):body,cache:'no-store',credentials:'omit',signal:ctl.signal,redirect:'error',referrerPolicy:'no-referrer'});
-   if(!r.ok){const err=new Error(({401:'连接码无效',409:'云端已更新',413:'数据过大，请先导出'})[r.status]||'云服务暂不可用');err.status=r.status;throw err}
-   const data=binary&&method==='GET'?await r.blob():await r.json();
-   return {data,version:r.headers.get('x-hhx-version')};
-  }finally{clearTimeout(timer)}
- }
- const fail=e=>e.status?e.message:'网络暂不可用，稍后重试';
- async function compressSnapshot(s){
-  for(const r of s.records){
-   if(!r.photos?.length)continue;
-   for(const [i,url] of r.photos.entries()){
-    if(codec.has(url)){r.photos[i]=codec.get(url);continue}
-    if(!/^data:image\/jpeg;base64,/.test(url))throw new Error('图片格式不支持');
-    const bytes=Uint8Array.from(atob(url.split(',')[1]),ch=>ch.charCodeAt(0));
-    const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
-    if(!uploaded.has(id)){await api('photos/'+id,{method:'PUT',binary:true,body:bytes});uploaded.add(id)}
-    r.photos[i]='photo:'+id;codec.set(url,r.photos[i]);
-   }
-  }
-  return s;
- }
- async function expandSnapshot(s){
-  const known=new Map([...codec].map(([url,ref])=>[ref,url]));
-  for(const r of s.records)for(const [i,ref] of (r.photos||[]).entries()){
-   if(!/^photo:[a-f0-9]{64}$/.test(ref))throw new Error('图片引用无效');
-   if(!known.has(ref)){
-    const res=await api('photos/'+ref.slice(6),{binary:true});
-    const url=await new Promise((yes,no)=>{const f=new FileReader();f.onload=()=>yes(f.result);f.onerror=no;f.readAsDataURL(res.data)});
-    known.set(ref,url);uploaded.add(ref.slice(6));codec.set(url,ref);
-   }
-   r.photos[i]=known.get(ref);
-  }
-  return s;
- }
- function hasDraft(){return editingRecord||uploadedPhotos.length||$('shop').value||$('mall').value||homeMeals.atHome()||$('dishList').children.length}
- async function synchronize(choice='',pair=''){
-  if(!ready||demoActive||!(credential||pair))return;
-  if(cloudBusy){pending=true;return}
-  if(conflict&&!choice){show();return}
-  cloudBusy=true;cloudError='';show();
-  try{
-   const remote=await api('live',{key:pair||credential});
-   if(remote.data.space!=='live'||!remote.version)throw new Error('错误的数据空间');
-   if(pair){
-    credential=pair;localStorage.setItem(accessKey,pair);$('deviceKey').value='';
-   }
-   if(dirty&&remote.version!==revision&&!choice&&(revision||remote.data.records.length||remote.data.homes.length||remote.data.logs?.length||remote.data.favorites?.length||remote.data.categories?.length||remote.data.cuisines?.length||remote.data.customAttendees?.length)){
-    conflict=true;return;
-   }
-   if(remote.version!==revision&&!dirty||choice==='remote'){
-    if(editingRecord){cloudError='请先完成当前记录编辑';return}
-    const start=changes,incoming=await expandSnapshot(remote.data);
-    if(start!==changes||editingRecord){conflict=true;return}
-    if(choice==='remote')makeSnapshot('本机替换前');
-    applyState(incoming,{backups:backupEntries.slice(),keepDraft:!!hasDraft()});
-    revision=remote.version;dirty=false;changes++;
-   }else if(dirty||choice==='local'){
-    const start=changes,payload=await compressSnapshot(copy(snapshot()));
-    const saved=await api('live',{method:'PUT',body:payload,base:remote.version});
-    revision=saved.data.version;dirty=start!==changes;
-   }
-   conflict=false;savedTime=Date.now();await saveHere();
-  }catch(e){if(e.status===409)conflict=true;else cloudError=fail(e)}
-  finally{
-   cloudBusy=false;show();
-   if(pending){pending=false;if(dirty&&!conflict)synchronize()}
-  }
  }
  function offlineExamples(){
   const first=atlasDemo.origins[0],today=dateKey(new Date());
@@ -4664,117 +4653,299 @@ const hhxCloud=(()=>{
   }
   return {schema:1,space:'demo',users:['hanhan','xiaoxiao'],homes:[house],records:rows,baseDay:today,places:[]};
  }
- function materialize(data){
-  const date=new Date(),today=dateKey(date);
-  if(data.baseDay!==today){
-   const diff=Math.round((Date.parse(today)-Date.parse(data.baseDay))/86400000);
-   for(const r of data.records)r.date=new Date(Date.parse(r.date)+diff*86400000).toISOString().slice(0,10);
-  }
-  return data;
- }
- async function preview(on){
-  if(fullDemo && !on){demoWindow('food');return}
-  if(!ready||demoActive===on)return;
-  if(cloudBusy){toast('正在同步，完成后可切换');return}
-  if(!fullDemo&&hasDraft()&&!window.confirm('切换将清空未保存的录入内容，继续吗？'))return;
-  if(on){
-   parked=copy({state:snapshot(),backups:backupEntries,activeUser});
-   const d=examples||offlineExamples();
-   const data=foodPast.enrich(materialize(copy(d)));
-   if(fullDemo){
-    data.records.forEach((record,index)=>{
-     if(record.mealPlace==='home')return;
-     record.queue=['免排队','约10分钟','约20分钟'][index%3];
-     record.voucher=index%3===0;
-     record.dianpingCheckin=index%2===0;
-    });
-   }
-   for(let i=0;i<16;i++)(data.logs??=[]).push({time:new Date(Date.now()-i*86400000),module:'记录',action:'演示用餐',detail:data.records[i]?.restaurant||'在家',result:'完成',user:data.users[i%2]});
-   const backups=[1,2,3].map(n=>({id:'preview-'+n,time:new Date(Date.now()-n*86400000),type:'模拟',state:JSON.stringify({...data,records:data.records.slice(n*3)})}));
-   demoActive=true;applyState(data,{backups});
-   if(fullDemo){ensureRecordCatalog();renderDataLists()}
-  }else{
-   demoActive=false;applyState(parked.state,parked);parked=null;
-   if(credential)synchronize();
-  }
-  show();toast(on?'演示模式 · 退出后不保存':'已回到正式数据');
- }
- async function historyList(){
-  try{
-   const result=await api('history');const rows=result.data.items;
-   $('historyPane').hidden=false;
-   $('historyList').innerHTML=rows.map(r=>'<div class="copyRow"><label><input type="checkbox" value="'+escapeText(r.id)+'">'+escapeText(new Date(r.when).toLocaleString('zh-CN'))+'</label><button data-revert="'+escapeText(r.id)+'">恢复</button></div>').join('')||'<p>暂无历史版本</p>';
-  }catch(e){show(fail(e))}
- }
- async function recover(id){
-  if(cloudBusy||conflict||hasDraft()||dirty){show('请先保存草稿并完成同步');return}
-  if(!window.confirm('恢复到这个云端版本？当前版本会自动备份。'))return;
-  cloudBusy=true;show();
-  try{
-   const before=changes;
-   const saved=await expandSnapshot((await api('history/'+id)).data);
-   if(changes!==before)return;
-   makeSnapshot('云端恢复前');applyState(saved,{backups:backupEntries.slice()});changed();
-  }catch(e){show(fail(e));return}
-  finally{cloudBusy=false;show()}
-  await synchronize();await historyList();
- }
- function download(data,name){
-  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-  a.href=url;a.download=name+'_'+dateKey(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
- }
- async function start(){
-  $('deviceStatus').onclick=showDialog;$('cloudOpen').onclick=showDialog;$('closeSync').onclick=()=>$('cloudCenter').close();
-  $('previewSwitch').onclick=()=>demoActive?preview(false):demoWindow('food');$('homesOpen').onclick=()=>homeMeals.open();
-  $('bindDevice').onclick=()=>{
-   const token=$('deviceKey').value.trim();
-   if(!/^[\w-]{24}$/.test(token)){show('请输入完整连接码');return}
-   synchronize('',token);
-  };
-  $('manualSync').onclick=()=>synchronize();$('remoteCopies').onclick=historyList;
-  $('useLocal').onclick=()=>{if(window.confirm('以本机版本更新云端？云端当前版本会先备份。'))synchronize('local')};
-  $('useRemote').onclick=()=>{if(window.confirm('以云端版本替换本机？会保留一份本机备份。'))synchronize('remote')};
-  $('historyList').onclick=e=>{const id=e.target.closest('[data-revert]')?.dataset.revert;if(id)recover(id)};
-  $('pickAll').onclick=()=>{const items=[...$('historyList').querySelectorAll('input')],value=items.some(i=>!i.checked);for(const i of items)i.checked=value};
-  $('deleteCopies').onclick=async()=>{
-   const items=[...$('historyList').querySelectorAll('input:checked')];
-   if(!items.length||!window.confirm('永久删除所选 '+items.length+' 份云端备份？'))return;
-   try{for(const i of items)await api('history/'+i.value,{method:'DELETE'})}catch(e){show(fail(e))}
-   await historyList();
-  };
-  $('unbind').onclick=()=>{
-   if(!window.confirm('停止这台设备的同步？本机和云端记录都将保留。'))return;
-   credential='';localStorage.removeItem(accessKey);conflict=false;cloudError='';$('historyPane').hidden=true;$('historyList').replaceChildren();show();
-  };
-  $('downloadState').onclick=()=>download(JSON.stringify(snapshot()),'HHX_正式数据');
-  $('legacyExport').hidden=!read('hhx_map_v1_records');$('legacyExport').onclick=()=>download(read('hhx_map_v1_records'),'HHX_旧版留存');
-  try{
-   if(fullDemo){
-    ready=true;restoring=false;
-    await preview(true);
-    return;
-   }
-   db=await openDb();
-   const cache=await transact();
-   if(cache?.state?.space==='live'){
-    dirty=!!cache.dirty;revision=cache.revision||'';savedTime=cache.savedTime||0;
-    applyState(cache.state,cache);
-   }
-  }catch{localError=true;toast('本机记录读取失败，未自动覆盖')}
-  finally{ready=true;restoring=false;document.querySelector('.shell').inert=false}
-  credential=read(accessKey)||'';
-  show();
-  function prefetchDemo(){
-   if(!examples&&typeof fetch==='function')api('demo').then(({data})=>{if(data?.space==='demo'&&data.records?.length)examples=data}).catch(()=>{});
-  }
-  for(const button of document.querySelectorAll('.tab-buttons [data-page="atlas"],.tab-buttons [data-page="manage"]'))button.addEventListener('click',prefetchDemo,{once:true});
-  if(pairingCode){showDialog();await synchronize('',pairingCode);pairingCode=''}
-  else if(credential)await synchronize();
-  window.addEventListener('online',()=>synchronize());
-  document.addEventListener('visibilitychange',()=>{if(ready&&!demoActive&&credential&&!document.hidden&&!hasDraft())synchronize()});
- }
- return {start,changed,preview,saveHere};
+ return {start,changed,preview};
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 美食地图 · 只从当前数据空间读取同月同日的就餐记录。
 const foodPast=(()=>{
  const $=id=>document.getElementById(id),esc=escapeText,today=()=>dateKey(new Date());
@@ -5180,7 +5351,7 @@ function startDining(){
  diningReady=hhxCloud.start();
  return diningReady;
 }
-if(!memoPreviewFirst)startDining();
+startDining();
 document.addEventListener('click',e=>{
  if(e.target.closest('#saveCategory,#saveCuisine,[data-remove-category],[data-remove-cuisine]')&&e.isTrusted)queueMicrotask(persistRecords);
 },true);
@@ -5765,6 +5936,15 @@ dialog .dialog-status:not(:empty) { position: sticky; bottom: 0; z-index: 3; pad
 .report-pager .button { border-radius: 9px; min-width: 32px; min-height: 32px; }
 .report-pager .icon { width: 15px; height: 15px; }
 .report-pager button:disabled { opacity: .35; }
+.report-pager {flex-wrap:wrap;justify-content:space-between}
+.report-pager form,.report-pager .hx-pair {display:flex;align-items:center;gap:4px}
+.report-pager input{width:36px;height:32px;min-height:0;padding:2px 0;text-align:center;border:1px solid #d6e3de;border-radius:8px}
+.report-pager span{min-width:0;white-space:nowrap}
+.report-pager form button{background:#28765b;color:#fff;min-width:30px;height:32px;display:grid;place-items:center;border:0;border-radius:8px}
+.report-pager form svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-native{margin:12px 0}.hx-native>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;border-radius:12px;padding:14px;color:#205344;background:white;font-weight:600}
+.hx-native>summary::-webkit-details-marker{display:none}.hx-native>summary::after{content:"＋"}.hx-native[open]>summary::after{content:"−"}
+
 @media (max-height: 720px) {
   .menu-hero { min-height: 62px; padding-block: 6px; }
   .menu-hero>div { display: flex; gap: 9px; align-items: center; }
@@ -5854,7 +6034,7 @@ dialog.sheet {max-height:94dvh}
 </style>
 <div class="shell">
   <header class="top"><button type="button" class="button small quick-pick" data-action="recommend">今天吃什么</button><div id="kitchenHeading"></div><div class="members" id="members" aria-label="切换家庭成员"></div></header>
-  <div class="save-warning" id="saveWarning" role="alert" hidden>本机空间不足，本次更改仅保留在本页。<button type="button" data-action="backup-export">导出备份</button></div>
+
   <main class="content" id="content"></main>
   <div class="order-dock" id="orderDock" hidden></div>
   <footer class="dock">
@@ -5863,10 +6043,10 @@ dialog.sheet {max-height:94dvh}
 </div>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div id="dialogBody"></div><div class="dialog-status" id="dialogStatus" role="status"></div></dialog>
 <input type="file" id="photoInput" accept="image/*" multiple hidden>
-<input type="file" id="backupInput" accept=".json,application/json" hidden>
+
 <div class="toast" id="toast" role="status" hidden></div>
 </template>
-<script>
+<script type="text/hhx">
 function mountKitchen(host) {
   if (host.shadowRoot) return;
   const root = host.attachShadow({mode:"open"});
@@ -6067,7 +6247,7 @@ const content = root.getElementById("content");
 const dialog = root.getElementById("dialog");
 const dialogBody = root.getElementById("dialogBody");
 const photoInput = root.getElementById("photoInput");
-const backupInput = root.getElementById("backupInput");
+
 
 const $ = id => root.getElementById(id);
 const copy = value => JSON.parse(JSON.stringify(value));
@@ -6612,17 +6792,17 @@ function prepareState(value) {
   return value;
 }
 
-function loadData() {
-  for (const key of [STORE, ...LEGACY_STORES]) {
-    try {
-      const value = JSON.parse(localStorage.getItem(key) || "null");
-      if (validState(value)) return prepareState(value);
-    } catch {}
-  }
-  return seedState();
-}
+let data=fullDemo?seedState(true):(Household.initial('kitchen')||seedState());
 
-let data = fullDemo ? seedState(true) : loadData();
+
+
+
+
+
+
+
+
+
 let personalSession = null;
 let storageWarning = false;
 const ui = {
@@ -6635,23 +6815,26 @@ const ui = {
 };
 let toastTimer = 0;
 let photoTarget = "";
-let pendingBackup = null;
-let orderUndo = null;
-let backups = fullDemo ? [1, 2, 3].map(n => {
-  const snapshot = copy(data);
-  snapshot.expenses = snapshot.expenses.slice(n);
-  for (const key of Object.keys(snapshot.meals)) if (snapshot.meals[key].date > shiftDay(todayKey(), -n)) delete snapshot.meals[key];
-  return {id: "demo-" + n, at: new Date(Date.now() - n * 86400000).toISOString(), name: "厨房示例快照 " + n, data: snapshot};
-}) : loadBackups();
-const selectedBackups = new Set();
 
-function save() {
-  if (fullDemo || personalSession) return true;
-  try { localStorage.setItem(STORE, JSON.stringify(data)); storageWarning = false; }
-  catch { storageWarning = true; }
-  $("saveWarning").hidden = !storageWarning;
-  return !storageWarning;
+let orderUndo = null;
+
+
+
+
+
+
+
+
+function save(){
+  Household.set('kitchen',data,data.logs[0]?.text||'更新厨房资料');
+  return true;
 }
+
+
+
+
+
+
 
 function notify(message) {
   const toast = $("toast");
@@ -6744,7 +6927,7 @@ function openDialog(name, html, variant = "") {
 }
 
 function openView(tab) {
-  ui.tab = tab;
+  ui.tab = tab;Household.remember('kitchen',tab);
   render();
   content.scrollTop = 0;
 }
@@ -7742,11 +7925,11 @@ function reportTable(report) {
     }).join("");
     return `<tr data-action="report-open" data-value="${start + i}">${cells}</tr>`;
   }).join("");
-  const pager = `<div class="report-pager">${iconButton("report-page","first","首页","0","",ui.reportPage === 0)}
+  const pager = `<div class="report-pager"><div class="hx-pair">${iconButton("report-page","first","首页","0","",ui.reportPage === 0)}
     ${iconButton("report-page","chevronLeft","上一页",ui.reportPage - 1,"",ui.reportPage === 0)}
-    <span>${ui.reportPage + 1} / ${pages} · ${rows.length} 条</span>
+    </div><form id="hxReportPage"><span>${ui.reportPage+1} / ${pages} 页</span><input aria-label="跳转页码" inputmode="numeric" maxlength="5" pattern="[0-9]+" required><button aria-label="跳转" title="跳转"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="hx-pair">
     ${iconButton("report-page","chevronRight","下一页",ui.reportPage + 1,"",ui.reportPage >= pages - 1)}
-    ${iconButton("report-page","last","末页",pages - 1,"",ui.reportPage >= pages - 1)}</div>`;
+    ${iconButton("report-page","last","末页",pages - 1,"",ui.reportPage >= pages - 1)}</div></div>`;
   return `<div class="report-scroll" id="reportScroll"><table class="report-table report-${ui.report}" aria-label="${REPORTS[ui.report]}统计">
     <thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table></div>${rows.length ? pager : empty("没有符合条件的记录")}`;
 }
@@ -7875,18 +8058,18 @@ function savePurchase(form, fields) {
 }
 
 function renderManager() {
-  const tabs = [["recipes","菜谱"],["library","资料"],["records","记录"],["members","成员"],["backup","备份"],["logs","日志"]]
+  const tabs = [["recipes","菜谱"],["library","资料"],["members","成员"]]
     .map(([key, name]) => button("manager", name, key, "small", ui.manager === key)).join("");
   let body;
   switch (ui.manager) {
     case "recipes": body = renderRecipeManager(); break;
     case "library": body = renderLibrary(); break;
-    case "records": body = renderMealArchive(); break;
+
     case "members": body = renderMemberManager(); break;
-    case "backup": body = renderBackup(); break;
-    case "logs": body = renderLogs(); break;
+
+
   }
-  return title("厨房管理", modeButton()) + `<section class="card"><div class="tabs" aria-label="管理导航">${tabs}</div></section>${body}`;
+  return "<hhx-manager app=\"kitchen\"></hhx-manager>" + `<details class="hx-native" ${ui.tools?'open':''}><summary>菜谱、资料与成员</summary><section class="card"><div class="tabs" aria-label="厨房资料">${tabs}</div></section>${body}</details>`;
 }
 
 function manageRecipeRows() {
@@ -7954,29 +8137,29 @@ function showLibraryEditor(indexValue) {
       <button type="submit" class="button primary">保存</button></div></form>`);
 }
 
-function archiveRows() {
-  const query = searchText(ui.archiveQuery);
-  const meals = Object.values(data.meals).filter(meal => meal.items.length && (!ui.archiveStatus || meal.status === ui.archiveStatus) &&
-    searchText([meal.date, formatDate(meal.date), meal.slot, ...meal.items.map(item => item.name)].join(" ")).includes(query))
-    .sort((a, b) => b.date.localeCompare(a.date) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
-  return meals.map(meal => {
-    const key = mealKey(meal.date, meal.slot);
-    const items = meal.status === "done" ? cookedDishes(meal) : meal.items;
-    return `<div class="item archive-row"><div class="item-copy"><div class="tagline"><b>${formatDate(meal.date)} · ${meal.slot}</b>${statusBadge(meal.status)}</div>
-      <p class="muted">${escapeText(items.map(item => item.name).join("、"))}</p></div>
-      <div class="record-actions">${button("meal-open", "查看", key, "small")}
-      ${iconButton("archive-remove-ask", "trash", "删除这条餐次记录", key)}</div></div>`;
-  }).join("") || empty("没有符合条件的用餐记录");
-}
 
-function renderMealArchive() {
-  const statuses = Object.entries(MEAL_STATUS).map(([key, label]) =>
-    `<option value="${key}"${key === ui.archiveStatus ? " selected" : ""}>${label}</option>`).join("");
-  return `<section class="card"><h2>用餐记录</h2><div class="archive-header">
-    <input id="archiveQuery" type="search" class="field" placeholder="搜索日期、餐次或菜名" value="${escapeText(ui.archiveQuery)}" aria-label="搜索用餐记录">
-    <select id="archiveStatus" aria-label="用餐状态"><option value="">全部状态</option>${statuses}</select></div>
-    <div id="archiveRows" class="actions">${archiveRows()}</div></section>`;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function renderMemberManager() {
   const rows = Object.entries(data.people).map(([member, name]) => {
@@ -8006,30 +8189,30 @@ function saveMember(form, fields) {
   commit("已保存成员 · " + name);
 }
 
-function renderBackup() {
-  if (personalSession) return `<section class="card">${button("examples", "退出示例，管理我的备份", "", "primary")}</section>`;
-  const rows = backups.map(entry => `<div class="item"><input type="checkbox" data-backup-id="${escapeText(entry.id)}"
-    aria-label="选择 ${escapeText(entry.name)}"${selectedBackups.has(entry.id) ? " checked" : ""}>
-    <div class="item-copy"><b>${escapeText(entry.name)}</b><p class="muted">${escapeText(backupTime(entry.at))} · ${backupSummary(entry.data)}</p></div>
-    ${button("backup-preview", "查看", entry.id, "small")}</div>`).join("");
-  return `<section class="card"><div class="between"><h2>本机快照</h2>${button("backup-create-ask", "＋ 新建", "", "primary small")}</div>
-    ${rows || empty("还没有备份快照")}<div id="backupSelection">${backupSelection()}</div></section>
-    <section class="card"><h2>备份文件</h2><div class="grid2">${button("backup-export", "导出 JSON")}${button("backup-import", "导入 JSON")}</div></section>
-    <section class="card"><div class="between"><h2>初始菜单</h2>${button("reset-ask", "重置厨房", "", "small danger")}</div></section>`;
-}
 
-function logRows() {
-  const query = searchText(ui.logsQuery);
-  return data.logs.filter(entry => searchText([entry.text, entry.by, data.people[entry.by], entry.at].join(" ")).includes(query))
-    .map(entry => `<div class="item"><div class="item-copy"><b>${escapeText(entry.text)}</b>
-    <p class="muted">${escapeText(entry.at)} · ${escapeText(entry.by)}</p></div></div>`).join("");
-}
 
-function renderLogs() {
-  return `<section class="card"><h2>操作日志 ${badge(data.logs.length + " 条")}</h2>
-    <input id="logsQuery" class="field" type="search" placeholder="搜索操作或成员" aria-label="搜索日志" value="${escapeText(ui.logsQuery)}">
-    <div class="actions" id="logRows">${logRows() || empty("没有符合条件的日志")}</div></section>`;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const spiceGroups = [
   ["盐与鲜味","盐 海盐 粗盐 低钠盐 鸡精 味精 鸡粉 蘑菇粉 虾粉 鱼露 干贝素 浓汤宝","起锅前调味，搭配酱油或豆瓣酱时先尝咸淡。"],
@@ -8117,26 +8300,26 @@ function modeButton() {
   return button("examples", fullDemo ? "退出演示" : "全应用演示", "", "small");
 }
 
-function toggleExamples() {
-  if (personalSession) {
-    data = personalSession.data;
-    Object.assign(ui, personalSession.ui);
-    personalSession = null;
-  } else {
-    personalSession = {data, ui: copy(ui)};
-    data = seedState(true);
-    Object.assign(ui, {member: "H", date: todayKey(), slot: "晚餐", day: todayKey(), month: todayKey().slice(0, 7),
-      statsAnchor: todayKey(), period: "month", report: "period", spiceQuery: "", spiceGroup: "", spiceDays: 0, spiceSort: "high", tab: ["stats","spices"].includes(ui.tab) ? ui.tab : "menu"});
-    resetMenuFilters();
-    resetReport();
-  }
-  orderUndo = null;
-  pendingBackup = null;
-  selectedBackups.clear();
-  $("saveWarning").hidden = !!personalSession || !storageWarning;
-  content.scrollTop = 0;
-  render();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function render() {
   const members = activeMembers();
@@ -8148,7 +8331,7 @@ function render() {
     element.title = data.people[element.dataset.value];
   }
   $("kitchenHeading").innerHTML = personalSession ? `<span class="sample-indicator">示例体验</span>${button("examples", "退出", "", "small")}` :
-    `<span class="signed-in">${icon("person")}${escapeText(data.people[ui.member])}</span>`;
+    `<span class="signed-in">${icon("person")}点餐人 · ${escapeText(data.people[ui.member])}</span>`;
   $("subnav").innerHTML = KITCHEN_TABS.map(([key, name]) => navButton("nav", key, name, key, ui.tab === key)).join("");
   const pages = {menu: renderMenu, plan: renderPlan, calendar: renderCalendar, stats: renderStats, spices: renderSpices, manage: renderManager};
   const rail = $("categoryRail"), scroll = rail?.scrollTop || 0, menuScroll = $("menuRows")?.scrollTop || 0;
@@ -8156,6 +8339,7 @@ function render() {
   const filterScroll = $("menuModes")?.scrollLeft || 0;
   const reportsScroll = $("reportTabs")?.scrollLeft || 0;
   content.dataset.tab = ui.tab;
+  ui.tools=!!content.querySelector('details.hx-native')?.open;
   content.innerHTML = pages[ui.tab]();
   if ($("categoryRail")) $("categoryRail").scrollTop = scroll;
   if ($("menuRows")) $("menuRows").scrollTop = menuScroll;
@@ -8290,80 +8474,80 @@ function confirmDialog(titleText, description, action, value = "") {
     ${button("close", "取消")}${button(action, "确定", value, "primary")}</div>`);
 }
 
-function loadBackups() {
-  try {
-    const entries = JSON.parse(localStorage.getItem(BACKUP_STORE) || "[]");
-    return Array.isArray(entries) ? entries.filter(entry => entry && typeof entry.name === "string" && typeof entry.id === "string" &&
-      typeof entry.at === "string" && Number.isFinite(Date.parse(entry.at)) && validState(entry.data)) : [];
-  } catch { return []; }
-}
 
-function backupTime(at) { return new Date(at).toLocaleString("zh-CN", {timeZone: "Asia/Shanghai", hour12: false}); }
 
-function backupSummary(value) {
-  return value.recipes.length + " 道菜谱 · " + Object.values(value.meals).filter(meal => meal.items.length).length + " 餐 · " + value.expenses.length + " 笔采购";
-}
 
-function backupSelection() {
-  if (!backups.length) return "";
-  const all = selectedBackups.size === backups.length;
-  return `<div class="between actions"><label class="checkbox-label"><input id="backupAll" type="checkbox"${all ? " checked" : ""}>
-    <span>全选${selectedBackups.size ? " · 已选 " + selectedBackups.size : ""}</span></label>
-    ${selectedBackups.size ? button("backup-delete-ask", "删除所选", "", "small danger") : ""}</div>`;
-}
 
-function saveBackups(entries) {
-  try { if (!fullDemo) localStorage.setItem(BACKUP_STORE, JSON.stringify(entries)); }
-  catch { return false; }
-  backups = entries;
-  return true;
-}
 
-function makeBackup(name) {
-  return saveBackups([{id: id("backup"), at: new Date().toISOString(), name, data: copy(data)}, ...backups]);
-}
 
-function showBackup(entryId) {
-  const entry = backups.find(item => item.id === entryId);
-  if (!entry) return;
-  openDialog(entry.name, `<p class="muted">${escapeText(backupTime(entry.at))}</p><p class="notice actions">${backupSummary(entry.data)}</p>
-    <div class="grid2 actions">${button("backup-file", "下载 JSON", entryId)}
-      ${button("backup-restore-ask", "恢复快照", entryId, "primary")}</div>`);
-}
 
-function restoreData(value, note) {
-  const previous = data;
-  if (personalSession) return;
-  if (!makeBackup("恢复前快照")) { notify("空间不足，请先整理本机快照或导出当前备份"); return; }
-  data = prepareState(copy(value));
-  if (!save()) { data = previous; notify("存储空间不足，恢复未写入"); return; }
-  orderUndo = null;
-  pendingBackup = null;
-  selectedBackups.clear();
-  resetMenuFilters();
-  resetReport();
-  ui.period = "month";
-  ui.statsAnchor = todayKey();
-  ui.date = todayKey();
-  ui.day = ui.date;
-  ui.month = ui.date.slice(0, 7);
-  ui.slot = "晚餐";
-  dialog.close();
-  commit(note);
-}
 
-function exportBackup(value = data) {
-  const blob = new Blob([JSON.stringify({format: BUILD, data: value})], {type: "application/json"});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "HHX_家庭厨房_" + todayKey() + ".json";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  commit("已导出厨房备份");
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function addCatalogNames(type, names) { data.library[type] = unique([...data.library[type], ...names]); }
 
@@ -8693,22 +8877,22 @@ category(value) {
     dialog.close();
     commit("已移除菜谱 · " + entry.name);
   },
-  "archive-remove-ask"(value) {
-    const meal = data.meals[value];
-    if (meal) confirmDialog("删除用餐记录", formatDate(meal.date) + " · " + meal.slot + "及其成品照片将移除，采购账目会保留。", "archive-remove", value);
-  },
-  "archive-remove"(value) {
-    const meal = data.meals[value];
-    if (!meal) return;
-    delete data.meals[value];
-    for (const purchase of data.expenses.filter(item => item.mealKey === value)) {
-      delete purchase.mealKey;
-      delete purchase.bought;
-    }
-    if (orderUndo?.key === value) orderUndo = null;
-    dialog.close();
-    commit("已删除餐次 · " + formatDate(meal.date) + " " + meal.slot);
-  },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "member-edit"(value) { showMemberEditor(value); },
   "member-toggle"(value) {
     if (!Object.hasOwn(data.people, value)) return;
@@ -8717,36 +8901,36 @@ category(value) {
     data.inactiveMembers = paused ? data.inactiveMembers.filter(member => member !== value) : [...data.inactiveMembers, value];
     commit((paused ? "已启用成员 · " : "已停用成员 · ") + data.people[value]);
   },
-  "backup-create-ask"() {
-    openDialog("新建本机快照", `<form class="form-grid" id="backupForm"><label><span>快照名称</span>
-      <input class="field" required autofocus name="name" maxlength="32" value="厨房 ${todayKey()}"></label>
-      <div class="grid2 actions">${button("close", "取消")}<button class="button primary" type="submit">新建快照</button></div></form>`);
-  },
-  "backup-preview"(value) { showBackup(value); },
-  "backup-file"(value) { const entry = backups.find(item => item.id === value); if (entry) exportBackup(entry.data); },
-  "backup-delete-ask"() {
-    if (selectedBackups.size) confirmDialog("删除本机快照", "删除已选的 " + selectedBackups.size + " 份快照？", "backup-delete");
-  },
-  "backup-delete"() {
-    if (!selectedBackups.size) return;
-    const count = selectedBackups.size;
-    if (!saveBackups(backups.filter(entry => !selectedBackups.has(entry.id)))) { notify("未能写入备份列表"); return; }
-    selectedBackups.clear();
-    dialog.close();
-    commit("已删除 " + count + " 份快照");
-  },
-  "backup-export"() { exportBackup(); },
-  "backup-import"() { backupInput.click(); },
-  "backup-restore-ask"(value) {
-    const entry = backups.find(item => item.id === value);
-    if (entry) confirmDialog("恢复快照", "当前数据将先备份，再恢复到所选快照。", "backup-restore", value);
-  },
-  "backup-restore"(value) {
-    const restored = value ? backups.find(item => item.id === value)?.data : pendingBackup;
-    if (restored) restoreData(restored, "已恢复厨房备份");
-  },
-  "reset-ask"() { confirmDialog("恢复初始菜单", "先创建一份当前数据快照，再恢复初始菜谱并清空厨房记录。", "reset"); },
-  reset() { restoreData(seedState(), "已恢复初始菜单"); },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   close() { if (dialog.open) dialog.close(); }
 };
 
@@ -8769,15 +8953,15 @@ root.addEventListener("input", event => {
   } else if (event.target.id === "manageQuery") {
     ui.manageQuery = event.target.value;
     $("manageRecipeRows").innerHTML = manageRecipeRows();
-  } else if (event.target.id === "archiveQuery") {
-    ui.archiveQuery = event.target.value;
-    $("archiveRows").innerHTML = archiveRows();
+
+
+
   } else if (event.target.id === "libraryQuery") {
     ui.libraryQuery = event.target.value;
     $("libraryRows").innerHTML = libraryRows();
-  } else if (event.target.id === "logsQuery") {
-    ui.logsQuery = event.target.value;
-    $("logRows").innerHTML = logRows() || empty("没有符合条件的日志");
+
+
+
   }
 });
 
@@ -8789,7 +8973,7 @@ root.addEventListener("change", event => {
   }
   if (input.id === "mealDate" && validDate(input.value)) { ui.date = input.value; render(); }
   if (input.id === "statsDate" && validDate(input.value)) { ui.statsAnchor = input.value; resetReport(); render(); }
-  if (input.id === "archiveStatus") { ui.archiveStatus = input.value; $("archiveRows").innerHTML = archiveRows(); }
+
   if (input.id === "cook" && editableOrder(meal) && Object.hasOwn(data.people, input.value)) { meal.cook = input.value; commit(); }
   if (input.dataset.line && meal) {
     const item = meal.items.find(entry => entry.recipeId === input.value);
@@ -8810,17 +8994,17 @@ root.addEventListener("change", event => {
     commit();
     showShopping(input.dataset.pantry);
   }
-  if (input.id === "backupAll" || input.dataset.backupId) {
-    if (input.id === "backupAll") {
-      selectedBackups.clear();
-      if (input.checked) backups.forEach(entry => selectedBackups.add(entry.id));
-      render();
-    } else {
-      if (input.checked) selectedBackups.add(input.dataset.backupId);
-      else selectedBackups.delete(input.dataset.backupId);
-      $("backupSelection").innerHTML = backupSelection();
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
 });
 
 root.addEventListener("submit", event => {
@@ -8866,14 +9050,14 @@ case "handoffForm": handoff(form, fields); break;
     case "recipeForm": saveRecipe(form, fields); break;
     case "libraryForm": saveLibrary(form, fields); break;
     case "memberForm": saveMember(form, fields); break;
-    case "backupForm": {
-      const name = fields.get("name").trim();
-      if (!name) { notify("请填写快照名称"); return; }
-      if (!makeBackup(name)) { notify("本机存储空间不足，可导出 JSON"); return; }
-      dialog.close();
-      commit("已新建快照 · " + name);
-      break;
-    }
+
+
+
+
+
+
+
+
   }
 });
 
@@ -8896,49 +9080,71 @@ photoInput.addEventListener("change", async () => {
   commit("已添加 " + count + " 张成品照片" + note);
 });
 
-backupInput.addEventListener("change", async () => {
-  const file = backupInput.files[0];
-  backupInput.value = "";
-  if (!file) return;
-  try {
-    if (file.size > 8 * 1024 * 1024) throw new Error("备份过大");
-    const backup = JSON.parse(await file.text());
-    if (backup?.format !== BUILD || !validState(backup.data)) throw new Error("格式不匹配");
-    pendingBackup = backup.data;
-    confirmDialog("导入厨房备份", backupSummary(pendingBackup) + "。当前数据将先备份，再导入所选文件。", "backup-restore");
-  } catch {
-    notify("请选择有效的家庭厨房备份");
-  }
-});
 
-// 同源页面共享本机厨房记录。示例会话始终与个人数据隔离。
-window.addEventListener("storage", event => {
-  if (fullDemo) return;
-  if (event.key === BACKUP_STORE) {
-    backups = loadBackups();
-    selectedBackups.clear();
-    if (!personalSession && ui.tab === "manage" && ui.manager === "backup") render();
-    return;
-  }
-  if (event.key !== STORE || !event.newValue || storageWarning) return;
-  try {
-    const incoming = JSON.parse(event.newValue);
-    if (!validState(incoming)) return;
-    if (personalSession) { personalSession.data = prepareState(incoming); return; }
-    data = prepareState(incoming);
-    orderUndo = null;
-    pendingBackup = null;
-    if (dialog.open) dialog.close();
-    render();
-    notify("另一页面已更新厨房记录");
-  } catch { notify("读取其他页面的更改失败"); }
-});
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+root.addEventListener('submit',event=>{
+ if(event.target.id!=='hxReportPage')return;
+ event.preventDefault();event.stopImmediatePropagation();
+ ui.reportPage=Math.max(0,Number(event.target.querySelector('input').value)-1);
+ render();
+},true);
+Household.register('kitchen',{
+ root,columns:[['菜单','餐次'],['采购项','分类'],['菜名','分类']],types:['餐计划','采购','菜谱'],search:'菜名、食材、餐次、采购人',
+ state:()=>data,go(t){if(KITCHEN_TABS.some(([v])=>t===v))openView(t)},
+ rows(kind){
+  if(kind===1)return data.expenses.map(x=>({date:x.date,type:x.type,title:x.items||x.type,note:data.people[x.by]||x.by,amount:x.amount,raw:x,
+    edit:()=>showPurchase(x.id),remove(){data.expenses=data.expenses.filter(y=>y!==x);commit('删除采购 · '+x.items)}}));
+  if(kind===2)return data.recipes.map(r=>({title:r.name,type:r.category,date:r.date||'—',note:r.method,amount:r.price,raw:r,search:r.ingredients?.map(i=>i.name).join('、'),edit:()=>showRecipeEditor(r.id)}));
+  return Object.entries(data.meals).filter(([,m])=>m.items.length).map(([k,m])=>({
+   date:m.date,type:m.slot,title:m.items.map(x=>x.name).join('、'),note:MEAL_STATUS[m.status],raw:m,
+   amount:data.expenses.filter(p=>p.mealKey===k).reduce((n,p)=>n+Number(p.amount),0),
+   edit:()=>openPlan(m.date,m.slot),
+   remove(){if(orderUndo?.key===k)orderUndo=null;delete data.meals[k];for(const p of data.expenses.filter(p=>p.mealKey===k)){delete p.mealKey;delete p.bought}commit('删除餐次 · '+m.date+' '+m.slot)}
+  }));
+ }
+});
+if(!fullDemo&&activeMembers().includes(Household.user.id.toUpperCase()))ui.member=Household.user.id.toUpperCase();
 render();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 </script>
 <section id="journeys" hidden></section>
-<script>
+<script type="text/hhx">
 const travelApp=(()=>{
 const host=document.getElementById('journeys'),root=host.attachShadow({mode:'open'});
 root.innerHTML='<style>'+
@@ -8966,18 +9172,18 @@ save:'M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-7h8v7',ok:'m4 12 5 5L20 6',x:'M6 6l12 12
 const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>',btn=(a,label,v='',c='tab',title='')=>'<button type="button" data-a="'+a+'" data-v="'+E(v)+'" class="'+c+'" '+(title?'aria-label="'+E(title)+'" title="'+E(title)+'"':'')+'>'+label+'</button>',gap='<div class="gap"></div>',card=s=>'<article>'+s+'</article>',pair=(x,y)=>'<div class="pair">'+x+y+'</div>',row=(s,c='')=>'<div class="row '+c+'">'+s+'</div>',box=(k,s)=>'<fieldset><legend>'+icon(k)+'</legend>'+s+'</fieldset>',small=s=>'<small>'+s+'</small>',pad=x=>String(x).padStart(2,'0'),day=d=>dateKey(d),now=()=>day(new Date())+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const modes=['自驾','顺风车','高铁','飞机','打车','动车','火车','地铁','公交','客车','轮渡','步行','骑行','其他'],symbol=m=>['car','car','rail','plane','car','rail','rail','rail','car','car','ship','walk','ride','ticket'][modes.indexOf(m)]||'ticket';
 const spec=m=>m==='自驾'?['车辆别名','途经点','油费 / 电费','过路费','停车费']:m==='顺风车'?['平台','乘客 / 车主','车费','另付高速','其他']:m==='飞机'?['航班号','航站楼 · 舱位','票款','税费','行李费']:['高铁','动车','火车'].includes(m)?['车次','席别','票款','改签费','服务费']:['线路 / 平台','补充信息','费用','附加费','其他'];
-const key='hhx.travel.1',read=(k,f)=>{if(fullDemo)return f;try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const key='hhx.travel.1',read=(k,f)=>k===key?(Household.initial('travel')||f):k===key+'draft'?(Household.forms.travel||f):f,write=(k,v)=>{if(k===key+'draft')Household.saveDraft('travel',v);if(k===key+'page')Household.remember('travel',v);return true};
 let timer;
 function say(t){q('output').textContent=t;clearTimeout(timer);timer=setTimeout(()=>q('output').textContent='',2600)}
 const empty=()=>({legs:[],people:['han','xiao'],log:[],favorites:[]});
-let db=read(key,empty()),demo=false,actor=read(key+'actor','han'),page=read(key+'page',0),date=day(new Date()),period='月',person='',kind='',scope='当日',trip='',sub=0,query='',focus='',busy=false,seq=0,liveMap,searchTimer,lookup=0,selected=new Set(),picking='',pics=[],backupKey=key+'backups';
+let db=read(key,empty()),demo=false,actor=Household.user.id==='h'?'han':'xiao',page=read(key+'page',0),date=day(new Date()),period='月',person='',kind='',scope='当日',trip='',sub=0,query='',focus='',busy=false,seq=0,liveMap,searchTimer,lookup=0,selected=new Set(),picking='',pics=[];
 const fresh=()=>({id:'',trip:uid(),plate:'',role:'乘客',estimate:null,start:now(),end:'',mode:'自驾',from:'',to:'',who:[actor],pics:[],cost:'',km:'',num:'',extra:'',note:'',fees:[],qty:'',discount:'',refund:'',seat:'',payer:''});
 let d=read(key+'draft',null)||fresh();
 function stash(){if(!demo&&!write(key+'draft',d))say('空间不足，草稿未保存')}
 function commit(next,action){
- if(!demo&&JSON.stringify(read(key,empty()))!==JSON.stringify(db)){say('其他窗口已更改，请刷新后再试');return false}
+
  next.log=[now().replace('T',' ')+' · '+actor+' · '+action,...next.log].slice(0,150);
- if(!demo&&!write(key,next)){say('本机空间不足，请先导出备份');return false}db=next;return true
+ db=next;Household.set('travel',db,action);return true
 }
 const active=()=>db.legs.filter(l=>!l.deleted).sort((a,b)=>a.start.localeCompare(b.start)),money=n=>n==null?'待补':'¥'+Number(n.toFixed(2)),cents=x=>Math.round(Number(x||0)*100);
 function total(l){let auto=l.fees.reduce((s,x,i)=>s+cents(x)*(i?1:+l.qty||1),0)-cents(l.discount);return l.cost===''&&!l.fees.some(x=>x!=null&&x!=='')?null:((l.cost===''?auto:cents(l.cost))-cents(l.refund))/100}
@@ -9191,11 +9397,11 @@ function library(){
  db.favorites.map((p,i)=>!((p.alias||'')+p.name).includes(query)?'':'<div class="line row"><div class="grow cut"><b>'+E(p.alias||p.name)+'</b>'+small(E(p.name))+'</div>'+row(btn('setPlace','编辑',i)+btn('quick','使用',i))+'</div>').join(''))+card('<h3>地点历史</h3>'+(list||small('暂无地点')))
 }
 let since='',until='';
-function manage(){
- list=db.legs.filter(l=>!!l.deleted===(sub===1)&&(!since||l.start>=since)&&(!until||l.start.slice(0,10)<=until)&&[l.from,l.to,l.mode,l.num,l.plate,...l.who].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.start.localeCompare(a.start));
- let body=sub<2?row(input('since','开始日期','date',since)+input('until','结束日期','date',until),'eq')+gap+row(input('query','起终点、人员、方式、班次','search',query)+btn('find',icon('search'),'','plain','查询')+btn('wipe',icon('reset'),'','plain','清除'))+gap+pair(btn('all','全选 / 取消'),btn('batch',sub?'恢复所选':'移入回收站'))+list.map(l=>'<div class="row line"><input type="checkbox" aria-label="选择记录" data-check="'+l.id+'" '+(selected.has(l.id)?'checked':'')+'><div class="grow cut"><b>'+E(label(l))+'</b>'+small(l.start.replace('T',' ')+' '+l.mode+' '+E(l.num)+' '+E(l.plate||''))+'</div>'+btn(sub?'restore':'detail',sub?'恢复':'查看',l.id)+'</div>').join('')+(!list.length?small('暂无记录'):''):sub===2?row(btn('snapshot','新建快照')+btn('export','导出')+btn('import','导入'),'eq')+(demo?[]:read(backupKey,[])).map((b,i)=>'<div class="line">'+pair(small(E(b.at)+' · '+b.data.legs.length+' 段 · '+(b.data.journals||[]).length+' 趟旅行'),row(btn('restoreDB','恢复',i)+btn('drop','删除',i)))+'</div>').join(''):db.log.map(s=>'<div class="cut line">'+E(s)+'</div>').join('')||'暂无日志';
- return card(tabs('manage',['记录','回收站','备份','日志'],['记录','回收站','备份','日志'][sub])+gap+body)+small('HHX · 出行 '+APP_VERSION)
-}
+function manage(){ return "<hhx-manager app=\"travel\"></hhx-manager>" }
+
+
+
+
 
 const jTypes=['景点','美食','交通','住宿','购物','其他'],jViews=['行程','开销','回顾'];
 let jMode=false,jId='',jView='行程',jDay='',jDraft=null,jSources=[];
@@ -9371,7 +9577,7 @@ function jDemo(){
 
 
 function render(){
- q('header').innerHTML=btn('demo',demo?'演示 · 退出':'本机保存 · 体验演示','','plain')+btn('actor','<span class="dot">'+actor[0].toUpperCase()+'</span>'+actor,'','plain');
+ q('header').innerHTML=btn('demo',demo?'退出演示':'演示数据','','plain')+btn('actor',E(Household.user.name),'','plain');
  q('nav').innerHTML=[...document.querySelectorAll('.tab-buttons button')].slice(0,6).map((b,i)=>btn('page',i?b.innerHTML:icon('ticket'),i,i===page?'on':'',['记录','日历','地图','统计','数据','管理'][i])).join('');
  geoID++;estimateID++;clearMap();const isJ=page===0&&jMode;
  main.innerHTML=page===0?tabs('j-mode',['路段','旅行'],isJ?'旅行':'路段')+gap+(isJ?journal():form()):[null,calendar,atlas,report,library,manage][page]();
@@ -9510,14 +9716,14 @@ function printTicket(){
  pop(ticketTitle,row(btn('privacy',privacy?'显示行程':'分享脱敏')+btn('amount',hideMoney?'显示金额':'隐藏金额')+btn('download','保存','','primary')+(navigator.share?btn('share','分享'):''),'eq')+gap+(pages>1?pair(btn('before','上一页'),btn('after','下一页')):'')+'<img alt="出行纪念票，长按保存" id="ticketImage" src="'+c.toDataURL()+'">')
 }
 
-function snap(){
- const a=[{at:now().replace('T',' '),data:db},...read(backupKey,[])].slice(0,8);if(!write(backupKey,a)){say('快照失败，请先导出并整理存储空间');return false}return true
-}
-function restore(data){
- if(data?.journals!=null&&!validJournals(data.journals))return say('旅行备份格式不正确');
- if(!data||data.routes!=null&&(!Array.isArray(data.routes)||!data.routes.every(x=>x&&typeof x.from==='string'&&typeof x.to==='string'&&modes.includes(x.mode)&&(!x.fromPos||coord(x.fromPos))&&(!x.toPos||coord(x.toPos))))||!Array.isArray(data.legs)||!Array.isArray(data.people)||!data.people.every(x=>typeof x==='string')||data.people.slice(0,2).join()!=='han,xiao'||!Array.isArray(data.favorites)||!data.favorites.every(p=>p&&typeof p.name==='string'&&(!p.pos||coord(p.pos)))||!data.legs.every(l=>l&&['id','trip'].every(k=>typeof l[k]==='string'&&/^[a-z0-9]+$/.test(l[k]))&&['from','to','start','end','km','cost','note','num','extra','seat','payer'].every(k=>typeof l[k]==='string')&&Number.isFinite(Date.parse(l.start))&&modes.includes(l.mode)&&Array.isArray(l.who)&&l.who.every(p=>typeof p==='string')&&Array.isArray(l.fees)&&Array.isArray(l.pics)&&l.pics.every(x=>/^data:image\/jpeg;base64,/.test(x))&&(!l.fromPos||coord(l.fromPos))&&(!l.toPos||coord(l.toPos)))||unique(data.legs.map(x=>x.id)).length!==data.legs.length)return say('备份格式不正确');
- if(confirm('将替换本机出行数据及草稿，共 '+data.legs.length+' 段、'+(data.journals||[]).length+' 趟旅行。恢复前自动快照。')&&snap()&&commit(data,'恢复备份')){d=fresh();stash();selected.clear();person=kind='';render()}
-}
+
+
+
+
+
+
+
+
 function newDraft(obj){
  if((d.id||d.from||d.to||d.pics.length||d.cost||d.note||d.num||d.km||d.fees.some(Boolean))&&!confirm('替换当前出行草稿？'))return;
  jMode=false;modeDraft={};d={...fresh(),...obj};stash();dlg.close();go(0)
@@ -9562,9 +9768,9 @@ root.addEventListener('input',e=>{
 root.addEventListener('change',async e=>{
  const el=e.target,k=el.dataset.choice,v=el.value;
  if(el.id==='jtype'){q('#jmeal').hidden=v!=='美食';return}
- if(el.id==='file'){
- try{const b=JSON.parse(await el.files[0].text());if(!demo&&b.module==='hhx.travel.1')restore(b.data);else say('请选择出行备份')}catch{say('文件无法导入')}el.value='';return
- }
+
+
+
  if(el.id==='photos'){
  busy=true;const target=d;
  try{for(const f of [...el.files].slice(0,5-d.pics.length)){
@@ -9583,11 +9789,11 @@ root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  const a=b.dataset.a,v=b.dataset.v,l=db.legs.find(x=>x.id===v),g=l?active().filter(x=>x.trip===l.trip):[];
  if(a?.startsWith('j-'))return journalAction(a,v);
- if(demo&&['import','export','drop','snapshot','restoreDB'].includes(a))return say('演示数据与本机备份隔离');
+
  switch(a){
  case 'page':return go(+v);
- case 'actor':{const prev=actor;actor=actor==='han'?'xiao':'han';if(!d.id&&!d.from&&!d.to&&!d.num&&!d.cost&&d.who.length===1&&d.who[0]===prev){d.who=[actor];stash()}}if(!demo)write(key+'actor',actor);break;
- case 'demo':return fullDemo?demoWindow('travel'):switchDemo();
+ case 'actor':return Household.openAdmin('travel','account');
+ case 'demo':return demoWindow('travel');
  case 'more':return pop('交通方式',[['道路',['自驾','顺风车','打车','客车']],['铁路与航空',['高铁','动车','火车','飞机']],['市内与其他',['地铁','公交','轮渡','步行','骑行','其他']]].map(([h,ms])=>card(small(h)+gap+'<div class="grid">'+ms.map(m=>btn('mode',icon(symbol(m))+m,m,m===d.mode?'on':'')).join('')+'</div>')).join(''));
 
  case 'mode':if(d.mode!==v){
@@ -9668,28 +9874,45 @@ root.addEventListener('click',e=>{
  case 'library':sub=['地点','路线','同行人'].indexOf(v);query='';break;
  case 'usePlace':return newDraft({from:places[v].name,fromPos:places[v].pos});
  case 'fav':{const p=places[v],name=prompt('地点名称',p?.name||'')?.trim();if(name)commit({...db,favorites:[{name,pos:p?.pos},...db.favorites.filter(x=>x!==p&&x.name!==name)]},'保存常用地点');break}
- case 'manage':sub=['记录','回收站','备份','日志'].indexOf(v);selected.clear();break;
- case 'wipe':query=since=until='';selected.clear();break;
+
+
  case 'find':selected.clear();break;
- case 'all':selected=new Set(selected.size===list.length?[]:list.map(l=>l.id));break;
- case 'batch':return move([...selected],!sub);
+
+
  case 'restore':return move([v],false);
- case 'snapshot':snap();break;
- case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify({module:key,data:db})],{type:'application/json'}));download(url,day(new Date())+'.json');setTimeout(()=>URL.revokeObjectURL(url),2000);return}
- case 'import':return q('#file').click();
- case 'drop':if(confirm('删除该备份？'))write(backupKey,read(backupKey,[]).filter((_,i)=>i!==+v));break;
- case 'restoreDB':return restore(read(backupKey,[])[v].data);
+
+
+
+
+
  case 'close':return dlg.close()
  }
  if(page===0||a==='fill')stash();render()
 });
 root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k==='query'){e.preventDefault();selected.clear();render()}});
+if(fullDemo&&!demo)switchDemo();
+Household.register('travel',{
+ root,types:['路段','旅行','回收站'],columns:[['起终点','方式'],['旅行','类别'],['起终点','方式']],search:'起终点、班次、方式、同行人',
+ state:()=>db,go(t){const i=t==='manage'?5:Number(t);if(Number.isInteger(i)&&i>=0&&i<6)go(i)},
+ rows(kind){
+  if(kind===1)return journals().map(j=>({date:j.start,type:'旅行',title:j.name,note:j.dest,search:j.who,amount:jSum(j.items.filter(jDone)),raw:j,
+    edit(){jMode=true;jId=j.id;jView='行程';go(0);jForm(j)},
+    remove(){jWrite(null,j.id,'删除旅行 · '+j.name)}}));
+  return db.legs.filter(l=>!!l.deleted===(kind===2)).map(l=>({date:l.start.slice(0,10),title:label(l),type:l.mode,note:[l.start.slice(11),l.num,l.plate].filter(Boolean).join(' · '),search:l.who.join(' '),amount:total(l),raw:l,
+   edit(){if(kind===2)move([l.id],false);else newDraft(JSON.parse(JSON.stringify(l)))},editName:kind===2?'恢复':'编辑',
+   deleteName:kind===2?'永久删除':'移入回收站',remove(){
+    if(kind===2){commit({...db,legs:db.legs.filter(x=>x!==l)},'永久删除路段');render()}
+    else move([l.id],true);
+   }
+  }));
+ }
+});
 return visible=>{host.hidden=!visible;if(visible){if(fullDemo&&!demo){switchDemo();return}let y=main.scrollTop;render();main.scrollTop=y}else{geoID++;estimateID++;clearMap();if(dlg.open)dlg.close()}}
 })();
 </script>
 
 <nav id="hhxModules" class="fm-ui" aria-label="HHX 主模块" hidden></nav>
-<script>
+<script type="text/hhx">
 // HHX 的一级导航同时支持家庭备忘录预览入口。
 (()=>{
 'use strict';
@@ -9792,8 +10015,8 @@ let filters=defaultFilters(),modal='',target='',retained=null,originalDraft='',l
 function defaultFilters(){return {who:'',type:'',period:'',priority:false,sort:'date'}}
 function initial(example){
  const family={v:1,rev:0,members:[
-  {id:'h',name:'hanhan',role:'admin',color:'sun',active:true},
-  {id:'x',name:'xiaoxiao',role:'member',color:'jade',active:true}
+  {id:'h',name:'hanhan',role:'member',color:'sun',active:true},
+  {id:'x',name:'xiaoxiao',role:'admin',color:'jade',active:true}
  ],tasks:[],logs:[]};
  if(!example)return family;
  const noon=(n,hm)=>new Date(addDays(today(),n)+'T'+hm+':00').getTime();
@@ -9832,18 +10055,18 @@ function initial(example){
 const dataKey=()=>keyBase+mode;
 function read(k){
  if(fullDemo)return null;
- try{return localStorage.getItem(k)}catch{return null}
+ if(k===dataKey())return Household.initial('memo')?JSON.stringify(Household.initial('memo')):null; if(k===keyBase+'phone163')return Household.forms.memo||null;return Household.read(Household.user.id+'.'+k);
 }
 function warnStorage(msg){storeAlert.textContent=msg;storeAlert.hidden=!msg}
 function remember(k,v){
  if(fullDemo)return true;
- try{localStorage.setItem(k,v);return true}catch{warnStorage('浏览器存储不可用，本次更改仅在此页保留。');return false}
+ if(k===dataKey())return false;if(k===keyBase+'phone163'){Household.saveDraft('memo',v);return true}Household.put(Household.user.id+'.'+k,v);return true
 }
 function save(){
  db.rev=(db.rev||0)+1;revision=db.rev;
  const value=JSON.stringify(db);
  cache.set(mode,value);
- if(!invalidStores.has(mode))remember(dataKey(),value);
+ Household.set('memo',db,db.logs[0]?.action+' · '+(db.logs[0]?.detail||''));
 }
 function load(){
  warnStorage('');
@@ -9857,22 +10080,27 @@ function load(){
  }else db=current;
  if(invalidStores.has(mode))warnStorage('清单读取失败，当前仅使用临时副本。');
  revision=db.rev||0;
- const saved=read(dataKey()+'_actor');
- actor=db.members.find(m=>m.id===saved&&m.active)?.id||db.members.find(m=>m.active&&m.role==='admin').id;
+ actor=Household.user.id;
+ for(const a of Household.accounts){
+  let m=db.members.find(v=>v.id===a.id);
+  if(!m){m={id:a.id,color:a.id==='x'?'jade':'sun'};db.members.push(m)}
+  Object.assign(m,{role:a.id==='x'?'admin':'member',name:a.name,active:true});
+ }
+
 }
 const user=id=>db.members.find(m=>m.id===id);
 const nameOf=id=>user(id)?.name||'历史成员';
-const admin=()=>user(actor)?.role==='admin';
-const writable=()=>user(actor)?.active&&user(actor).role!=='viewer';
+const admin=()=>Household.user.admin;
+const writable=()=>true;
 const task=id=>db.tasks.find(t=>t.id===id);
-const allowed=t=>!!t&&writable()&&(admin()||t.by===actor||t.who.includes(actor));
+const allowed=t=>!!t&&writable();
 const claimable=t=>!!t&&writable()&&t.state==='open'&&!t.who.length;
 const available=()=>db.members.filter(m=>m.active&&m.role!=='viewer');
 const assigned=t=>t.who.includes(actor);
 function record(action,t,detail=''){
  const at=Date.now();
  if(t)t.updated=at;
- db.logs.unshift({at,actor,task:t?.id||'',action,detail:detail||t?.title||''});
+ db.logs.unshift({id:uid(),at,actor,task:t?.id||'',action,detail:detail||t?.title||''});
 }
 function flash(msg,undo=null){
  clearTimeout(flashTimer);undoAction=undo;
@@ -9884,22 +10112,22 @@ function clearFlash(){clearTimeout(flashTimer);undoAction=null;flashBox.hidden=t
 function commit(msg,undo=null){
  save();closePanel();render();flash(msg,undo);
 }
-function setActor(id){
- if(!user(id)?.active)return;
- actor=id;remember(dataKey()+'_actor',id);clearFlash();closePanel();
- filters=defaultFilters();scope='all';query='';searching=false;
- if(page==='list')status='open';
- if(page==='alerts')scope='mine';
- render(true);flash('已切换为 '+nameOf(actor));
-}
-function setMode(next,reset=false){
- if(fullDemo&&next==='home'){demoWindow('memo');return}
- clearFlash();closePanel();mode=next;remember(modeKey,next);
- if(reset){db=initial(true);actor='h';remember(dataKey()+'_actor',actor);save()}
- else load();
- page='list';scope='all';filters=defaultFilters();status='open';searching=false;query='';dateCursor=today();
- render(true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function finish(t,state,reason=''){
  if(t?.state!=='open'||!allowed(t))return;
  const previous=JSON.stringify(t),now=Date.now(),next=nextDate(t,now);
@@ -10001,16 +10229,16 @@ function avatar(id){
 }
 function titlebar(){
  const m=user(actor);
- const title={list:'家庭备忘录',calendar:'日程',alerts:'提醒',family:'家庭成员'}[page];
+ const title={list:'家庭备忘录',calendar:'日程',alerts:'提醒',family:'管理'}[page];
  const right=page==='list'?tool('search',searching?'close':'search',searching?'关闭搜索':'搜索任务'):'';
- head.innerHTML=`<h1>${title}</h1>${btn('source',mode==='demo'?'示例':'自用','fm-source','切换清单 · '+(mode==='demo'?'示例':'自用'))}
- <div class="fm-gap"></div>${right}${btn('users',avatar(actor)+`<span>${esc(m.name)}</span>`,'fm-account','切换成员 · '+m.name)}`;
+ head.innerHTML=`<h1>${title}</h1>${btn('source',mode==='demo'?'退出演示':'演示数据','fm-source','切换清单 · '+(mode==='demo'?'退出演示':'演示数据'))}
+ <div class="fm-gap"></div>${right}${btn('users',avatar(actor)+`<span>${esc(m.name)}</span>`,'fm-account','管理账号 · '+m.name)}`;
  bar.hidden=!(page==='list'&&searching);
  if(!bar.hidden&&!byId('fmQuery'))bar.innerHTML=`<label>${ico('search')}<input type="search" id="fmQuery" maxlength="100" placeholder="搜索任务、成员、步骤或备注" aria-label="搜索任务"></label>`;
  if(!bar.hidden)byId('fmQuery').value=query;
 }
 function actions(){
- const tabs=[['list','list','任务清单'],['calendar','date','日程'],['new','plus','新建任务'],['alerts','bell','提醒'],['family','group','家庭成员']];
+ const tabs=[['list','list','任务清单'],['calendar','date','日程'],['new','plus','新建任务'],['alerts','bell','提醒'],['family','group','管理']];
  const unread=db.tasks.filter(t=>assigned(t)&&(overdue(t)||alertDue(t))).length;
  dock.innerHTML=tabs.map(([id,symbol,label])=>{
   if(id==='new')return writable()?btn('create',ico('plus')+'新建','fm-new','新建任务'):btn('users',ico('lock')+'只读','fm-read','切换成员');
@@ -10292,28 +10520,28 @@ function familyPage(){
  const cards=db.members.map(m=>{
   const count=db.tasks.filter(t=>t.state==='open'&&t.who.includes(m.id)).length;
   const me=m.id===actor,role=m.active?roles[m.role]:'已停用';
-  const overflow=admin()?tool('member','edit','编辑成员 '+m.name,m.id):'';
+  const overflow=admin()&&!['h','x'].includes(m.id)?tool('member','edit','编辑成员 '+m.name,m.id):'';
   const label=`${avatar(m.id)}<span class="fm-member-name"><b>${esc(m.name)}${me?'<em>当前</em>':''}</b><small>${role}</small></span><span class="fm-load">${count} 件待办</span>`;
   return `<div class="fm-member${m.active?'':' fm-off'}">${btn('for-member',label,'fm-person','查看 '+m.name+' 的任务',m.id)}${overflow}</div>`;
  }).join('');
- return `<div class="fm-card fm-roster"><div class="fm-line"><strong>家庭分工</strong><span class="fm-gap"></span>
- ${admin()?btn('member',ico('addUser')+'添加成员','fm-text') :btn('users',ico('source')+'切换成员','fm-text')}</div>${cards}</div>
- <div class="fm-card fm-links">${rowLink('users','source','切换成员',nameOf(actor))}${rowLink('logs','history','家庭动态',db.logs.length+' 条')}${rowLink('help','help','功能与角色说明')}</div>
- <div class="fm-card fm-links">${rowLink('source','book','当前清单',mode==='demo'?'示例':'自用')}${rowLink('export','save','导出清单','JSON')}
- ${mode==='demo'&&admin()?rowLink('reset-demo','undo','还原示例数据'):''}</div>
- <p class="fm-local">备忘录仅保存在当前浏览器，不同设备不会同步。</p>
- <div class="fm-version">HHX · 家庭备忘录 v0.2</div>`;
+ return `<hhx-manager app="memo"></hhx-manager><details class="hx-native"><summary>家庭分工与提醒</summary><div class="fm-card fm-roster"><div class="fm-line"><strong>家庭分工</strong><span class="fm-gap"></span>
+  ${admin()?btn('member',ico('addUser')+'添加成员','fm-text'):''}</div>${cards}</div>
+  <div class="fm-card fm-links">${rowLink('logs','list','任务动态')}${rowLink('phone','bell','手机提醒')}${rowLink('export','save','导出清单','JSON')}${rowLink('help','help','功能说明')}</div></details>`;
+
+
+
+
 }
 function render(resetScroll=false){
  titlebar();actions();renderBody();
  if(resetScroll)scroller.scrollTop=0;
 }
 function renderBody(){
- body.innerHTML=({list:listPage,calendar:calendarPage,alerts:alertsPage,family:familyPage})[page]();
+ const keep=body.querySelector('details.hx-native')?.open; body.innerHTML=({list:listPage,calendar:calendarPage,alerts:alertsPage,family:familyPage})[page]();if(keep&&body.querySelector('details.hx-native'))body.querySelector('details.hx-native').open=true;
  lastTime=Math.floor(Date.now()/60000);
 }
 function go(next){
- clearFlash();closePanel();clearFilters();page=next;status='open';
+ clearFlash();closePanel();clearFilters();page=next;Household.remember('memo',next);status='open';
  if(page==='alerts')scope='mine';
  if(page==='calendar')dateCursor=today();
  render(true);
@@ -10369,32 +10597,35 @@ function showFilters(){
  ${field('优先级',select('fmFPriority',{'':'全部',1:'低',2:'普通',3:'高',4:'紧急'},filters.priority||''))}`;
  showPanel('filters','筛选与排序',html,secondary('clear','重置','','undo')+primary('apply','应用'));
 }
-function showUsers(){
- const people=db.members.filter(m=>m.active).map(m=>btn('switch',`${avatar(m.id)}
- <span class="fm-member-name"><b>${esc(m.name)}</b><small>${roles[m.role]}</small></span>${m.id===actor?ico('yes'):''}`,'fm-person','',m.id,mark(m.id===actor))).join('');
- showPanel('people','切换成员',`<div class="fm-switch">${people}</div>`,secondary('manage','管理家庭','','group'));
-}
+
+
+
+
+
 function showMember(m){
- if(!admin())return;
- const self=m?.id===actor;
+ if(!admin()||['h','x'].includes(m?.id))return;
+
  const memberInfo=field('成员称呼',`<input id="fmName" class="fm-input" placeholder="输入称呼" maxlength="16" value="${esc(m?.name)}">`);
- const roleButtons=Object.entries(roles).map(([id,txt])=>`<label class="fm-role"><input type="radio" name="fmRole" value="${id}" ${(m?.role||'member')===id?'checked':''} ${self?'disabled':''}>
- <span>${txt}<small>${({admin:'管理成员，可调整全部任务',member:'创建、认领和处理相关任务',viewer:'查看清单、日程和动态'})[id]}</small></span></label>`).join('');
- const toggle=m&&!self?btn(m.active?'ask-disable':'activate',m.active?'停用成员':'重新启用',m.active?'fm-red':'fm-outline','',m.id):'';
- showPanel('member',m?'编辑成员':'添加成员',memberInfo+`<div class="fm-roles">${roleButtons}</div>`+
- (self?'<p class="fm-copy">当前管理员不能修改自己的角色或停用自己。</p>':''),
+ const toggle=m?btn(m.active?'ask-disable':'activate',m.active?'停用成员':'重新启用',m.active?'fm-red':'fm-outline','',m.id):'';
+ showPanel('member',m?'编辑成员':'添加成员',memberInfo+'<p class="fm-copy">用于分配家庭任务，不增加登录账号。</p>',
+
+
+
+
  toggle+primary('save-member','保存',m?.id||''),m?.id||'',m?'':'fmName');
 }
 function saveMember(id){
- if(!admin())return;
- const name=byId('fmName').value.trim(),role=panel.querySelector('input[name=fmRole]:checked')?.value||panel.querySelector('input[name=fmRole][checked]')?.value;
- if(!name||!Object.keys(roles).includes(role))return errorText('请填写称呼并选择角色','fmName');
+ if(!admin()||['h','x'].includes(id))return;
+ const name=byId('fmName').value.trim(),role='member';
+ if(!name)return errorText('请填写称呼','fmName');
+
+
  if(db.members.some(m=>m.id!==id&&m.name.toLowerCase()===name.toLowerCase()))return errorText('该称呼已存在','fmName');
  let m=user(id);
  if(m){
-  if(id===actor&&role!=='admin')return;
-  const unassign=role==='viewer'&&m.role!=='viewer';
-  if(unassign&&db.tasks.some(t=>t.state==='open'&&t.who.includes(id)))return errorText('该成员还有待办，请先改派或停用成员。');
+
+
+
   record('修改成员',null,m.name+' → '+name+' · '+roles[role]);
   m.name=name;m.role=role;
  }else{
@@ -10404,27 +10635,27 @@ function saveMember(id){
  commit('成员资料已保存');
 }
 function setActive(id,on){
- const m=user(id);if(!admin()||!m||actor===id||m.active===on)return;
+ const m=user(id);if(!admin()||!m||['h','x'].includes(id)||m.active===on)return;
  m.active=on;
  if(!on)for(const t of db.tasks.filter(t=>t.state==='open'&&t.who.includes(id))){
   t.who=t.who.filter(x=>x!==id);record('调整指派',t,t.title+' · '+peopleNames(t));
  }
  record(on?'启用成员':'停用成员',null,m.name);commit(on?'已启用':'已停用，保留历史记录');
 }
-function showSource(){
- const pick=(id,title,copy)=>btn('set-mode',`${ico('book')}<span class="fm-member-name"><b>${title}</b><small>${copy}</small></span>${id===mode?ico('yes'):''}`,
-  'fm-person','',id,mark(mode===id));
- showPanel('mode','切换清单',`<div class="fm-switch">${pick('demo','示例清单','体验分工、到期和历史记录')}${pick('home','自用清单','从空清单开始，单独保存')}</div>
- <p class="fm-copy">两份清单各自保存在当前浏览器。角色切换用于演示家庭协作，暂不跨设备同步。</p>`);
-}
+
+
+
+
+
+
 function logList(rows){
  return `<ol class="fm-log">${[...rows].sort((a,b)=>b.at-a.at).map(e=>`<li><div><b>${esc(nameOf(e.actor))} · ${esc(e.action)}</b><time>${timestamp(e.at)}</time></div>
  <span>${esc(e.detail)}</span></li>`).join('')}</ol>`;
 }
 function showHelp(){
  const rules=[
-  ['分工','点右上角头像切换成员。管理员管理全家，成员可新建、认领和处理自己创建或负责的任务，只读成员仅查看。多人任务中一人完成，全家同步看到这条任务的状态。'],
-  ['两份清单','点标题旁的“示例”或“自用”切换。两份数据互不影响。当前原型只在同一浏览器模拟角色，不提供账号认证或手机推送。'],
+  ['分工','管理员可维护家庭成员，两位登录用户均可创建和处理任务。'],
+  ['家庭空间','登录后可在设备间同步。演示修改不写入正式空间。'],
   ['时限与提醒','未设日期的任务留在清单。只选日期时按当天结束计算。提醒页按截止时间提前提示，逾期会继续保留，直到有人处理。'],
   ['重复与延期','每天、每周或每月按原日期推算。延期只改本次，下一次仍按原计划。完成或跳过本次后，生成一条未来待办，跳过已过的期次。月底无对应日期时取该月末。'],
   ['完成与不做','点圆圈完成，点任务可编辑、延期或选择不做。历史保留原因、经办人和时间。可立即撤销，也可稍后恢复。恢复重复任务的历史时只恢复这一条。'],
@@ -10567,11 +10798,11 @@ function runAction(b){
  const id=b.dataset.id,act=b.dataset.fm,t=task(id);
  switch(act){
   case 'page':go(id);break;
-  case 'users':showUsers();break;
-  case 'switch':setActor(id);break;
+  case 'users':Household.openAdmin('memo','account');break;
+
   case 'manage':go('family');break;
-  case 'source':showSource();break;
-  case 'set-mode':if(id===mode)closePanel();else setMode(id);break;
+  case 'source':demoWindow('memo');break;
+
   case 'member':showMember(user(id));break;
   case 'save-member':saveMember(id);break;
   case 'activate':setActive(id,true);break;
@@ -10586,9 +10817,9 @@ function runAction(b){
   case 'logs':showPanel('logs','家庭动态',db.logs.length?logList(db.logs):empty('还没有动态'));break;
   case 'export':exportList();break;
   case 'help':showHelp();break;
-  case 'reset-demo':showPanel('reset','还原示例清单？','<p class="fm-copy">仅替换示例清单中的成员和任务，自用清单和美食数据不受影响。</p>',
-    secondary('dismiss','取消')+btn('restore-demo','还原示例','fm-red'));break;
-  case 'restore-demo':if(mode==='demo'&&admin())setMode('demo',true);break;
+
+
+
   case 'status':status=id;filters.period='';filters.sort='date';if(scope==='free')scope='all';render(true);break;
   case 'scope':scope=id;if(scope!=='all')filters.who='';renderBody();break;
   case 'search':
@@ -10679,15 +10910,26 @@ panel.addEventListener('keydown',e=>{
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 
 function refreshDate(){
- if(fm.hidden||dialog.open||document.hidden||Math.floor(Date.now()/60000)===lastTime)return;
+ if(page==='family'||fm.hidden||dialog.open||document.hidden||Math.floor(Date.now()/60000)===lastTime)return;
  renderBody();actions();
 }
+Household.register('memo',{
+ root:document,columns:[['任务','分类'],['任务','分类'],['任务','分类']],types:['任务','已完成','已跳过'],search:'任务、成员、备注、步骤',
+ state:()=>db||initial(fullDemo),go(t){if(t==='manage')t='family';if(['family','calendar','list','alerts'].includes(t))go(t)},
+ rows(kind){
+  return (db||initial(fullDemo)).tasks.filter(t=>t.state===['open','done','skip'][kind]).map(t=>({date:t.date||'—',title:t.title,note:t.who.map(id=>db?nameOf(id):id).join('、')||'待认领',type:t.kind,
+   search:[t.note,...t.steps.map(s=>s.text)].join(' '),raw:t,editable:allowed(t),editName:kind?'重新打开':'编辑',
+   edit(){if(kind){if(confirm('将这条任务重新打开？'))restore(t)}else showEditor(t)},
+   remove(){db.tasks=db.tasks.filter(x=>x!==t);record('删除任务',t);commit('已删除任务')}
+  }));
+ }
+});
 const kitchen = byId("hhxKitchen");
 let currentModule = "";
 function moduleView(key) {
   const memo = key === "memo", cooking = key === "kitchen";
   const changed = key !== currentModule;
-  if (memo && !db) { mode = fullDemo || read(modeKey)==="demo" || (!read(modeKey)&&read(keyBase+"demo")&&!read(keyBase+"home")) ? "demo" : "home"; load(); }
+  if (memo && !db) {mode=fullDemo?'demo':'home';load()}
   if (cooking) mountKitchen(kitchen);
   if (!memo && dialog.open) closePanel();
   if (!cooking) kitchen.shadowRoot?.getElementById("dialog")?.close();
@@ -10703,10 +10945,10 @@ function moduleView(key) {
     button.tabIndex = selected ? 0 : -1;
   });
   if ((memo || cooking || key==="travel") && changed) document.dispatchEvent(new Event("hhx:memo"));
-  currentModule = key;
+  currentModule = key;Household.enter(key);
   document.body.classList.toggle("kitchen-theme", key === "kitchen");
   if (memo) {
-    document.title = "家庭备忘录 · HHX v1.66";
+    document.title = "家庭备忘录 · HHX v2.0";
     if (!liveTimer) liveTimer = setInterval(refreshDate, 30000);
     render();
     return;
@@ -10772,19 +11014,633 @@ modules.addEventListener("keydown", event => {
 });
 window.addEventListener('hashchange',enter);
 document.addEventListener('visibilitychange',refreshDate);
-window.addEventListener('storage',e=>{
- if(fullDemo||!db)return;
- if(e.key===keyBase+'demo'||e.key===keyBase+'home')cache.delete(e.key.slice(keyBase.length));
- if(e.key!==dataKey()||!e.newValue)return;
- const id=actor;load();
- if(user(id)?.active)actor=id;
- clearFlash();
- if(dialog.open)closePanel();
- if(!fm.hidden){render();flash('清单已在其他页面更新')}
-});
-if(!fullDemo&&(prefs.ring||prefs.local)&&read(modeKey)!=='demo'&&read(keyBase+'home')){mode='home';load()}
+if(!fullDemo&&(prefs.ring||prefs.local)){mode='home';load()}
+
+
+
+
+
+
+
+
+
+
 enter();
 })();
+</script>
+<script>
+// Shared application boundary. No business module starts before a verified session.
+const Household=(()=>{
+ 'use strict';
+ const endpoint='https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-sync';
+ const demo=new URLSearchParams(location.search).get('demo')==='1',id=k=>document.getElementById(k);
+ const apps={food:'美食地图',kitchen:'家庭厨房',travel:'出行',memo:'家庭备忘录'};
+ const names={...apps,account:'账号与系统'},hs='hhx.v2.session',tab='hhx.v2.tab.';
+ const read=(key,storage=localStorage)=>{try{return storage.getItem(key)||''}catch{return ''}};
+ const put=(k,v,storage=localStorage)=>{try{if(v)storage.setItem(k,v);else storage.removeItem(k)}catch{}};
+ const clone=v=>JSON.parse(JSON.stringify(v));
+ function equal(a,b){
+  if(a===b)return true;
+  if(!a||typeof a!=='object'||!b||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+ }
+ const codecs={food:{records:'id',homes:'id'},kitchen:{recipes:'id',meals:'object',expenses:'id'},travel:{legs:'id',journals:'id'},memo:{tasks:'id',logs:'id'}};
+ const model={},synced={},versions={},hooks={},queue={},errors={},notes={},busy={},turn={},opIds={},forms={};
+ let user=null,marker=demo?'':read(hs),memorySession='',unlock=null,db=null,started=false,stopping=false,active='food';
+ let accounts=[{id:'h',name:'hanhan'},{id:'x',name:'xiaoxiao'}],serial=Promise.resolve(),warnTimer=0,checkAt=0,applying=false;
+ const demoLogs=[],demoBackups=[];
+ const explain=n=>({400:'输入格式不符合要求',401:'账号或密码有误，或登录已过期',403:'当前账号无此权限',404:'内容已不存在',409:'云端已有更新',413:'单次内容过大，请分批保存',429:'尝试次数过多，请稍后再试',502:'云端暂不可用，请重试'})[n]||'连接失败，请检查网络后重试';
+ function toast(text){
+  const el=id('hxToast');el.textContent=text;el.hidden=false;clearTimeout(warnTimer);warnTimer=setTimeout(()=>el.hidden=true,3300);
+ }
+ function end(reason){
+  if(stopping)return;stopping=true;put(hs,'');memorySession='';document.documentElement.classList.remove('hx-ready');
+  if(reason)put('hhx.v2.notice',reason,sessionStorage);
+  location.replace(location.origin+location.pathname);
+ }
+ async function rpc(op,data={}){
+  if(demo)throw Error('演示模式不连接正式库');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),35000);
+  try{
+   let r;
+   try{
+    r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'include',cache:'no-store',redirect:'error',signal:ctl.signal,
+      body:JSON.stringify({op,data,id:marker,memorySession:memorySession||undefined})});
+   }catch{throw Error(explain(0))}
+   if(!r.ok){
+    if(r.status===401&&started&&op!=='account'&&op!=='logout')end('请重新登录');
+    throw Object.assign(Error(explain(r.status)),{code:r.status});
+   }
+   return op==='getPhoto'?r.text():r.json();
+  }finally{clearTimeout(timer)}
+ }
+ function pack(app,d){
+  if(!d)return {};
+  const meta={...d},res={},order={};
+  delete meta.logs;delete meta.log;delete meta.activeUser;
+  if(app==='food')delete meta.users;
+  if(app==='memo')delete meta.rev;
+  for(const [field,key] of Object.entries(codecs[app])){
+   const col=d[field]||[];delete meta[field];
+   const items=key==='object'?Object.entries(col):col.map((v,i)=>[String(v[key]??i),v]);
+   order[field]=[];
+   for(let [k,v] of items){
+    let name=field+':'+k;
+    if(Object.hasOwn(res,name))throw Error('重复记录编号，请检查后再试');
+    res[name]=v;order[field].push(k);
+   }
+  }
+  res['@meta']={meta,order};return res;
+ }
+ function unpack(app,rows){
+  if(!rows?.['@meta'])return null;
+  const {meta,order}=rows['@meta'],d={...meta};
+  for(const [field,key] of Object.entries(codecs[app])){
+   const items=(order[field]||[]).map(k=>[k,rows[field+':'+k]]).filter(([,v])=>v!=null);
+   d[field]=key==='object'?Object.fromEntries(items):items.map(([,v])=>v);
+  }
+  if(app==='food'){d.users=accounts.map(x=>x.name);d.space='live';d.schema=1;d.logs=[]}
+  if(app==='travel')d.log=[];else if(app==='memo'){d.rev=0}else d.logs=[];
+  return d;
+ }
+ const enc=new TextEncoder(),decoder=new TextDecoder(),attachments=new Map(),byRef=new Map();
+ async function files(v,write){
+  if(typeof v==='string'&&write&&/^data:image\/(jpeg|png|jpg|webp|gif|avif);base64,/i.test(v)){
+   if(attachments.has(v))return attachments.get(v);
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(v))),n=>n.toString(16).padStart(2,'0')).join('');
+   const ref={_hhxPhoto:hash};
+   if(!byRef.has(hash))await rpc('putPhoto',{hash,body:v});
+   attachments.set(v,ref);byRef.set(hash,v);return ref;
+  }
+  if(!v||typeof v!=='object')return v;
+  if(!write&&typeof v._hhxPhoto==='string'){
+   const hash=v._hhxPhoto;
+   if(!byRef.has(hash)){
+    const image=await rpc('getPhoto',{hash});byRef.set(hash,image);attachments.set(image,v);
+   }
+   return byRef.get(hash);
+  }
+  const result=Array.isArray(v)?[]:Object.create(null);
+  for(const k of Object.keys(v))result[k]=await files(v[k],write);
+  return result;
+ }
+ // Only the server can return the decryption key for this session.
+ async function cacheOpen(secret){
+  if(!globalThis.indexedDB||!globalThis.crypto?.subtle)return;
+  try{
+   unlock=await crypto.subtle.importKey('raw',Uint8Array.from(secret.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['encrypt','decrypt']);
+   db=await new Promise((ok,no)=>{
+    const r=indexedDB.open('HHX-PWA-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('encrypted');
+    r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=no;
+   });
+  }catch{db=null}
+ }
+ async function cached(k,val){
+  if(!db||!unlock||demo||stopping)return null;
+  const key=marker+'/'+k;
+  try{
+   if(val!==undefined){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const body=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(key)},unlock,enc.encode(JSON.stringify(val)));
+    return await new Promise((ok,no)=>{const t=db.transaction('encrypted','readwrite');t.objectStore('encrypted').put({iv,body},key);t.oncomplete=()=>ok(true);t.onerror=t.onabort=no});
+   }
+   const box=await new Promise((ok,no)=>{const r=db.transaction('encrypted').objectStore('encrypted').get(key);r.onsuccess=()=>ok(r.result);r.onerror=no});
+   if(!box)return null;
+   return JSON.parse(decoder.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:box.iv,additionalData:enc.encode(key)},unlock,box.body)));
+  }catch{return null}
+ }
+ function saveCopy(app){
+  if(!db||demo)return;
+  const item={rev:versions[app],operation:opIds[app],rows:synced[app],pending:queue[app]?model[app]:null,note:notes[app]};
+  serial=serial.then(()=>cached(app,item));
+ }
+ const saveDraft=(app,d)=>{if(demo)return;forms[app]=clone(d);serial=serial.then(()=>cached('drafts',forms))};
+ const changed=()=>Object.keys(apps).filter(a=>queue[a]);
+ function status(){
+  let a=Object.keys(errors)[0];
+  const state=demo?'演示':a?apps[a]+' · '+errors[a]:changed().length?'待同步':'已同步';
+  document.querySelectorAll('[data-hx-state]').forEach(e=>{e.textContent=state;e.dataset.problem=String(!!a)});
+  document.dispatchEvent(new CustomEvent('hx-state',{detail:state}));
+  if(a&&started)toast(state+'，请在管理中处理');
+  return state;
+ }
+ const jobs={};
+ function demoSnapshot(kind='手动',time=Date.now()){
+  if(!demo)return;
+  const data=Object.fromEntries(Object.entries(hooks).map(([key,h])=>[key,pack(key,clone(h.state()))]));
+  const items=Object.values(data).reduce((n,group)=>n+Object.keys(group).length-1,0);
+  demoBackups.unshift({id:time,actor:kind==='自动'?'系统':user.name,stamp:time,kind,items,data});
+ }
+ function addSampleLogs(app,h,now){
+  h.rows(0).slice(0,10).forEach((r,i)=>demoLogs.push({id:app+i,stamp:now-(i*4+Object.keys(apps).indexOf(app))*2820000,actor:accounts[i%2].name,app,action:'新增'+h.types[0],ok:true,detail:r.title}));
+  demoLogs.sort((a,b)=>b.stamp-a.stamp);
+ }
+ function seedDemo(){
+  const now=Date.now(),day=86400000,monday=new Date(now);
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);monday.setHours(2,0,0,0);
+  if(monday>now)monday.setDate(monday.getDate()-7);
+  for(const [app,h] of Object.entries(hooks))addSampleLogs(app,h,now);
+  for(let i=2;i>=0;i--)demoSnapshot('自动',+monday-i*7*day);
+ }
+ function set(app,d,note){
+  if(applying||stopping)return;
+  if(demo){
+   if(note)demoLogs.unshift({id:Date.now(),stamp:new Date().toISOString(),actor:user.name,app,action:'记录',ok:true,detail:note});
+   return;
+  }
+  model[app]=clone(d);queue[app]=true;opIds[app]=crypto.randomUUID();turn[app]=(turn[app]||0)+1;notes[app]=String(note||'保存修改').slice(0,160);
+  saveCopy(app);clearTimeout(jobs[app]);jobs[app]=setTimeout(()=>flush(app),230);status();
+ }
+ async function flush(app){
+  if(!queue[app]||demo||stopping)return;
+  if(busy[app])return busy[app];
+  busy[app]=(async()=>{
+   try{
+    while(queue[app]&&!stopping){
+     const generation=turn[app],operation=opIds[app],d=model[app],note=notes[app],old=synced[app]||{},next=pack(app,d),changes={};
+     for(const k of new Set([...Object.keys(old),...Object.keys(next)])){
+      if(!equal(old[k],next[k]))changes[k]=next[k]??null;
+     }
+     if(Object.keys(changes).length){
+      const rows=await files(changes,true);
+      const r=await rpc('save',{app,operation,base:versions[app]||0,rows,note});
+      versions[app]=r.rev;synced[app]=next;
+     }
+     delete errors[app];if(turn[app]===generation)queue[app]=false;
+     saveCopy(app);
+    }
+   }catch(e){errors[app]=e.code===409?'版本冲突':e.message}
+  })();
+  try{await busy[app]}finally{busy[app]=null;status()}
+ }
+ async function flushAll(){
+  await Promise.all(changed().map(flush));await serial;
+  if(changed().length)throw Error('还有未同步的更改，请先处理冲突或重试');
+ }
+ async function loadModule(app,version){
+  const local=await cached(app);
+  let rev=local?.rev||0,rows=local?.rows||{};
+  if(!local?.pending&&rev!==version){
+   const remote=await rpc('read',{app,since:rev});
+   const updates=await files(remote.rows,false);
+   for(const k in updates){if(updates[k]==null)delete rows[k];else rows[k]=updates[k]}
+   rev=remote.rev;
+  }
+  versions[app]=rev;synced[app]=rows;model[app]=local?.pending||unpack(app,rows);
+  if(local?.pending){queue[app]=true;notes[app]=local.note;opIds[app]=local.operation||crypto.randomUUID()}
+  saveCopy(app);
+ }
+ function initial(app){return model[app]?clone(model[app]):null}
+ async function exportSnapshot(data){
+  if(!user.admin||!confirm('下载四个应用的完整数据和照片？导出文件未加密，请妥善保管。'))return;
+  const hydrated=await files(data,false);
+  const file=new Blob([JSON.stringify({format:'hhx.family.v2',data:hydrated})],{type:'application/json'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(file);
+  link.download='HHX_'+(demo?'演示_':'家庭备份_')+new Date().toISOString().slice(0,10)+'.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),20000);
+ }
+ async function downloadChanges(app){
+  const blob=new Blob([JSON.stringify(model[app],null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.download='HHX_'+apps[app]+'_本机副本.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ }
+ async function resolveConflict(app,keep){
+  if(!queue[app]||busy[app])return;
+  const generation=turn[app];
+  const remote=await rpc('read',{app,since:0}),rows=await files(remote.rows,false),merged=clone(rows),old=synced[app],next=pack(app,model[app]);
+  if(generation!==turn[app]||busy[app]||!queue[app])throw Error('当前内容已变化，请重试');
+  if(!keep){
+   if(!confirm('放弃本机尚未同步的修改，重新载入云端？建议先下载本机副本。'))return;
+   await serial;await cached(app,{rev:remote.rev,rows});location.reload();return;
+  }
+  const keys=new Set([...Object.keys(old),...Object.keys(next)]);
+  opIds[app]=crypto.randomUUID();
+  for(const k of keys)if(!equal(old[k],next[k])){
+   if(k==='@meta'){
+    const meta={...(rows[k]?.meta||{})},order={};
+    for(const f of new Set([...Object.keys(old[k]?.meta||{}),...Object.keys(next[k]?.meta||{})])){
+     if(!equal(old[k]?.meta?.[f],next[k].meta[f])){
+      if(!equal(rows[k]?.meta?.[f],old[k]?.meta?.[f])&&!equal(rows[k]?.meta?.[f],next[k].meta[f]))throw Error('双方都修改了同一项设置，请先下载本机副本');
+      meta[f]=next[k].meta[f];
+     }
+    }
+    for(const field in codecs[app]){
+     const a=rows[k]?.order?.[field]||[],b=next[k]?.order?.[field]||[];
+     order[field]=[...new Set([...a,...b])].filter(id=>{
+      const name=field+':'+id;
+      return next[name]!=null&&rows[name]!=null||old[name]==null&&(next[name]!=null||rows[name]!=null);
+     });
+    }
+    merged[k]={meta,order};continue;
+   }
+   if(!equal(rows[k],old[k])&&!equal(rows[k],next[k]))throw Error('同一条记录两端均已修改，请先下载本机副本');
+   if(next[k]==null)delete merged[k];else merged[k]=next[k];
+  }
+  versions[app]=remote.rev;synced[app]=rows;model[app]=unpack(app,merged);notes[app]='合并独立修改';
+  await flushAll();location.reload();
+ }
+ const register=(app,adapter)=>{
+  hooks[app]=adapter;
+  if(demo&&demoBackups.length){
+   const rows=pack(app,clone(adapter.state()));
+   for(const b of demoBackups)if(!b.data[app]){b.data[app]=rows;b.items+=Object.keys(rows).length-1}
+   if(!demoLogs.some(x=>x.app===app))addSampleLogs(app,adapter,Date.now());
+  }
+  const panel=adapter.root.querySelector('hhx-manager[app='+app+']');
+  if(panel&&!panel.main)panel.connectedCallback();
+ };
+ function enter(app){active=app;put(tab+'active',app,sessionStorage)}
+ function navigate(app,view){
+  if(active!==app)document.querySelector('#hhxModules [data-id="'+app+'"]')?.click();
+  if(view)hooks[app]?.go(view);
+ }
+ function remember(app,view){if(!demo)put(tab+app,view,sessionStorage)}
+ function openAdmin(app,view='records'){
+  navigate(app,'manage');setTimeout(()=>{const el=hooks[app]?.root?.querySelector('hhx-manager[app='+app+']');el?.select(view)},0);
+ }
+ async function logout(){
+  await flushAll();
+  if(!confirm('退出当前账号并清除本机登录状态？'))return;
+  await rpc('logout');end('');
+ }
+ async function sync(){
+  await flushAll();location.reload();
+ }
+ async function mount(result){
+  if(!demo){
+   user=result.user;marker=result.id;put(hs,marker);
+   await cacheOpen(result.cache);
+   await Promise.all(Object.keys(apps).map(a=>loadModule(a,result.versions[a])));
+   Object.assign(forms,await cached('drafts')||{});
+  }
+  started=true;
+  for(const node of document.querySelectorAll('script[type="text/hhx"]')){
+   const script=document.createElement('script');script.textContent=node.textContent;
+   node.replaceWith(script);
+  }
+  if(demo){mountKitchen(id('hhxKitchen'));seedDemo()}
+  document.documentElement.classList.add('hx-ready');id('hxGate').hidden=true;
+  id('hxPass').value='';id('hxPass').disabled=true;
+  if(!demo){
+   const prev=read(tab+active,sessionStorage);
+   if(prev)hooks[active]?.go(prev);
+   for(const app of changed())if(!errors[app])flush(app);
+  }
+  status();
+ }
+ async function login(e){
+  e.preventDefault();if(started)return;
+  const password=id('hxPass').value,name=id('hxName').value;
+  if(!password||!name)return;
+  await process(async()=>{
+   let result=await rpc('login',{name,password});marker=result.id;
+   try{result=await rpc('open')}catch(err){
+    if(err.code!==401)throw err;
+    result=await rpc('login',{name,password,memory:true});memorySession=result.memorySession;
+   }
+   id('hxPass').value='';await mount(result);
+  });
+ }
+ async function process(fn){
+  id('hxSubmit').disabled=true;id('hxNotice').textContent='正在连接…';
+  try{await fn();id('hxNotice').textContent=''}catch(err){
+   id('hxNotice').textContent=err.message;
+   if(err.code===401){put(hs,'');marker='';memorySession='';id('hxPass').value=''}
+  }finally{id('hxSubmit').disabled=false}
+ }
+ function fill(list){
+  accounts=list;id('hxName').replaceChildren();
+  for(const a of accounts){let option=document.createElement('option');option.value=a.name;option.textContent=a.name;id('hxName').append(option)}
+ }
+ async function check(){
+  if(demo||!started||stopping||Date.now()-checkAt<12000)return;
+  checkAt=Date.now();
+  try{
+   const fresh=await rpc('open');
+   if(Object.keys(apps).some(a=>fresh.versions[a]!==versions[a]&&!queue[a]))toast('云端有更新，点管理中的刷新按钮载入');
+  }catch(err){if(err.code!==401)toast('网络不可用，修改会暂存本机')}
+ }
+ function start(){
+  if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./memo-sw.js',{updateViaCache:'none'}).catch(()=>{});
+  id('hxLogin').onsubmit=login;
+  id('hxEye').onclick=()=>{const input=id('hxPass');input.type=input.type==='password'?'text':'password';id('hxEye').setAttribute('aria-pressed',String(input.type==='text'))};
+  id('hxGuide').onclick=()=>id('hxGuideDialog').showModal();
+  id('hxCloseGuide').onclick=()=>id('hxGuideDialog').close();
+  fill(accounts);
+  if(demo){user={id:'x',name:'xiaoxiao',admin:true};mount().catch(err=>id('hxNotice').textContent=err.message);return}
+  if(location.protocol==='file:'){
+   id('hxNotice').textContent='本地可体验演示，正式登录请打开在线版。';
+   id('hxSubmit').disabled=false;id('hxSubmit').textContent='打开在线版';
+   id('hxLogin').noValidate=true;id('hxLogin').onsubmit=e=>{e.preventDefault();location.assign('https://nianxiao-hh.github.io/hhx/')};
+   return;
+  }
+  window.addEventListener('storage',e=>{if(e.key===hs&&e.newValue!==marker)location.reload()});
+  window.addEventListener('online',()=>{for(const a of changed())flush(a);check()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  window.addEventListener('beforeunload',e=>{if(!stopping&&changed().length){e.preventDefault();e.returnValue=''}});
+  process(async()=>{
+   const catalog=await rpc('names');if(catalog.accounts?.length)fill(catalog.accounts);
+   if(marker)await mount(await rpc('open'));
+  }).then(()=>{const notice=read('hhx.v2.notice',sessionStorage);if(notice){id('hxNotice').textContent=notice;put('hhx.v2.notice','',sessionStorage)}});
+ }
+ return {apps,names,demo,read,put,set,initial,saveDraft,register,enter,navigate,remember,openAdmin,toast,status,sync,logout,flushAll,rpc,start,pack,unpack,exportSnapshot,downloadChanges,resolveConflict,
+  get user(){return user},get active(){return active},demoSnapshot,get accounts(){return accounts},versions,errors,hooks,demoLogs,demoBackups,forms};
+})();
+(()=>{
+ const H=Household,styles=":host{display:block;min-width:0;color:var(--hx-ink,#243a31);--accent:#397055;--tint:#eff6f1;--line:#dfe7e1;--quiet:#617469;font:13px/1.55 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-variant-numeric:tabular-nums}\n:host([app=food]){--accent:#c95825;--tint:#fff3e9;--line:#eee3d9}\n:host([app=travel]){--accent:#276989;--tint:#eef6fa;--line:#dce6ec}\n:host([app=memo]){--accent:#605095;--tint:#f5f1fa;--line:#e5e0ef}\n*{box-sizing:border-box}button,input,select{color:inherit;font:inherit;background:white;border:1px solid var(--line);min-width:0;border-radius:8px;min-height:34px;outline-color:var(--accent);padding:6px 8px}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-weight:570;white-space:nowrap;touch-action:manipulation}\nbutton:disabled{opacity:.38;cursor:default}button:active{filter:brightness(.94)}\nbutton.is,button.solid{background:var(--accent);border-color:var(--accent);color:white}\nbutton.ic{width:32px;height:32px;min-height:32px;padding:0;flex:none;border-radius:7px}\nbutton.warn{color:#ad452d;background:#fffaf7;border-color:#f5ddd1}\nbutton.flat{background:transparent;border:0;padding:0 3px;color:var(--accent);min-height:24px}\nsvg{width:17px;height:17px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}\nheader,.tools,.meta,footer,.bar,.pager,.pair,.tiles{display:flex;align-items:center;gap:6px;min-width:0}\nheader{margin:0 0 9px;flex-wrap:wrap}header b{font-size:16px}header .tools button.flat{max-width:126px;white-space:normal;overflow-wrap:anywhere}header span{font-size:12px;color:var(--quiet)}header .tools,.bar .tools,.push{margin-left:auto}\nnav{display:flex;gap:4px;padding:4px;background:var(--tint);border-radius:11px;margin:0 0 10px}\nnav button{border:0;flex:1;color:var(--quiet);padding:5px 2px;background:transparent}\nnav button.is{color:var(--accent);background:white;box-shadow:0 1px 5px #142e2117;font-weight:700}\nsection{padding:11px;border:1px solid var(--line);border-radius:13px;background:white;min-width:0}\n.bar{display:flex;flex-wrap:wrap;gap:6px}\n.bar b{font-size:14px}\n.meta{justify-content:space-between;flex-wrap:wrap;margin:8px 0;color:var(--quiet);font-size:12px}\n.small,small{display:block;font-size:11px;color:var(--quiet);line-height:1.5;overflow-wrap:anywhere;white-space:normal}\nform{margin:0}.filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}\n.filter input,.filter select{width:100%;min-height:33px;max-width:100%;font-size:12px}\n.filter input[type=date]{appearance:none;line-height:20px}\n.filter label{font-size:11px;color:var(--quiet)}\n.filter .pair{grid-column:1/-1}.filter .pair select{width:68px;flex:none}.filter .pair input{width:0}\n.pair input{flex:1;width:0}\ninput[type=checkbox]{min-height:0;accent-color:var(--accent);width:16px;height:16px;vertical-align:middle;margin:3px}\n.shell{width:100%;overflow:auto;border:1px solid var(--line);border-radius:9px;scrollbar-width:thin;margin-top:8px}\ntable{border-collapse:collapse;width:100%;font-size:12px;text-align:center}\nth,td{padding:9px 7px;vertical-align:middle;white-space:nowrap;border-bottom:1px solid var(--line)}\nth{background:var(--tint);color:var(--accent);font-weight:650}\nth:first-child,td:first-child{padding-left:10px}\ntd.wrap{white-space:normal;overflow-wrap:anywhere;min-width:97px;max-width:180px}\ntd.ops{padding:5px;text-align:center}\ntd.ops button{margin:1px}\ntr:last-child td{border:0}tbody tr.hit{background:var(--tint)}tbody tr[data-row]{cursor:pointer}\ntbody tr[data-row]:hover{background:var(--tint)}\n.pager{justify-content:space-between;flex-wrap:wrap;gap:3px;margin:10px 0 2px}\n.pager .pair{gap:4px;flex:none}\n.pager .ic{width:30px;height:32px}\n.pager input{flex:none;width:34px;min-height:32px;height:32px;padding:0 2px;text-align:center}\n.pager span{white-space:nowrap;font-size:11px;color:var(--quiet)}\n.empty{text-align:center;color:var(--quiet);padding:28px 4px;font-size:13px}\n.chip{display:inline-flex;gap:3px;align-items:center;border-radius:6px;padding:3px 7px;color:var(--accent);background:var(--tint);font-size:12px}\n.tiles{margin:10px 0;flex-wrap:wrap}.tiles button{font-size:12px;min-height:29px;padding:4px 9px}\n.alert{background:#fff1dc;color:#83461d;border-radius:10px;padding:10px;margin-bottom:8px;overflow-wrap:anywhere}\n.alert button{margin:7px 2px 0 0;font-size:12px}\n.alert:empty{display:none}\nfooter{justify-content:space-between;color:var(--quiet);font-size:11px;margin:10px 0}\ndialog{border:0;color:inherit;border-radius:18px;max-height:88dvh;overflow:auto;max-width:95%;width:398px;padding:16px;margin:auto}\ndialog::backdrop{background:#16302870}\ndialog section{margin:8px 0}\ndialog .bar{margin-bottom:10px}\ndialog label{display:block;margin-top:9px;color:var(--quiet);font-size:12px}\ndialog input{font-size:16px;width:100%;margin:4px 0}\ndialog p{overflow-wrap:anywhere}\nmeter{accent-color:var(--accent);display:block;width:100%;height:12px;margin:8px 0}\ndl{margin:8px 0}dt{font-size:11px;color:var(--quiet);padding-top:7px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}\ndetails{margin:8px 0}summary{cursor:pointer;color:var(--accent)}.msg{color:#a5412b;font-size:12px}\n@media(max-width:370px){section{padding:8px}th,td{padding:8px 5px}.pager .pair{gap:2px}.pager .ic{width:27px;height:30px}.pager input{width:28px}header b{font-size:14px}nav{gap:2px}nav button{font-size:12px}}",e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icon={first:'M6 5v14M16 5l-7 7 7 7',prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',last:'M18 5v14M8 5l7 7-7 7',go:'M5 12h14m-6-6 6 6-6 6',reload:'M20 9a8 8 0 1 0-1 7M20 3v6h-6',logout:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',edit:'m14 5 5 5M4 20l4-1L20 7l-4-4L4 15Z',trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',close:'M6 6l12 12M6 18 18 6',view:'M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',up:'m7 13 5-5 5 5',down:'m7 10 5 5 5-5',reset:'M3 10a9 9 0 1 1 2 8m-2-14v6h6M12 7v5l3 2',plus:'M4 12h16M12 4v16',dl:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'};
+ const svg=x=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon[x]+'"/></svg>';
+ const btn=(a,t,c='',i='',off=false)=>'<button type="button" data-a="'+e(a)+'" title="'+e(t)+'" aria-label="'+e(t)+'" class="'+c+'" '+(off?'disabled':'')+'>'+(i?svg(i):'')+(c.split(' ').includes('ic')?'':e(t))+'</button>';
+ const ic=(a,t,i,off=false)=>btn(a,t,'ic'+(i==='trash'?' warn':''),i,off);
+ const bytes=n=>n>1048576?(n/1048576).toFixed(2)+' MB':n>1024?(n/1024).toFixed(1)+' KB':n+' B';
+ const dt=t=>new Date(t).toLocaleString('sv-SE',{timeZone:'Asia/Shanghai'}).slice(0,16);
+ const cash=v=>v==null||v===''?'—':'¥'+Number(v).toFixed(2).replace(/\.00$/,'');
+ const fields={date:'日期',time:'时间',title:'标题',name:'名称',state:'状态',status:'状态',by:'人员',cost:'费用',from:'出发',to:'到达',start:'开始',end:'结束',amount:'金额',restaurant:'店铺',mall:'商圈',total:'实付',cuisine:'菜系',mealType:'餐次',dishes:'菜品',meals:'用餐记录',slot:'餐次',note:'备注',who:'参与人',attendees:'就餐人员',items:'明细',kind:'分类',category:'分类',steps:'步骤',discountHours:'优惠时长',parking:'停车',fee:'费用',priority:'优先',mode:'方式',quantity:'数量',created:'创建',owner:'记录人',photos:'照片',pics:'图片',before:'修改前',after:'修改后',recipes:'菜谱',tasks:'任务',homes:'家',records:'用餐',expenses:'采购',legs:'路段',journals:'旅行',summary:'小结',house:'家庭',weather:'天气',mealPlace:'用餐地点',homeName:'家',homeId:'住址编号',
+  location:'位置',mallLocation:'商圈位置',longitude:'经度',latitude:'纬度',source:'来源',address:'地址',city:'城市',district:'区县',coordSystem:'坐标系',
+  rating:'评分',environment:'环境',service:'服务',taste:'口味',queue:'排队',voucher:'代金券',dianpingCheckin:'大众点评',discountMin:'减免分钟',
+  price:'单价',method:'做法',ingredients:'食材',season:'时令',minutes:'用时',cook:'做饭人',cooked:'已制作',wanted:'已点',pantry:'库存',portions:'份数',
+  text:'内容',description:'简介',repeat:'重复',notice:'提醒',plan:'计划',ok:'完成',anchor:'重复日期',doneAt:'完成时间',level:'优先级',
+  dest:'目的地',fromPos:'出发位置',toPos:'到达位置',fees:'收费明细',plate:'车牌',km:'公里',num:'班次',qty:'数量',role:'身份',estimate:'估算',trip:'行程',seat:'座位',payer:'付款人',paid:'实付',refund:'退款',discount:'优惠',deleted:'已删除',extra:'补充',log:'日志',type:'类型',at:'发生时间'};
+ const values={home:'在家',away:'外出',open:'待完成',done:'已完成',skip:'已跳过',cancelled:'已取消',draft:'待安排',none:'无',day:'每天',week:'每周',month:'每月',year:'每年',off:'关闭'};
+ function info(v,depth=0){
+  if(v==null)return '—';
+  if(typeof v==='string'&&(/^(data:|blob:)/.test(v)||v.startsWith('assets/')))return '图片';
+  if(typeof v==='boolean')return v?'是':'否';
+  if(typeof v!=='object')return e(v);
+  if(v._hhxPhoto)return '照片';
+  if(depth>4)return '…';
+  if(Array.isArray(v)&&v.every(x=>typeof x!=='object'))return v.map(x=>info(x,depth+1)).join('、');
+  return '<dl>'+Object.entries(v).filter(([k,x])=>!['id','_hhxPhoto','updated','mallUpdatedAt','key'].includes(k)&&x!=null&&x!==''&&(!Array.isArray(x)||x.length)).map(([k,x])=>{
+   const name=e(Array.isArray(v)?'第 '+(Number(k)+1)+' 项':fields[k]||k);
+   const localized=['mealPlace','state','status','repeat','notice'].includes(k)&&typeof x==='string'&&Object.hasOwn(values,x)?values[x]:x;
+   const s=['amount','total','price','fee','cost','paid','discount','refund'].includes(k)&&typeof x!=='object'&&isFinite(x)?cash(x):info(localized,depth+1);
+   return typeof x==='object'?'<dd><details><summary>'+name+(Array.isArray(x)?' · '+x.length:'')+'</summary>'+s+'</details></dd>':'<dt>'+name+'</dt><dd>'+s+'</dd>'
+  }).join('')+'</dl>'
+ }
+ function pager(p,n){
+  return n<1?'':'<form class="pager" data-form="jump"><div class="pair">'+ic('p0','首页','first',!p)+ic('prev','上一页','prev',!p)+'</div><div class="pair"><span>'+(p+1)+' / '+n+' 页</span><input name="page" maxlength="6" aria-label="跳转页码" inputmode="numeric" required pattern="[0-9]+"><button class="ic solid" aria-label="跳转" title="跳转">'+svg('go')+'</button></div><div class="pair">'+ic('next','下一页','next',p+1>=n)+ic('last','尾页','last',p+1>=n)+'</div></form>'
+ }
+ const table=(head,rows)=>'<div class="shell"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+ const options=(dict,v)=>Object.entries(dict).map(([k,t])=>'<option value="'+e(k)+'" '+(k===v?'selected':'')+'>'+e(t)+'</option>').join('');
+ const empty=t=>'<div class="empty">'+t+'</div>';
+ class Manager extends HTMLElement{
+  constructor(){super();this.r=this.attachShadow({mode:'open'});this.sel=new Set();this.gen=0;this.tab='records';this.reset()}
+  get driver(){return H.hooks[this.app]}
+  get menu(){return {records:'记录',...(H.user.admin?{backups:'备份',logs:'日志',capacity:'容量'}:{}),account:'用户'}}
+  reset(){this.batch=false;this.page=0;this.sort=0;this.asc=false;this.f={q:'',from:'',to:'',app:'',ok:'',month:''};this.sel.clear();this.kind=0}
+  connectedCallback(){
+   if(!H.user)return;
+   this.app=this.getAttribute('app');this.tab=this.menu[this.tab]?this.tab:'records';
+   this.r.innerHTML='<style>'+styles+'</style><header><b>'+H.apps[this.app]+'</b><span data-hx-state></span><div class="tools">'+btn('account',H.user.name,'flat')+ic('sync','同步并刷新','reload')+ic('logout',H.demo?'退出演示':'退出登录','logout')+'</div></header><div class="alert"></div><nav></nav><section id="main"></section><footer><span>HHX · '+e(APP_VERSION)+'</span>'+btn('demo',H.demo?'退出演示':'演示数据','flat')+'</footer><dialog></dialog>';
+   this.main=this.r.getElementById('main');this.dialog=this.r.querySelector('dialog');
+   if(!this.wired){this.wired=true;
+   const cancel=()=>clearTimeout(this.longpress);
+   this.r.addEventListener('pointerdown',ev=>{
+    cancel();const row=ev.target.closest('[data-row]');
+    if(this.batch||!row||ev.target.closest('button,input')||!['logs','backups'].includes(this.tab))return;
+    const r=this.rows[row.dataset.row];
+    this.longpress=setTimeout(()=>{
+     if(!row.isConnected)return;
+     this.blockUntil=Date.now()+420;this.batch=true;this.sel.add(String(r.id));this.safe(()=>this.render());
+    },540);
+   });
+   for(const t of ['pointermove','pointercancel','pointerup','pointerleave'])this.r.addEventListener(t,cancel);
+   this.r.addEventListener('click',ev=>{ev.stopPropagation();
+    if(Date.now()<this.blockUntil)return;const b=ev.target.closest('[data-a]'),row=ev.target.closest('[data-row]');
+    if(ev.target.closest('input,select,label'))return;
+    if(this.batch&&row&&!b){const k=String(this.rows[row.dataset.row].id);if(this.sel.has(k))this.sel.delete(k);else this.sel.add(k);this.checks();return}
+    if(b||row)this.safe(()=>this.act(b?.dataset.a||'info:'+row.dataset.row))});
+   this.r.addEventListener('change',ev=>{ev.stopPropagation();const n=ev.target;
+    if(n.matches('[data-pick]')){const k=String(n.dataset.pick);if(n.checked)this.sel.add(k);else this.sel.delete(k);this.checks()}
+    if(n.matches('#all')){for(const x of this.rows)if(n.checked)this.sel.add(String(x.id));else this.sel.delete(String(x.id));this.checks()}
+    if(n.name==='month'&&!n.value){for(const f of ['from','to'])n.form.elements[f].value=''}
+    if(n.name==='month'&&n.value){const [y,m]=n.value.split('-').map(Number);for(const f of ['from','to'])n.form.elements[f].value=n.value+'-'+(f==='from'?'01':new Date(y,m,0).getDate())}
+   });
+   this.r.addEventListener('submit',ev=>{ev.preventDefault();ev.stopPropagation();this.safe(()=>this.submit(ev.target.dataset.form,Object.fromEntries(new FormData(ev.target))))});}
+   this.tick=ev=>{this.r.querySelector('[data-hx-state]').textContent=ev.detail;
+    this.r.querySelector('.alert').innerHTML=Object.entries(H.errors).map(([a,msg])=>'<div>'+e(H.apps[a]+' · '+msg)+'<br>'+btn('dump:'+a,'下载副本')+(msg==='版本冲突'?btn('merge:'+a,'合并不同记录')+btn('discard:'+a,'使用云端'):btn('retry:'+a,'重试'))+'</div>').join('')};
+   document.addEventListener('hx-state',this.tick);H.status();
+   const last=H.demo?'':H.read('hhx.panel.'+this.app,sessionStorage);this.select(this.menu[last]?last:'records');
+  }
+  disconnectedCallback(){document.removeEventListener('hx-state',this.tick);this.gen++}
+  async safe(work){try{await work()}catch(e){const warn=this.dialog.open?this.dialog.querySelector('.msg'):this.main.querySelector('.msg');if(warn)warn.textContent=e.message;else H.toast(e.message)}}
+  select(tab){if(!this.menu[tab])return;this.tab=tab;this.reset();if(!H.demo)H.put('hhx.panel.'+this.app,tab,sessionStorage);this.safe(()=>this.render())}
+  pop(title,body){
+   this.dialog.innerHTML='<div class="bar"><b>'+e(title)+'</b><div class="push">'+ic('close','关闭','close')+'</div></div>'+body+'<p class="msg" role="status"></p>';this.dialog.showModal();
+  }
+  checks(){
+   const size=this.sel.size;
+   for(const b of this.main.querySelectorAll('[data-pick]'))b.checked=this.sel.has(b.dataset.pick);
+   const a=this.main.querySelector('#all');if(!a)return;
+   const n=this.rows.filter(x=>this.sel.has(String(x.id))).length;
+   a.checked=!!n&&n===this.rows.length;a.indeterminate=!!n&&!a.checked;
+   this.main.querySelector('[data-a=remove]').disabled=!size;
+   this.main.querySelector('#picked').textContent='已选 '+size+' 条';
+   this.main.querySelector('[data-a=pickpage]').textContent=a.checked?'取消本页':'全选本页';
+  }
+  filters(log){
+   const f=this.f;
+   return '<form data-form="filter" class="filter">'+(log?'<label>月份<input name="month" type="month" value="'+e(f.month)+'"></label><label>模块<select name="app">'+options({'':'全部应用',...H.names},f.app)+'</select></label>':'')+
+    '<label>开始日期<input name="from" type="date" value="'+e(f.from)+'"></label><label>结束日期<input name="to" type="date" value="'+e(f.to)+'"></label>'+
+    '<div class="pair">'+(log?'<select name="ok" aria-label="结果">'+options({'':'结果','true':'成功','false':'失败'},f.ok)+'</select>':'')+'<input name="q" type="search" placeholder="'+(log?'搜索操作、账号':e(this.driver.search))+'" maxlength="80" aria-label="搜索" value="'+e(f.q)+'"><button class="ic solid" title="查询" aria-label="查询">'+svg('find')+'</button>'+ic('clear','清空查询','close')+'</div></form>';
+  }
+  async render(){
+   const stamp=++this.gen,tab=this.tab;
+   this.r.querySelector('nav').innerHTML=Object.entries(this.menu).map(([k,v])=>btn(k,v,k===tab?'is':'')).join('');
+   this.main.innerHTML='<div class="msg">载入中…</div>';
+   let body='',headers=[],total=0,rows=[],p=this.page,limit=tab==='logs'?12:8;
+   const h=this.driver;
+   if(tab==='records'){
+    if(!h){this.main.innerHTML=empty('打开对应应用后查看');return}
+    const types=h.types;
+    if(types.length>1)body+='<div class="tiles">'+types.map((v,i)=>btn('kind:'+i,v,this.kind===i?'is':'')).join('')+'</div>';
+    body+=this.filters(false);
+    const f=this.f;
+    rows=h.rows(this.kind).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)&&[r.date,r.title,r.note,r.type,r.search].join(' ').toLowerCase().includes(f.q.toLowerCase()));
+    const vals=['date','title','type','amount'];
+    const key=vals[this.sort];
+    rows.sort((a,b)=>(this.asc?1:-1)*(key==='amount'?Number(a.amount||0)-Number(b.amount||0):String(a[key]||'').localeCompare(String(b[key]||''),'zh-CN')));
+    headers=['序号',...['日期',...(h.columns?.[this.kind]||[types[this.kind],'类别']),...(rows.some(r=>r.amount!=null)?['金额']:[])].map((n,i)=>btn('sort:'+i,n,'flat',i===this.sort?this.asc?'up':'down':'')),'操作'];
+    total=rows.length;
+   }
+   if(tab==='logs'||tab==='backups'){
+    const log=tab==='logs';
+    body+='<div class="bar"><b>'+(log?'操作日志':'家庭备份')+'</b><div class="tools">'+(!log?btn('new','备份','solid','plus'):'')+ic('reload','刷新','reload')+btn('batch',this.batch?'取消':'批量删除',this.batch?'is':'flat')+'</div></div>';
+    if(log)body+=this.filters(true);
+    let list;
+    if(H.demo){
+     list=log?H.demoLogs.filter(x=>(!this.f.app||this.f.app===x.app)&&(!this.f.from||dt(x.stamp).slice(0,10)>=this.f.from)&&(!this.f.to||dt(x.stamp).slice(0,10)<=this.f.to)&&(!this.f.ok||String(x.ok)===this.f.ok)&&[x.actor,x.detail,x.action].join(' ').includes(this.f.q)):H.demoBackups;
+     total=list.length;
+    }else{
+     const result=await H.rpc(tab,log?{...this.f,from:this.f.from||null,to:this.f.to||null,page:p}:{});
+     list=result.rows;total=result.count??list.length;
+    }
+    rows=list;
+    headers=[...(this.batch?['<input id="all" type="checkbox" aria-label="全选本页">']:[]),...(log?['时间','操作','用户','明细']:['时间','来源','条目','操作'])];
+    body+='<div class="meta">'+(log?'普通日志保留 1 个月，修改和删除明细长期保留。':'周一 02:00 自动备份，保留 3 周。手动备份长期保留。')+'</div>';
+    if(this.batch&&total)body+='<div class="bar">'+btn('pickpage','全选本页')+'<span id="picked"></span><div class="push">'+btn('remove','删除','warn','trash',true)+'</div></div>';
+   }
+   if(stamp!==this.gen)return;
+   if(headers.length){
+    const count=this.pages=Math.ceil(total/limit);
+    if(p>=count&&p){this.page=Math.max(0,count-1);return this.render()}
+    this.rows=rows=tab==='logs'&&!H.demo?rows:rows.slice(p*limit,(p+1)*limit);
+    const lines=rows.map((r,i)=>{
+     const when=tab==='records'?String(r.date||'—'):dt(r.stamp);
+     const date=when==='—'?'<td>—</td>':'<td>'+e(when.slice(5,10))+'<small>'+e(tab==='records'?when.slice(0,4):when.slice(11))+'</small></td>';
+     const check=!this.batch?'':'<td><input type="checkbox" aria-label="选中" data-pick="'+e(r.id)+'"></td>';
+     const info=ic('info:'+i,'查看','view');
+     const cols=tab==='records'?'<td>'+(p*limit+i+1)+'</td>'+date+'<td class="wrap"><b>'+e(r.title)+'</b><small>'+e(r.note)+'</small></td><td>'+e(r.type)+'</td>'+(headers.length===6?'<td>'+cash(r.amount)+'</td>':'')+'<td class="ops">'+ic('edit:'+i,r.editName||'编辑',r.editName&&r.editName!=='编辑'?'reset':'edit',r.editable===false)+'</td>':
+     tab==='logs'?check+date+'<td class="wrap">'+e(r.action)+'<small>'+e(H.names[r.app])+' · '+(r.ok?'成功':'失败')+'</small></td><td>'+e(r.actor)+'</td><td>'+info+'</td>':
+     check+date+'<td>'+e(r.kind)+'<small>'+e(r.actor)+'</small></td><td>'+e(r.items)+'</td><td class="ops">'+info+ic('restore:'+i,'恢复','reset')+'</td>';
+     return '<tr data-row="'+i+'">'+cols+'</tr>';
+    });
+    body+='<div class="meta"><span>共 '+total+' 条</span>'+(tab==='records'?'<span>点行查看详情</span>':'')+'</div>'+(total?table(headers,lines)+pager(p,count):empty(tab==='records'?'暂无匹配记录':'暂无数据'));
+   }else if(tab==='capacity'){
+    let r=H.demo?{size:24360000,media:62122300,tables:{entries:1526330,backups:682317,history:13111},counts:Object.fromEntries(Object.entries(H.hooks).map(([k,d])=>[k,d.rows(0).length]))}:await H.rpc('capacity');
+    const terms={entries:'业务记录',modules:'模块版本',files:'附件索引',history:'日志',accounts:'账号',sessions:'会话',attempts:'登录限流',backups:'云端备份'};
+    body='<div class="bar"><b>'+(H.demo?'容量示例':'存储容量')+'</b><div class="push">'+ic('reload','刷新','reload')+'</div></div>'+
+     [[r.size,500000000,'数据库'],[r.media,1000000000,'照片与附件']].map(([v,max,k])=>'<div class="meta"><b>'+k+'</b><span>'+bytes(v)+' / '+bytes(max)+'</span></div><meter min="0" value="'+v+'" max="'+max+'"></meter>').join('')+
+     table(['数据表','占用空间'],Object.entries(r.tables).map(([k,v])=>'<tr><td>'+e(terms[k]||k)+'</td><td>'+bytes(v)+'</td></tr>'))+'<small>按免费参考额度显示。数据库总量含系统对象，附件按上传字节计。</small>';
+   }else if(tab==='account'){
+    body=table(['账号','权限','操作'],H.accounts.map((a,i)=>'<tr><td>'+e(a.name)+(a.id===H.user.id?'<small>当前登录</small>':'')+'</td><td>'+(a.id==='x'?'管理员':'家庭成员')+'</td><td>'+ic('user:'+i,'修改账号或密码','edit',H.demo||(!H.user.admin&&a.id!==H.user.id))+'</td></tr>'))+
+     '<p class="small">'+(H.demo?'演示模式无法修改正式账号。':'修改账号或密码后，该账号的设备都需要重新登录。')+'</p>'+btn('logout',H.demo?'退出演示':'退出登录','warn','logout');
+   }
+   if(this.gen!==stamp)return;
+   this.main.innerHTML=body+'<div class="msg" role="status"></div>';this.checks();
+  }
+  async submit(form,data){
+   if(form==='filter'){
+    if(data.from&&data.to&&data.from>data.to)throw Error('结束日期不能早于开始日期');
+    this.f={...this.f,...data,q:data.q.trim()};this.page=0;this.sel.clear();return this.render();
+   }
+   if(form==='jump'){
+    if(!/^[0-9]+$/.test(data.page)||Number(data.page)<1||Number(data.page)>this.pages)throw Error('请输入 1–'+this.pages+' 的整数页码');
+    this.page=Number(data.page)-1;return this.render()
+   }
+   if(form==='user'){
+    if(data.next!==data.verify)throw Error('两次输入的密码不一致');
+    const who=H.accounts[this.account],name=data.name.trim().toLowerCase();
+    if(name===who.name&&!data.next)throw Error('请填写要修改的信息');
+    if(!/^[a-z0-9_]{3,24}$/.test(name))throw Error('账号使用 3–24 位小写字母、数字或下划线');
+    if(data.next&&(data.next.length<8||new TextEncoder().encode(data.next).length>72))throw Error('新密码至少 8 个字符，最多 72 字节');
+    await H.flushAll();
+    try{await H.rpc('account',{id:who.id,name,next:data.next,current:data.current})}
+    catch(ex){throw Error(ex.code===401?'当前登录密码不正确':ex.code===409?'账号名已使用':ex.message)}
+    if(who.id===H.user.id){H.put('hhx.v2.session','');location.reload();return}
+    who.name=name;this.dialog.close();H.toast('账号已更新');return this.render();
+   }
+  }
+  async act(action){
+   const [a,k]=action.split(':'),i=Number(k),r=this.rows?.[i],h=this.driver;
+   if(this.menu[a])return this.select(a);
+   if(a==='demo'||a==='logout'&&H.demo)return demoWindow(this.app);
+   if(a==='logout')return H.logout();
+   if(a==='sync')return H.sync();
+   if(a==='close')return this.dialog.close();
+   if(a==='export'&&H.user.admin&&this.backup)return H.exportSnapshot(this.backup);
+   if(a==='dump')return H.downloadChanges(k);
+   if(a==='retry')return H.flushAll();
+   if(a==='discard'||a==='merge')return H.resolveConflict(k,a==='merge');
+   if(a==='batch'){this.batch=!this.batch;this.sel.clear();return this.render()}
+   if(a==='pickpage'){this.main.querySelector('#all').click();return}
+   if(a==='reload'){this.sel.clear();return this.render()}
+   if(a==='clear'){const old=this.kind;this.reset();this.kind=old;return this.render()}
+   if(a==='kind'){this.reset();this.kind=i;return this.render()}
+   if(a==='sort'){this.asc=this.sort===i?!this.asc:i!==3;this.sort=i;this.page=0;return this.render()}
+   if(['p0','last','prev','next'].includes(a)){this.page=({p0:0,last:this.pages-1,prev:this.page-1,next:this.page+1})[a];return this.render()}
+   if(a==='user'&&!H.demo&&(H.user.admin||H.accounts[i].id===H.user.id)){
+    const who=H.accounts[i];this.account=i;
+    this.pop('更新账号','<form data-form="user"><label>用户名<input required name="name" maxlength="24" value="'+e(who.name)+'"></label><label>当前登录账号的密码<input type="password" autocomplete="current-password" required name="current"></label><label>新密码<input type="password" autocomplete="new-password" name="next" placeholder="留空则不修改"></label><label>再次输入新密码<input type="password" autocomplete="new-password" name="verify"></label><p class="pair"><button class="solid">保存修改</button></p></form>');return;
+   }
+   if(a==='info'){
+    if(this.tab==='records'){
+     this.pop(r.title,info(r.raw)+'<div class="bar">'+(r.editable!==false?btn('edit:'+i,r.editName||'编辑','solid',r.editName&&r.editName!=='编辑'?'reset':'edit'):'')+(r.remove&&H.user.admin?btn('del:'+i,r.deleteName||'删除','warn','trash'):'')+'</div>');
+    }else if(this.tab==='logs'){
+     const detail=H.demo?{}:(await H.rpc('detail',{id:r.id})).data;
+     this.pop(r.action,'<small>'+e(dt(r.stamp)+' · '+r.actor+' · '+H.names[r.app])+'</small><p>'+e(r.detail)+'</p>'+info(detail));
+    }else{
+     const data=H.demo?r.data:(await H.rpc('inspect',{id:r.id})).data;
+     this.backup=data;
+     const blocks=Object.entries(H.apps).map(([key,title])=>{
+      const parts=Object.entries(data[key]||{}).filter(([key])=>!key.startsWith('@'));
+      return '<details><summary>'+title+' · '+parts.length+' 条</summary>'+parts.map(([id,v])=>'<details><summary>'+e([v.date||v.start||'',v.title||v.name||v.restaurant||v.items&&v.slot||v.from||id].join(' '))+'</summary>'+info(v)+'</details>').join('')+'</details>'
+     });
+     this.pop('备份详情','<small>'+e(dt(r.stamp)+' · '+r.actor)+'</small>'+blocks.join('')+'<div class="bar">'+btn('export','下载副本','','dl')+btn('restore:'+i,'恢复全部应用','warn','reset')+'</div>');
+    }
+    return;
+   }
+   if(a==='edit'&&r.editable!==false){if(this.dialog.open)this.dialog.close();return r.edit()}
+   if(a==='del'&&H.user.admin&&r.remove){
+    if(!confirm('确认'+(r.deleteName||'删除')+'「'+r.title+'」？'))return;
+    this.dialog.close();r.remove();this.sel.clear();return this.render();
+   }
+   if(this.lock||!H.user.admin)return;
+   this.lock=true;
+   try{
+    if(a==='new'){
+     if(!confirm('为四个应用创建一份家庭数据备份？'))return;
+     if(H.demo)H.demoSnapshot();
+     else{await H.flushAll();await H.rpc('backup')}
+     H.toast('已创建备份');this.page=0;
+    }else if(a==='remove'&&this.sel.size){
+     if(!confirm('永久删除所选 '+this.sel.size+' 条'+this.menu[this.tab]+'？'))return;
+     if(H.demo){const list=this.tab==='logs'?H.demoLogs:H.demoBackups;for(let j=list.length-1;j>=0;j--)if(this.sel.has(String(list[j].id)))list.splice(j,1)}
+     else await H.rpc(this.tab==='logs'?'removeLogs':'removeBackups',{ids:[...this.sel]});
+     this.sel.clear();this.batch=false;this.page=0;
+    }else if(a==='restore'){
+     if(H.demo){H.toast('演示模式仅可预览，不恢复正式库');return}
+     if(!confirm('将四个应用恢复至 '+dt(r.stamp)+'，当前版本会先备份。确认继续？'))return;
+     await H.flushAll();await H.rpc('restore',{id:r.id,versions:H.versions});location.reload();return;
+    }else return;
+    await this.render();
+   }finally{this.lock=false}
+  }
+ }
+ customElements.define('hhx-manager',Manager);
+})();
+Household.start();
 </script>
 </body>
 </html>
