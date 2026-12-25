@@ -1,7 +1,7 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='c0d31dcb7cf44e52539192565d0a605f1070980718e7d817d35a4c3b05176587',bundle='hhx-af779c317773f0.js',integrity='sha256-r3ecMXdz8KTB9khmv2iJlTNF6DqjRwocJgGfjNeYbwY=';
+const digest='02e0c63b5843cb1997b234f87719b059dcd5bd3a07bf9983613153678cb64ecc',bundle='hhx-60ad28d55db379.js',integrity='sha256-YK0o1V2zeSEt4118aYER6ClMScrUOO+glcLmWFeI3go=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
-const kitchen='kitchen-da4fc76acd54ce.js',kitchenSri='sha256-2k/Has1UznXZ1zVtEMvGcxU/wPHDC7gbTjOjKkEOERM=';
+const kitchen='kitchen-d105df3deaf2d4.js',kitchenSri='sha256-0QXfPery1EQr3Uz3Dtj2VJKDpKcpVKA/JB2HigKtElY=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(shell,{cache:'no-cache',credentials:'omit'});
@@ -21,6 +21,16 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
+ if(req.method==='GET'&&u.origin==='https://webapi.amap.com'&&(
+   u.pathname==='/mapsplugin'&&u.searchParams.get('cls')==='WebGLRender'||/^\/theme\/v2\.0\/logo(?:@[12]x)?\.png$/.test(u.pathname)
+  )){
+   event.respondWith(fetch(req).catch(()=>{
+    const url=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map'+u.pathname);
+    if(u.pathname==='/mapsplugin'){url.searchParams.set('cls','WebGLRender');url.searchParams.set('v',u.searchParams.get('v'))}
+    return fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'});
+   }));
+   return;
+ }
  if(req.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
  const name=u.pathname.slice(scope.pathname.length);
  if(req.mode==='navigate'&&(!name||name==='index.html')){
