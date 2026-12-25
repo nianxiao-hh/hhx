@@ -1,7 +1,7 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='fdf3b1887e1c32dae74890fcea4af82fbdbd7a5a7117e9ec8171b159686a6cc0',bundle='hhx-cede42e73665e2.js',integrity='sha256-zt5C5zZl4neovfc/6fpRWN7NGaB7rEsfg03rFK+W3AU=';
+const digest='85108d3db5f622c51269b92cf7b860a710951ca81feab8b074e88bd5f11d52de',bundle='hhx-2771ad95ee2960.js',integrity='sha256-J3Gtle4pYF/C3FfciL+EePGzysfr77A61bFDpkkj554=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
-const kitchen='kitchen-675a7e6a1c9281.js',kitchenSri='sha256-Z1p+ahySgW5pgOo3tQGfpy7OrLIgUoe1yA1a73jCFvU=';
+const kitchen='kitchen-da4fc76acd54ce.js',kitchenSri='sha256-2k/Has1UznXZ1zVtEMvGcxU/wPHDC7gbTjOjKkEOERM=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(shell,{cache:'no-cache',credentials:'omit'});
@@ -49,6 +49,7 @@ self.addEventListener('fetch',event=>{
  }
 });
 self.addEventListener('notificationclick',event=>{
+ if(event.notification.data?.app)return;
  event.notification.close();
  event.waitUntil((async()=>{
   const base=new URL('./',self.registration.scope);
@@ -57,5 +58,24 @@ self.addEventListener('notificationclick',event=>{
   if(!view)return self.clients.openWindow(base.href+'#memo');
   await view.focus();
   view.postMessage('hhx:open-memo');
+ })());
+});
+self.addEventListener('push',event=>{
+ const p=event.data?.json()||{},app=p.app==='kitchen'?'kitchen':'memo',label=app==='memo'?'便签 · 新待办':'厨房 · 新菜单';
+ event.waitUntil((async()=>{
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  for(const win of windows)if(win.url.startsWith(scope.href)&&!new URL(win.url).searchParams.has('demo'))win.postMessage({hhx:'news',app});
+  await self.registration.showNotification('HHX · '+label,{body:'家庭成员有新动态，点击查看',icon:new URL('hhx-192.png',scope).href,tag:'hhx-family-'+app,data:{app,event:p.event}});
+ })());
+});
+self.addEventListener('notificationclick',event=>{
+ const app=event.notification.data?.app;
+ if(!['memo','kitchen'].includes(app))return;
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const existing=windows.find(w=>w.url.startsWith(scope.href)&&!new URL(w.url).searchParams.has('demo'));
+  if(existing){await existing.focus();existing.postMessage({hhx:'openNews',app});return}
+  const link=new URL('./',scope);link.searchParams.set('notice',app);link.searchParams.set('event',event.notification.data.event);link.hash=app;await self.clients.openWindow(link.href);
  })());
 });
