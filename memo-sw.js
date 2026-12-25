@@ -1,5 +1,5 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='d7f627fa3eb5650735405243cc19a35f32c3b2a0fe31b4658e7703d7cf4f8759',bundle='hhx-08b9374d2ccbe7.js',integrity='sha256-CLk3TSzL51hrX6fluc/As0EThGbmOURzR+A1YK2YTk4=';
+const digest='b221160d25bedac0b7586d69923e1446be0738e6fc85c882b3c01186b916d254',bundle='hhx-b696e62ed777ef.js',integrity='sha256-tpbmLtd379l0PfgDXFaqbtAG62GNByzRvoyj5A26FJM=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-d105df3deaf2d4.js',kitchenSri='sha256-0QXfPery1EQr3Uz3Dtj2VJKDpKcpVKA/JB2HigKtElY=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
@@ -19,22 +19,31 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
  await self.clients.claim();
 })()));
+// A short per-host cooldown avoids a failed connection for every tile in one viewport.
+const retryAt=new Map();
+async function loadMapPart(req,alternate){
+ const origin=new URL(req.url).origin;
+ if(!(retryAt.get(origin)>Date.now())){
+  try{return await fetch(req)}catch(error){if(req.signal.aborted)throw error;retryAt.set(origin,Date.now()+120000)}
+ }
+ return alternate();
+}
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method==='POST'&&u.origin==='https://jsapi.amap.com'&&u.pathname==='/web_map/get_tile'){
   const copy=req.clone();
-  event.respondWith(fetch(req).catch(async()=>{
+  event.respondWith(loadMapPart(req,async()=>{
    const relay=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/web_map/get_tile');
    relay.searchParams.set('key',u.searchParams.get('key')||'');
    return fetch(relay,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin',headers:{'Content-Type':copy.headers.get('content-type')||'application/octet-stream'},body:await copy.arrayBuffer()});
   }));return;
  }
  if(req.method==='GET'&&/^o[1-4]\.amap\.com$/.test(u.host)&&/^\/(?:style|icon|font)\//.test(u.pathname)){
-  event.respondWith(fetch(req).catch(()=>fetch('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/styles/'+u.host.split('.')[0]+u.pathname+u.search,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'})));
+  event.respondWith(loadMapPart(req,()=>fetch('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/styles/'+u.host.split('.')[0]+u.pathname+u.search,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'})));
   return;
  }
  if(req.method==='GET'&&u.origin==='https://jsapi.amap.com'&&u.pathname==='/web/init'){
-  event.respondWith(fetch(req).catch(()=>{
+  event.respondWith(loadMapPart(req,()=>{
    const dest=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/web/init');
    dest.searchParams.set('key',u.searchParams.get('key')||'');
    return fetch(dest,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'});
@@ -43,7 +52,7 @@ self.addEventListener('fetch',event=>{
  if(req.method==='GET'&&u.origin==='https://webapi.amap.com'&&(
    u.pathname==='/mapsplugin'&&u.searchParams.get('cls')==='WebGLRender'||/^\/theme\/v2\.0\/logo(?:@[12]x)?\.png$/.test(u.pathname)
   )){
-   event.respondWith(fetch(req).catch(()=>{
+   event.respondWith(loadMapPart(req,()=>{
     const url=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map'+u.pathname);
     if(u.pathname==='/mapsplugin'){url.searchParams.set('cls','WebGLRender');url.searchParams.set('v',u.searchParams.get('v'))}
     return fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'});
