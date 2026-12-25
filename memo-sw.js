@@ -1,7 +1,7 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='987eebab37f30cc886bb9d7abe820ec90bb51123196af5687dc348ee18d408e6',bundle='hhx-18a77f9a401441.js',integrity='sha256-GKd/mkAUQU0AUZwl48qmm1NSRi92xWrGt8FOPPwsWN8=';
+const digest='fdf3b1887e1c32dae74890fcea4af82fbdbd7a5a7117e9ec8171b159686a6cc0',bundle='hhx-cede42e73665e2.js',integrity='sha256-zt5C5zZl4neovfc/6fpRWN7NGaB7rEsfg03rFK+W3AU=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
-const kitchen='kitchen-b1ca229cd2b2bd.js',kitchenSri='sha256-scoinNKyvYGRSDDAy6ix5g8kbnfHKWx5YP5IIvrgmvI=';
+const kitchen='kitchen-675a7e6a1c9281.js',kitchenSri='sha256-Z1p+ahySgW5pgOo3tQGfpy7OrLIgUoe1yA1a73jCFvU=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(shell,{cache:'no-cache',credentials:'omit'});
