@@ -1,5 +1,5 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='02e0c63b5843cb1997b234f87719b059dcd5bd3a07bf9983613153678cb64ecc',bundle='hhx-60ad28d55db379.js',integrity='sha256-YK0o1V2zeSEt4118aYER6ClMScrUOO+glcLmWFeI3go=';
+const digest='4652e04a941c1c38bb5ce24e9147e9de90c8add1ca9b147b4a54f985ca51f47d',bundle='hhx-0e4bcbc4fa7231.js',integrity='sha256-DkvLxPpyMSZ/9TO6NimJ9gMt06BHPMI0MYYIQlnHZDA=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-d105df3deaf2d4.js',kitchenSri='sha256-0QXfPery1EQr3Uz3Dtj2VJKDpKcpVKA/JB2HigKtElY=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
@@ -21,6 +21,25 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
+ if(req.method==='POST'&&u.origin==='https://jsapi.amap.com'&&u.pathname==='/web_map/get_tile'){
+  const copy=req.clone();
+  event.respondWith(fetch(req).catch(async()=>{
+   const relay=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/web_map/get_tile');
+   relay.searchParams.set('key',u.searchParams.get('key')||'');
+   return fetch(relay,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin',headers:{'Content-Type':copy.headers.get('content-type')||'application/octet-stream'},body:await copy.arrayBuffer()});
+  }));return;
+ }
+ if(req.method==='GET'&&/^o[1-4]\.amap\.com$/.test(u.host)&&/^\/(?:style|icon|font)\//.test(u.pathname)){
+  event.respondWith(fetch(req).catch(()=>fetch('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/styles/'+u.host.split('.')[0]+u.pathname+u.search,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'})));
+  return;
+ }
+ if(req.method==='GET'&&u.origin==='https://jsapi.amap.com'&&u.pathname==='/web/init'){
+  event.respondWith(fetch(req).catch(()=>{
+   const dest=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map/web/init');
+   dest.searchParams.set('key',u.searchParams.get('key')||'');
+   return fetch(dest,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'});
+  }));return;
+ }
  if(req.method==='GET'&&u.origin==='https://webapi.amap.com'&&(
    u.pathname==='/mapsplugin'&&u.searchParams.get('cls')==='WebGLRender'||/^\/theme\/v2\.0\/logo(?:@[12]x)?\.png$/.test(u.pathname)
   )){
