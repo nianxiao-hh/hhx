@@ -1,7 +1,7 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='b221160d25bedac0b7586d69923e1446be0738e6fc85c882b3c01186b916d254',bundle='hhx-b696e62ed777ef.js',integrity='sha256-tpbmLtd379l0PfgDXFaqbtAG62GNByzRvoyj5A26FJM=';
+const digest='1f47ad56c9df9e22e590537455a8fba54c441decc8bf43f7c70ebd34134bd9fd',bundle='hhx-5ea88e3254f84a.js',integrity='sha256-XqiOMlT4Sh/T1UesO2+wF1X53nwaZnCIKndyk9RZIe0=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
-const kitchen='kitchen-d105df3deaf2d4.js',kitchenSri='sha256-0QXfPery1EQr3Uz3Dtj2VJKDpKcpVKA/JB2HigKtElY=';
+const kitchen='kitchen-5b0293f7eb97a6.js',kitchenSri='sha256-WwKT9+uXpn6P8Ti0VFnWzIG15MUSbPo4r2d5Dh+s8JI=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(shell,{cache:'no-cache',credentials:'omit'});
@@ -99,11 +99,12 @@ self.addEventListener('notificationclick',event=>{
  })());
 });
 self.addEventListener('push',event=>{
- const p=event.data?.json()||{},app=p.app==='kitchen'?'kitchen':'memo',label=app==='memo'?'便签 · 新待办':'厨房 · 新菜单';
+ const p=event.data?.json()||{},app=p.app==='kitchen'?'kitchen':'memo',due=p.kind==='due',label=due?'待办提醒':app==='memo'?'便签 · 新待办':'厨房 · 新点单';
  event.waitUntil((async()=>{
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-  for(const win of windows)if(win.url.startsWith(scope.href)&&!new URL(win.url).searchParams.has('demo'))win.postMessage({hhx:'news',app});
-  await self.registration.showNotification('HHX · '+label,{body:'家庭成员有新动态，点击查看',icon:new URL('hhx-192.png',scope).href,tag:'hhx-family-'+app,data:{app,event:p.event}});
+  for(const win of windows)if(win.url.startsWith(scope.href)&&!new URL(win.url).searchParams.has('demo'))win.postMessage({hhx:'news',app,event:p.event});
+  await self.registration.showNotification('HHX · '+label,{body:due?'待办提醒时间到了，点击查看':app==='memo'?'家庭有新待办，点击查看':'家庭有新点单，点击查看',icon:new URL('hhx-192.png',scope).href,tag:'hhx-'+app+'-'+p.event,
+   silent:false,requireInteraction:due,vibrate:due?[420,120,420,120,420]:[160,80,180],data:{app,event:p.event}});
  })());
 });
 self.addEventListener('notificationclick',event=>{
@@ -113,7 +114,7 @@ self.addEventListener('notificationclick',event=>{
  event.waitUntil((async()=>{
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   const existing=windows.find(w=>w.url.startsWith(scope.href)&&!new URL(w.url).searchParams.has('demo'));
-  if(existing){await existing.focus();existing.postMessage({hhx:'openNews',app});return}
+  if(existing){await existing.focus();existing.postMessage({hhx:'openNews',app,event:event.notification.data.event});return}
   const link=new URL('./',scope);link.searchParams.set('notice',app);link.searchParams.set('event',event.notification.data.event);link.hash=app;await self.clients.openWindow(link.href);
  })());
 });
