@@ -1,5 +1,5 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='1f47ad56c9df9e22e590537455a8fba54c441decc8bf43f7c70ebd34134bd9fd',bundle='hhx-5ea88e3254f84a.js',integrity='sha256-XqiOMlT4Sh/T1UesO2+wF1X53nwaZnCIKndyk9RZIe0=';
+const digest='9fbe9eb44ca1819c39b05b41e769ee9870fb621936510d0e67ac15600480679c',bundle='hhx-889f8a1eb267cd.js',integrity='sha256-iJ+KHrJnzfUvMuBnY6FXFnIvkf0p2XOeAdaEp2p+ChQ=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-5b0293f7eb97a6.js',kitchenSri='sha256-WwKT9+uXpn6P8Ti0VFnWzIG15MUSbPo4r2d5Dh+s8JI=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
@@ -50,11 +50,11 @@ self.addEventListener('fetch',event=>{
   }));return;
  }
  if(req.method==='GET'&&u.origin==='https://webapi.amap.com'&&(
-   u.pathname==='/mapsplugin'&&u.searchParams.get('cls')==='WebGLRender'||/^\/theme\/v2\.0\/logo(?:@[12]x)?\.png$/.test(u.pathname)
+   u.pathname==='/mapsplugin'&&['WebGLRender','AMap.Transfer'].includes(u.searchParams.get('cls'))||/^\/theme\/v2\.0\/logo(?:@[12]x)?\.png$/.test(u.pathname)
   )){
    event.respondWith(loadMapPart(req,()=>{
     const url=new URL('https://fqutrjerofrsxygglnix.supabase.co/functions/v1/hhx-map'+u.pathname);
-    if(u.pathname==='/mapsplugin'){url.searchParams.set('cls','WebGLRender');url.searchParams.set('v',u.searchParams.get('v'))}
+    if(u.pathname==='/mapsplugin'){url.searchParams.set('cls',u.searchParams.get('cls'));url.searchParams.set('v',u.searchParams.get('v'))}
     return fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'origin'});
    }));
    return;
