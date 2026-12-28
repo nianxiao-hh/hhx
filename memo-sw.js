@@ -1,5 +1,5 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='9fbe9eb44ca1819c39b05b41e769ee9870fb621936510d0e67ac15600480679c',bundle='hhx-889f8a1eb267cd.js',integrity='sha256-iJ+KHrJnzfUvMuBnY6FXFnIvkf0p2XOeAdaEp2p+ChQ=';
+const digest='3f7993bb6d634db543ba2a33c3e952d4365b715f972b74bbf5d766166a609ec3',bundle='hhx-7afc32c40f3de3.js',integrity='sha256-evwyxA89453EYMuFem/5GKfNAmevL4YKFaOvbr5I5oA=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-5b0293f7eb97a6.js',kitchenSri='sha256-WwKT9+uXpn6P8Ti0VFnWzIG15MUSbPo4r2d5Dh+s8JI=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
