@@ -1,24 +1,38 @@
-// Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='f936f407047a6c52d858eea49c681306e5b258a7caa7cad1e93abc864e5042e6',bundle='hhx-cd79b6913f4db4.js',integrity='sha256-zXm2kT9NtEDh12pNEYDo70jhxqx/CWqXNVxjopd0kDM=';
+// Cache only public app assets. User data and proxied map responses are never saved here.
+const digest='52c325265b970644f62b7f99a3618b6d7af6fec973906a16870ddb303f8f455f',bundle='hhx-13112521346964.js',integrity='sha256-ExElITRpZJBdd7HYxHv2XpNxC82Q5obOyqr7ZsSiCfs=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-89be2e1a83bba7.js',kitchenSri='sha256-ib4uGoO7p5wLo4+XHYyB3VFM6LaeAe56t7ujlNIdFZg=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
+async function verifiedAsset(name,sri){
+ const url=new URL(name,scope);
+ for(let attempt=0;attempt<3;attempt++){
+  if(attempt)url.searchParams.set('build',digest+'-'+attempt+'-'+Date.now());
+  try{
+   const response=await fetch(url,{cache:attempt||!sri?'no-store':'force-cache',credentials:'omit',redirect:'error',...(sri?{integrity:sri}:{})});
+   if(!response.ok)continue;
+   if(!sri){
+    const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()));
+    if(Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')!==digest)continue;
+   }
+   return response;
+  }catch{}
+ }
+ throw Error('HHX update incomplete');
+}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const release=new URL(shell);release.searchParams.set('build',digest);
- const page=await fetch(release,{cache:'no-store',credentials:'omit'});
- if(!page.ok)throw Error('HHX shell unavailable');
- const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await page.clone().arrayBuffer()));
- if(Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('HHX update incomplete');
+ const page=await verifiedAsset('index.html?build='+digest);
+ const [js,recipes]=await Promise.all([verifiedAsset(bundle,integrity),verifiedAsset(kitchen,kitchenSri)]);
  const cache=await caches.open(cacheName);
- const [js,recipes]=await Promise.all([[bundle,integrity],[kitchen,kitchenSri]].map(([name,sri])=>fetch(new URL(name,scope),{integrity:sri,cache:'force-cache',credentials:'omit'})));
- if(!js.ok||!recipes.ok)throw Error('HHX bundle unavailable');
  await Promise.all([cache.put(shell,page),cache.put(new URL(bundle,scope),js),cache.put(new URL(kitchen,scope),recipes)]);
- try{await cache.addAll(['hhx-192.png','hhx-512.png','manifest.webmanifest'].map(f=>new URL(f,scope).href))}catch{}
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
  await self.clients.claim();
+ try{
+  const cache=await caches.open(cacheName);
+  await cache.addAll(['hhx-192.png','hhx-512.png','manifest.webmanifest'].map(f=>new URL(f,scope).href));
+ }catch{}
 })()));
 self.addEventListener('message',e=>{
  if(e.data?.type==='HHX_BUILD')e.ports?.[0]?.postMessage({digest,bundle,kitchen});
