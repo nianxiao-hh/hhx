@@ -1,5 +1,5 @@
 // Cache only public app assets. User data and proxied map responses are never saved here.
-const digest='52c325265b970644f62b7f99a3618b6d7af6fec973906a16870ddb303f8f455f',bundle='hhx-13112521346964.js',integrity='sha256-ExElITRpZJBdd7HYxHv2XpNxC82Q5obOyqr7ZsSiCfs=';
+const digest='25d1ee6d6d35908266ae96be7c9d861c752207138c91c09c494b8ebd14b7926f',bundle='hhx-51ef58829b67e2.js',integrity='sha256-Ue9Ygptn4mrziAHTI8Va7OMq3S2kDfYpx2kxNndF88A=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
 const kitchen='kitchen-89be2e1a83bba7.js',kitchenSri='sha256-ib4uGoO7p5wLo4+XHYyB3VFM6LaeAe56t7ujlNIdFZg=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
