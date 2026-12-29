@@ -1,10 +1,11 @@
 // Static shell only. Supabase, map requests and user media bypass this worker.
-const digest='1aa38c1c06bf56286a68fa29bbc7a959efde4e75f5658fa9987ed313c3e5561d',bundle='hhx-24d27ba8dc5cdf.js',integrity='sha256-JNJ7qNxc31aXMGFeZKSirRvU68xpQFg0vAUyWJPahfw=';
+const digest='f936f407047a6c52d858eea49c681306e5b258a7caa7cad1e93abc864e5042e6',bundle='hhx-cd79b6913f4db4.js',integrity='sha256-zXm2kT9NtEDh12pNEYDo70jhxqx/CWqXNVxjopd0kDM=';
 const scope=new URL('./',self.registration.scope),shell=new URL('index.html',scope);
-const kitchen='kitchen-ffc00308a4e4dc.js',kitchenSri='sha256-/8ADCKTk3J8NGWL3C0Ajg5O30jM9/thQF7RXTAtDTkA=';
+const kitchen='kitchen-89be2e1a83bba7.js',kitchenSri='sha256-ib4uGoO7p5wLo4+XHYyB3VFM6LaeAe56t7ujlNIdFZg=';
 const prefix='hhx-shell-',cacheName=prefix+digest.slice(0,16);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const page=await fetch(shell,{cache:'no-cache',credentials:'omit'});
+ const release=new URL(shell);release.searchParams.set('build',digest);
+ const page=await fetch(release,{cache:'no-store',credentials:'omit'});
  if(!page.ok)throw Error('HHX shell unavailable');
  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await page.clone().arrayBuffer()));
  if(Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('HHX update incomplete');
@@ -12,13 +13,16 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const [js,recipes]=await Promise.all([[bundle,integrity],[kitchen,kitchenSri]].map(([name,sri])=>fetch(new URL(name,scope),{integrity:sri,cache:'force-cache',credentials:'omit'})));
  if(!js.ok||!recipes.ok)throw Error('HHX bundle unavailable');
  await Promise.all([cache.put(shell,page),cache.put(new URL(bundle,scope),js),cache.put(new URL(kitchen,scope),recipes)]);
- await cache.addAll(['hhx-192.png','hhx-512.png','manifest.webmanifest'].map(f=>new URL(f,scope).href));
+ try{await cache.addAll(['hhx-192.png','hhx-512.png','manifest.webmanifest'].map(f=>new URL(f,scope).href))}catch{}
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
  await self.clients.claim();
 })()));
+self.addEventListener('message',e=>{
+ if(e.data?.type==='HHX_BUILD')e.ports?.[0]?.postMessage({digest,bundle,kitchen});
+});
 // A short per-host cooldown avoids a failed connection for every tile in one viewport.
 const retryAt=new Map();
 async function loadMapPart(req,alternate){
@@ -30,6 +34,7 @@ async function loadMapPart(req,alternate){
 }
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
+ if(u.origin===scope.origin&&u.pathname===scope.pathname+'release.json')return;
  if(req.method==='POST'&&u.origin==='https://jsapi.amap.com'&&u.pathname==='/web_map/get_tile'){
   const copy=req.clone();
   event.respondWith(loadMapPart(req,async()=>{
@@ -64,9 +69,9 @@ self.addEventListener('fetch',event=>{
  if(req.mode==='navigate'&&(!name||name==='index.html')){
   event.respondWith((async()=>{
    const local=await caches.match(shell,{cacheName});
-   if(local&&!u.searchParams.has('refresh'))return local;
+   if(local&&(!u.searchParams.has('refresh')||u.searchParams.get('refresh')===digest))return local;
    try{
-    const response=await fetch(req,{cache:'no-cache'});
+    const response=await fetch(req,{cache:'no-store'});
     if(response.ok||response.status<500)return response;
    }catch{}
    return local||Response.error();
