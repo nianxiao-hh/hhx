@@ -10,7 +10,7 @@ mkdir -p build/{classes,dex} out
 "$tools/aapt2" compile --dir res -o build/resources.zip
 "$tools/aapt2" link -I "$platform" --manifest AndroidManifest.xml -A assets \
   --min-sdk-version 26 --target-sdk-version 35 -o build/resources.apk build/resources.zip
-javac -g:none -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" -d build/classes src/*.java
+javac -g:none -encoding UTF-8 --release 8 -classpath "$platform" -d build/classes src/*.java
 jar cf build/classes.jar -C build/classes .
 "$tools/d8" --release --min-api 26 --lib "$platform" --output build/dex build/classes.jar
 zip -q -j -X build/resources.apk build/dex/classes.dex
