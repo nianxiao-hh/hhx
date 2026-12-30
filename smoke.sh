@@ -26,21 +26,21 @@ for i in {1..80}; do
   if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then break; fi
   sleep 2
 done
-adb shell input keyevent 82
+adb shell svc power stayon true
+adb shell input keyevent 224
+adb shell wm dismiss-keyguard
 adb install -r out/HHX_Android_v1.0.0.apk
+adb install -r -t build/verification.apk
 adb shell am start -W -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start.txt"
 grep -q 'Status: ok' "$RUNNER_TEMP/start.txt"
-for i in {1..16}; do
-  sleep 3
-  adb shell uiautomator dump /sdcard/hhx-check.xml >/dev/null 2>&1 || continue
-  adb exec-out cat /sdcard/hhx-check.xml > "$RUNNER_TEMP/screen.xml"
-  if grep -Eq '快乐很简单|用户登录|登录|添加到主屏幕' "$RUNNER_TEMP/screen.xml"; then
-    adb shell pidof "$pkg"
-    echo 'HHX launched. Online login form visible in Android 15 WebView.'
-    exit 0
-  fi
-done
-adb shell pidof "$pkg" || adb logcat -d -b crash -t 30
-adb shell dumpsys webviewupdate | head -10
-echo 'Could not validate login screen'
-exit 1
+sleep 6
+adb shell pidof "$pkg"
+adb shell am force-stop "$pkg"
+adb shell am instrument -w "$pkg.test/.Smoke" | tee "$RUNNER_TEMP/report.txt"
+if ! grep -q 'HHX_OK' "$RUNNER_TEMP/report.txt"; then
+  adb shell dumpsys webviewupdate | sed -n '1,8p'
+  adb logcat -d -b crash -t 30
+  adb logcat -d | grep -oE 'net::ERR_[A-Z_]+' | sort | uniq -c || true
+  exit 1
+fi
+echo 'Android 15 online startup, example session, update and back tests passed'

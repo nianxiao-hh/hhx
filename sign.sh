@@ -28,3 +28,4 @@ unzip -p "$apk" classes.dex | strings > build/strings.txt
 grep -Fq 'https://nianxiao-hh.github.io/hhx/' build/strings.txt
 if unzip -Z1 "$apk" | grep -Ei '\.(html?|pk8|pem|p12|jks|keystore)$'; then exit 1; fi
 (cd out && sha256sum HHX_Android_v1.0.0.apk | tee SHA256SUMS)
+"$tools/apksigner" sign --key "$key" --cert signing-cert.der --out build/verification.apk build/check.apk
