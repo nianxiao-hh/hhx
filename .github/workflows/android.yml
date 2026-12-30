@@ -1,0 +1,30 @@
+name: HHX Android shell
+on:
+  push:
+    branches: [android-shell]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile HHX Android shell
+        run: bash build.sh
+      - name: Sign and verify APK
+        env:
+          HHX_SIGNING_KEY: ${{ secrets.HHX_ANDROID_RELEASE_V1 }}
+        run: bash sign.sh
+      - name: Save verified package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: HHX-Android-1.0.0
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Install and launch on Android 15
+        timeout-minutes: 9
+        run: bash smoke.sh
