@@ -16,11 +16,13 @@ cert="$(sha256sum signing-cert.der | cut -d' ' -f1)"
 grep -Fq "certificate SHA-256 digest: $cert" out/signature.txt
 grep -Eq 'Verified using v2 scheme .*true' out/signature.txt
 "$tools/zipalign" -c -p 4 "$apk"
-"$tools/aapt2" dump badging "$apk" > out/package.txt
+"$tools/aapt" dump badging "$apk" | tee out/package.txt
+"$tools/aapt" dump xmltree "$apk" AndroidManifest.xml > out/manifest.txt
+grep -E 'minSdkVersion|targetSdkVersion' out/manifest.txt
 grep -E "^package: name='io.github.nianxiaohh.hhx' versionCode='1' versionName='1.0.0'" out/package.txt
 grep -F "launchable-activity: name='io.github.nianxiaohh.hhx.MainActivity'" out/package.txt
-grep -F "sdkVersion:'26'" out/package.txt
-grep -F "targetSdkVersion:'35'" out/package.txt
+grep -Eq "minSdkVersion.*(0x0*1a|[= ]26)$" out/manifest.txt
+grep -Eq "targetSdkVersion.*(0x0*23|[= ]35)$" out/manifest.txt
 unzip -tq "$apk"
 unzip -p "$apk" classes.dex | strings > build/strings.txt
 grep -Fq 'https://nianxiao-hh.github.io/hhx/' build/strings.txt
